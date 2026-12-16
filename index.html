@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>House of Aarvi | Rental CRM</title>
+<style>
+:root{--ink:#111;--muted:#777;--line:#e8e8e8;--paper:#fff;--soft:#f6f6f6;--sidebar:#111;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f2f2f2;color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif} .content{max-width:1600px} .panel{box-shadow:0 5px 22px rgba(0,0,0,.035)} .stat{box-shadow:0 4px 18px rgba(0,0,0,.025)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}a,button{-webkit-tap-highlight-color:transparent}
+.app{min-height:100vh;display:flex}.sidebar{width:250px;background:var(--sidebar);color:#fff;position:fixed;inset:0 auto 0 0;padding:24px 16px;display:flex;flex-direction:column;z-index:5;transition:transform .25s}
+.brand{padding:4px 12px 28px;border-bottom:1px solid #333}.brand strong{font-size:20px;letter-spacing:1.4px}.brand small{display:block;color:#aaa;margin-top:5px;letter-spacing:2px;font-size:10px}
+.nav-label{color:#777;font-size:10px;letter-spacing:1.5px;padding:24px 12px 9px}.nav button{width:100%;border:0;background:transparent;color:#bbb;text-align:left;padding:12px;border-radius:8px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#292929;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.side-foot{margin-top:auto;padding:16px 12px;color:#777;font-size:11px;border-top:1px solid #333}
+.main{margin-left:250px;width:calc(100% - 250px);min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:3}.top-left{display:flex;align-items:center;gap:14px}.topbar h2{font-size:17px;margin:0}.topbar small{color:#888}.avatar{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700}.menu-btn{display:none;background:none;border:0;font-size:22px}
+.content{padding:30px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:15px}.eyebrow{color:#888;text-transform:uppercase;font-size:10px;letter-spacing:1.8px}.page-head h1{font-size:27px;margin:5px 0 0;letter-spacing:-.7px}.page-head p{margin:5px 0 0;color:#777}
+.btn{border:1px solid #111;background:#111;color:white;border-radius:7px;padding:10px 15px;font-weight:600}.btn:hover{background:#333}.btn.light{background:#fff;color:#111;border-color:#ddd}.btn.danger{background:#fff;color:var(--red);border-color:#f0c9c6}.btn.small{padding:7px 11px;font-size:11px;border-radius:6px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:11px}.stat{padding:19px}.stat-top{display:flex;justify-content:space-between;color:#777;font-size:12px}.stat .num{font-size:27px;font-weight:700;margin-top:12px;letter-spacing:-1px}.stat .hint{font-size:11px;color:#999;margin-top:4px}.panel{padding:22px;margin-bottom:18px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel-title h3{margin:0;font-size:15px}.panel-title span{font-size:11px;color:#888}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#444}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #ddd;border-radius:7px;padding:11px 12px;background:#fff;outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:#555;box-shadow:0 0 0 3px #1111110b}.field textarea{min-height:82px;resize:vertical}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{max-width:300px}.toolbar select{width:auto;min-width:150px}.table-wrap{overflow:auto;border:1px solid #e7e7e7;border-radius:12px;background:#fff}table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;background:#fff}th,td{text-align:left;padding:15px 14px;border-bottom:1px solid #eee;font-size:12px;white-space:nowrap}th{background:#f7f7f7;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:1.1px;position:sticky;top:0}tbody tr{transition:background .15s}tbody tr:hover{background:#fafafa}td:first-child{min-width:155px}tr:last-child td{border-bottom:0}.muted{color:#888}.status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:750;letter-spacing:.35px}.status.booked{background:#fce8e6;color:#a12b22}.status.available,.status.paid{background:#e8f5ed;color:#18794e}.status.pending{background:#fff4db;color:#946200}.actions{display:flex;gap:6px}.empty{text-align:center;color:#999;padding:32px!important}
+.check-result{padding:18px;border-radius:9px;margin-top:16px;display:none}.check-result.available{display:block;background:#eaf6ee;border:1px solid #cce8d4;color:#17663f}.check-result.booked{display:block;background:#fff0ee;border:1px solid #f2d1cc;color:#a12b22}.result-title{font-size:20px;font-weight:750}.result-detail{margin-top:8px;font-size:12px;line-height:1.8}
+.quick-grid{grid-template-columns:1.3fr 1fr}.mini-list{display:flex;flex-direction:column}.mini-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.mini-row:last-child{border:0}.mini-row strong{display:block;font-size:12px}.mini-row small{color:#888}.money{font-variant-numeric:tabular-nums;font-weight:650}
+.notice{font-size:11px;color:#888;margin-top:10px;line-height:1.6}.toast{position:fixed;right:22px;bottom:22px;background:#111;color:white;padding:12px 16px;border-radius:8px;z-index:20;box-shadow:0 8px 30px #0002;display:none}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);box-shadow:10px 0 30px #0002}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-btn{display:block}.content{padding:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{height:62px;padding:0 16px}.content{padding:17px 13px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:23px}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:22px}.stat .stat-top{font-size:10px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar>*{max-width:none!important;width:100%!important}.form-actions{flex-direction:column-reverse}.form-actions .btn{width:100%}}
+@media print{.sidebar,.topbar,.no-print,.btn,.toolbar{display:none!important}.main{margin:0;width:100%}.content{padding:0}.page{display:none!important}#records.page{display:block!important}.panel{border:0;padding:0}body{background:#fff}}
+
+/* Premium booking cards and responsive layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.app,.main,.content{min-width:0}
+.main{width:calc(100% - 250px)}
+.booking-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.booking-card{border:1px solid #e5e5e5;border-radius:13px;background:#fff;padding:16px;min-width:0;box-shadow:0 3px 14px rgba(0,0,0,.035);transition:box-shadow .18s,transform .18s}
+.booking-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.075);transform:translateY(-1px)}
+.booking-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #eee}
+.booking-customer{font-size:15px;font-weight:750;overflow-wrap:anywhere}
+.booking-design{font-size:11px;color:#777;margin-top:3px}
+.booking-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.booking-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
+.booking-field{background:#f7f7f7;border:1px solid #eee;border-radius:8px;padding:10px;min-width:0}
+.booking-field label{display:block;color:#888;font-size:9px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.booking-field strong{display:block;font-size:12px;overflow-wrap:anywhere;font-weight:700}
+.booking-note{margin-top:10px;padding:10px 11px;border-radius:8px;background:#fbfbfb;color:#666;font-size:11px;overflow-wrap:anywhere;white-space:normal}
+.booking-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:11px;border-top:1px solid #eee}
+.booking-card-actions .btn{flex:1;min-width:100px}
+@media(max-width:1100px){.booking-card-grid{grid-template-columns:1fr}.main{width:100%}}
+@media(max-width:900px){.main{margin-left:0;width:100%}.content{padding:20px}.booking-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:min(290px,86vw);overflow-y:auto}}
+@media(max-width:620px){.content{padding:14px 11px}.topbar{padding:0 13px}.booking-card-grid{grid-template-columns:1fr;gap:11px}.booking-card{padding:13px;border-radius:11px}.booking-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.booking-field{padding:9px}.booking-field strong{font-size:12px}.booking-card-head{flex-direction:column;gap:8px}.booking-badges{justify-content:flex-start}.booking-card-actions{display:grid;grid-template-columns:1fr 1fr}.booking-card-actions .btn{width:100%;min-width:0;padding:9px 7px}.toolbar{display:grid;grid-template-columns:1fr;gap:8px}.toolbar input,.toolbar select,.toolbar button{width:100%!important;max-width:none!important}.page-head{gap:12px}.page-head>.btn{width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}}
+@media(max-width:360px){.booking-fields{grid-template-columns:1fr 1fr}.stat .num{font-size:19px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><strong>HOUSE OF AARVI</strong><small>CHOLI RENTAL MANAGEMENT</small></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="booking"><span class="ico">＋</span>New Booking Entry</button>
+    <button data-page="availability"><span class="ico">◷</span>Check Availability</button>
+    <button data-page="records"><span class="ico">▤</span>Booking Records</button>
+    <button data-page="payments"><span class="ico">₹</span>Payment Summary</button>
+    <button data-page="methods"><span class="ico">▣</span>GPay / Cash Details</button>
+    <button data-page="trash"><span class="ico">♲</span>Trash <span id="trashCount" style="margin-left:auto;background:#333;color:#fff;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
+  </nav>
+  <div class="nav-label">TOOLS</div>
+  <nav class="nav">
+    <button id="exportBtn"><span class="ico">⇩</span>Export CSV</button>
+    <button id="printBtn"><span class="ico">▧</span>Print Records</button>
+  </nav>
+  <div class="side-foot">HOUSE OF AARVI<br>Rental CRM · Local data storage</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="top-left"><button class="menu-btn" id="menuBtn">☰</button><div><h2 id="topTitle">Dashboard</h2><small>Manage your rental bookings</small></div></div><div class="avatar">A</div></header>
+<div class="content">
+<section class="page active" id="dashboard">
+ <div class="page-head"><div><div class="eyebrow">Overview</div><h1>Dashboard</h1><p>Your House of Aarvi booking overview.</p></div><button class="btn" onclick="showPage('booking')">＋ Add New Booking</button></div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-top">Total Bookings <span>▤</span></div><div class="num" id="statTotal">0</div><div class="hint">All saved booking entries</div></div>
+  <div class="stat"><div class="stat-top">Today's Bookings <span>◷</span></div><div class="num" id="statToday">0</div><div class="hint">Bookings starting today</div></div>
+  <div class="stat"><div class="stat-top">Total Rental Value <span>₹</span></div><div class="num" id="statRevenue">₹0</div><div class="hint">Total price of all bookings</div></div>
+  <div class="stat"><div class="stat-top">Pending Balance <span>◌</span></div><div class="num" id="statPending">₹0</div><div class="hint">Amount yet to be collected</div></div>
+ </div>
+ <div class="grid quick-grid">
+  <div class="panel"><div class="panel-title"><h3>Recent Booking Records</h3><button class="btn light small" onclick="showPage('records')">View All</button></div><div class="mini-list" id="recentList"></div></div>
+  <div class="panel"><div class="panel-title"><h3>Quick Availability Check</h3><span>Design + date</span></div>
+   <div class="form-grid"><div class="field"><label>Design Number</label><input id="quickDesign" placeholder="e.g. A-101"></div><div class="field"><label>Booking Date</label><input id="quickDate" type="date"></div></div>
+   <div style="margin-top:14px"><button class="btn" onclick="quickCheck()">Check Now</button></div><div id="quickResult" class="check-result"></div>
+   <div class="notice">Check whether a design is already booked for a specific date. For multi-day rentals, use the availability page and enter the full date range.</div>
+  </div>
+ </div>
+</section>
+<section class="page" id="booking">
+ <div class="page-head"><div><div class="eyebrow">Booking management</div><h1 id="bookingHeading">New Booking Entry</h1><p>Enter customer and rental details below.</p></div></div>
+ <div class="panel"><form id="bookingForm">
+  <input type="hidden" id="editId">
+  <div class="form-grid">
+   <div class="field"><label>Customer Name *</label><input id="customer" required placeholder="Enter customer name"></div>
+   <div class="field"><label>Mobile Number</label><input id="mobile" inputmode="tel" placeholder="Enter mobile number"></div>
+   <div class="field"><label>Design Number *</label><input id="design" required placeholder="e.g. A-101"></div>
+   <div class="field"><label>Booking Date *</label><input id="bookDate" type="date" required></div>
+   <div class="field"><label>Return Date</label><input id="returnDate" type="date"></div>
+   <div class="field"><label>Total Rental Price (₹) *</label><input id="price" type="number" min="0" step="0.01" required placeholder="0"></div>
+   <div class="field"><label>Advance Received (₹)</label><input id="advance" type="number" min="0" step="0.01" value="0"></div>
+   <div class="field"><label>Payment Method *</label><select id="paymentMethod" required><option value="gpay">GPay</option><option value="cash">Cash</option></select></div>
+   <div class="field full"><label>Note</label><textarea id="note" placeholder="Additional details..."></textarea></div>
+  </div>
+  <div class="form-actions"><button type="button" class="btn light" id="cancelEdit" style="display:none" onclick="resetForm()">Cancel Edit</button><button class="btn" type="submit" id="saveBtn">Save Booking</button></div>
+ </form></div>
+ <p class="notice">* Required fields. A booking blocks the design from the Booking Date through the Return Date (inclusive). If Return Date is empty, only the Booking Date is blocked.</p>
+</section>
+<section class="page" id="availability">
+ <div class="page-head"><div><div class="eyebrow">Inventory check</div><h1>Check Date Availability</h1><p>Find out whether a choli design is free or already booked.</p></div></div>
+ <div class="panel"><div class="form-grid">
+  <div class="field"><label>Design Number *</label><input id="checkDesign" placeholder="Enter design number"></div>
+  <div class="field"><label>From Date *</label><input id="checkFrom" type="date"></div>
+  <div class="field"><label>To Date</label><input id="checkTo" type="date"></div>
+ </div><div style="margin-top:18px"><button class="btn" onclick="checkAvailability()">Check Availability</button></div><div id="availabilityResult" class="check-result"></div></div>
+ <div class="panel"><div class="panel-title"><h3>How availability works</h3></div><p class="muted">A design is marked <b>BOOKED</b> if any saved booking for that design overlaps your selected date range. The return date is included as a booked day. Cancelled bookings are not part of this system; delete an entry to release those dates.</p></div>
+</section>
+<section class="page" id="records">
+ <div class="page-head"><div><div class="eyebrow">All transactions</div><h1>Booking Records</h1><p>Search, review, edit or delete any booking.</p></div><button class="btn no-print" onclick="showPage('booking')">＋ New Booking</button></div>
+ <div class="panel"><div class="toolbar no-print"><input id="recordSearch" placeholder="Search name, mobile or design..."><input id="recordDate" type="date" title="Filter by booking date"><select id="recordPayment"><option value="">All payment statuses</option><option value="paid">Paid</option><option value="pending">Pending</option></select><button class="btn light" onclick="clearFilters()">Clear Filters</button></div>
+ <div class="booking-card-grid" id="recordsCards"></div><div class="notice" id="recordCount"></div></div>
+</section>
+<section class="page" id="payments">
+ <div class="page-head"><div><div class="eyebrow">Accounts</div><h1>Payment Summary</h1><p>Track rental value, advance received and pending amount.</p></div></div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-top">Total Rental Value</div><div class="num" id="payTotal">₹0</div></div>
+  <div class="stat"><div class="stat-top">Advance Collected</div><div class="num" id="payAdvance">₹0</div></div>
+  <div class="stat"><div class="stat-top">Balance Due</div><div class="num" id="payBalance">₹0</div></div>
+  <div class="stat"><div class="stat-top">Fully Paid Bookings</div><div class="num" id="payPaid">0</div></div>
+ </div>
+ <div class="panel"><div class="panel-title"><h3>Pending Payments</h3></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Design</th><th>Mobile</th><th>Total Price</th><th>Advance</th><th>Balance Due</th></tr></thead><tbody id="pendingBody"></tbody></table></div></div>
+</section>
+<section class="page" id="methods">
+ <div class="page-head"><div><div class="eyebrow">Payment collection</div><h1>GPay / Cash Details</h1><p>See how much advance has been received through each payment method and view customer-wise entries.</p></div></div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-top">Total Received by GPay</div><div class="num" id="gpayTotal">₹0</div><div class="hint">Advance recorded as GPay</div></div>
+  <div class="stat"><div class="stat-top">Total Received by Cash</div><div class="num" id="cashTotal">₹0</div><div class="hint">Advance recorded as Cash</div></div>
+  <div class="stat"><div class="stat-top">Total Advance Received</div><div class="num" id="methodTotal">₹0</div><div class="hint">GPay + Cash</div></div>
+  <div class="stat"><div class="stat-top">Payment Entries</div><div class="num" id="methodCount">0</div><div class="hint">All recorded bookings</div></div>
+ </div>
+ <div class="panel">
+  <div class="panel-title"><h3>Payment Entries by Method</h3><span>Customer name and advance amount</span></div>
+  <div class="toolbar no-print"><select id="methodFilter"><option value="">All Methods</option><option value="gpay">GPay Only</option><option value="cash">Cash Only</option></select><input id="methodSearch" placeholder="Search customer or design..."></div>
+  <div class="table-wrap"><table><thead><tr><th>Customer Name</th><th>Design Number</th><th>Booking Date</th><th>Payment Method</th><th>Advance Received</th><th>Mobile</th></tr></thead><tbody id="methodBody"></tbody></table></div>
+  <div class="notice">This summary adds the Advance amount entered in each booking and groups it by the selected payment method. If a customer pays the remaining balance later, update the booking's advance amount and payment method accordingly.</div>
+ </div>
+</section>
+<section class="page" id="trash">
+ <div class="page-head"><div><div class="eyebrow">Deleted bookings</div><h1>Trash</h1><p>Deleted bookings stay here until you restore them or permanently delete them.</p></div><button class="btn danger no-print" onclick="emptyTrash()">Empty Trash</button></div>
+ <div class="panel">
+  <div class="panel-title"><h3>Deleted Booking Entries</h3><span id="trashSummary">0 items</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Design No.</th><th>Booking Date</th><th>Return Date</th><th>Mobile</th><th>Price</th><th>Advance</th><th>Deleted On</th><th class="no-print">Actions</th></tr></thead><tbody id="trashBody"></tbody></table></div>
+  <div class="notice">Restoring a booking puts it back into Booking Records and makes its dates unavailable again. Permanent deletion cannot be undone.</div>
+ </div>
+</section>
+</div></main></div><div class="toast" id="toast"></div>
+<script>
+const KEY='house_of_aarvi_bookings_v1';
+const TRASH_KEY='house_of_aarvi_trash_v1';
+let bookings=loadBookings();
+let trash=loadTrash();
+function loadTrash(){try{return JSON.parse(localStorage.getItem(TRASH_KEY)||'[]')}catch(e){return []}}
+function loadBookings(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(bookings));localStorage.setItem(TRASH_KEY,JSON.stringify(trash));renderAll()}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=({dashboard:'Dashboard',booking:document.getElementById('editId').value?'Edit Booking':'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',trash:'Trash'})[id];document.getElementById('sidebar').classList.remove('open');if(id==='records')renderRecords();if(id==='payments')renderPayments();if(id==='methods')renderMethods();if(id==='trash')renderTrash();if(id==='dashboard')renderDashboard();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('bookDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
+function overlaps(aStart,aEnd,bStart,bEnd){return aStart<=bEnd&&bStart<=aEnd}
+function conflicts(design,from,to,excludeId=''){return bookings.filter(b=>b.id!==excludeId&&b.design.toLowerCase()===design.toLowerCase()&&overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))}
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();let id=document.getElementById('editId').value;
+ let b={id:id||String(Date.now()),customer:customer.value.trim(),mobile:mobile.value.trim(),design:design.value.trim(),bookDate:bookDate.value,returnDate:returnDate.value||bookDate.value,price:Number(price.value),advance:Number(advance.value||0),paymentMethod:paymentMethod.value||'gpay',note:note.value.trim(),createdAt:new Date().toISOString()};
+ if(b.returnDate<b.bookDate){showToast('Return date cannot be before booking date.');return}
+ if(b.advance>b.price){showToast('Advance cannot be greater than total price.');return}
+ let clash=conflicts(b.design,b.bookDate,b.returnDate,id);if(clash.length){showToast('This design is already booked for the selected date range.');return}
+ if(id){bookings=bookings.map(x=>x.id===id?b:x);showToast('Booking updated successfully.')}else{bookings.unshift(b);showToast('New booking saved successfully.')}
+ persist();resetForm();showPage('records');
+});
+function resetForm(){document.getElementById('bookingForm').reset();document.getElementById('editId').value='';document.getElementById('bookDate').value=today();document.getElementById('advance').value='0';document.getElementById('bookingHeading').textContent='New Booking Entry';document.getElementById('saveBtn').textContent='Save Booking';document.getElementById('cancelEdit').style.display='none'}
+function editBooking(id){let b=bookings.find(x=>x.id===id);if(!b)return;showPage('booking');editId.value=b.id;customer.value=b.customer;mobile.value=b.mobile;design.value=b.design;bookDate.value=b.bookDate;returnDate.value=b.returnDate||'';price.value=b.price;advance.value=b.advance;paymentMethod.value=b.paymentMethod||'gpay';note.value=b.note||'';bookingHeading.textContent='Edit Booking';saveBtn.textContent='Update Booking';cancelEdit.style.display='inline-block';document.getElementById('topTitle').textContent='Edit Booking'}
+function deleteBooking(id){let b=bookings.find(x=>x.id===id);if(!b)return;if(confirm(`Move booking for ${b.customer} (${b.design}) to Trash? You can restore it later.`)){bookings=bookings.filter(x=>x.id!==id);trash.unshift({...b,deletedAt:new Date().toISOString()});persist();showToast('Booking moved to Trash.')}}
+function status(b){return b.advance>=b.price?'paid':'pending'}
+function methodLabel(b){return (b.paymentMethod||'gpay')==='cash'?'Cash':'GPay'}
+function renderDashboard(){let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);statTotal.textContent=bookings.length;statToday.textContent=bookings.filter(b=>b.bookDate===today()).length;statRevenue.textContent=money(total);statPending.textContent=money(Math.max(0,total-adv));recentList.innerHTML=bookings.slice(0,5).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>${esc(b.bookDate)} · ${esc(b.mobile||'No mobile')}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>'}
+function renderRecords(){
+ let q=recordSearch.value.toLowerCase(),d=recordDate.value,p=recordPayment.value;
+ let arr=bookings.filter(b=>(!q||[b.customer,b.mobile,b.design].join(' ').toLowerCase().includes(q))&&(!d||b.bookDate===d)&&(!p||status(b)===p))
+ .sort((a,b)=>(a.bookDate||'').localeCompare(b.bookDate||'')||(a.customer||'').localeCompare(b.customer||''));
+ recordsCards.innerHTML=arr.map(b=>`<article class="booking-card">
+ <div class="booking-card-head"><div><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">Design No. ${esc(b.design)}</div></div>
+ <div class="booking-badges"><span class="status ${b.paymentMethod==='cash'?'pending':'available'}">${methodLabel(b).toUpperCase()}</span><span class="status ${status(b)}">${status(b).toUpperCase()}</span></div></div>
+ <div class="booking-fields">
+ <div class="booking-field"><label>Booking Date</label><strong>${esc(b.bookDate)}</strong></div>
+ <div class="booking-field"><label>Return Date</label><strong>${esc(b.returnDate||b.bookDate)}</strong></div>
+ <div class="booking-field"><label>Mobile Number</label><strong>${esc(b.mobile||'—')}</strong></div>
+ <div class="booking-field"><label>Total Price</label><strong>${money(b.price)}</strong></div>
+ <div class="booking-field"><label>Advance</label><strong>${money(b.advance)}</strong></div>
+ <div class="booking-field"><label>Balance Due</label><strong>${money(Math.max(0,b.price-b.advance))}</strong></div></div>
+ ${b.note?`<div class="booking-note"><b>Note:</b> ${esc(b.note)}</div>`:''}
+ <div class="booking-card-actions no-print"><button class="btn light small" onclick="editBooking('${b.id}')">Edit Booking</button><button class="btn danger small" onclick="deleteBooking('${b.id}')">Move to Trash</button></div>
+ </article>`).join('')||'<div class="empty" style="grid-column:1/-1;background:#fafafa;border:1px dashed #ddd;border-radius:10px">No matching booking records found.</div>';
+ recordCount.textContent=`Showing ${arr.length} of ${bookings.length} booking(s).`;
+}
+['recordSearch','recordDate','recordPayment'].forEach(id=>document.getElementById(id).addEventListener('input',renderRecords));
+function clearFilters(){recordSearch.value='';recordDate.value='';recordPayment.value='';renderRecords()}
+function resultHTML(matches,designNo,from,to){if(matches.length){let b=matches[0];return `<div class="result-title">✕ BOOKED</div><div>This design is not available for the selected date range.</div><div class="result-detail"><b>Design:</b> ${esc(designNo)}<br><b>Conflicting booking:</b> ${esc(b.customer)}<br><b>Booked from:</b> ${esc(b.bookDate)} <b>to</b> ${esc(b.returnDate||b.bookDate)}<br><b>Mobile:</b> ${esc(b.mobile||'—')}</div>`}return `<div class="result-title">✓ AVAILABLE</div><div>This design is free for the selected date range.</div><div class="result-detail"><b>Design:</b> ${esc(designNo)}<br><b>Checked dates:</b> ${esc(from)} to ${esc(to)}</div>`}
+function checkAvailability(){let d=checkDesign.value.trim(),f=checkFrom.value,t=checkTo.value||f;if(!d||!f){showToast('Enter design number and from date.');return}if(t<f){showToast('To date cannot be before from date.');return}let m=conflicts(d,f,t);availabilityResult.className='check-result '+(m.length?'booked':'available');availabilityResult.innerHTML=resultHTML(m,d,f,t)}
+function quickCheck(){let d=quickDesign.value.trim(),f=quickDate.value;if(!d||!f){showToast('Enter design number and date.');return}let m=conflicts(d,f,f);quickResult.className='check-result '+(m.length?'booked':'available');quickResult.innerHTML=resultHTML(m,d,f,f)}
+function renderTrash(){
+ trashCount.textContent=trash.length;
+ trashSummary.textContent=`${trash.length} deleted booking(s)`;
+ let arr=[...trash].sort((a,b)=>(b.deletedAt||'').localeCompare(a.deletedAt||''));
+ trashBody.innerHTML=arr.map(b=>`<tr><td><b>${esc(b.customer)}</b><br><span class="muted">${esc(b.note||'')}</span></td><td>${esc(b.design)}</td><td>${esc(b.bookDate)}</td><td>${esc(b.returnDate||b.bookDate)}</td><td>${esc(b.mobile||'—')}</td><td>${money(b.price)}</td><td>${money(b.advance)}</td><td>${b.deletedAt?new Date(b.deletedAt).toLocaleString('en-IN'):'—'}</td><td class="no-print"><div class="actions"><button class="btn light small" onclick="restoreBooking('${b.id}')">Restore</button><button class="btn danger small" onclick="permanentDelete('${b.id}')">Delete Forever</button></div></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Trash is empty. Deleted bookings will appear here.</td></tr>';
+}
+function restoreBooking(id){
+ let b=trash.find(x=>x.id===id);if(!b)return;
+ let clash=conflicts(b.design,b.bookDate,b.returnDate||b.bookDate);
+ if(clash.length){showToast(`Cannot restore: ${b.design} is now booked for overlapping dates.`);return}
+ trash=trash.filter(x=>x.id!==id);let restored={...b};delete restored.deletedAt;bookings.push(restored);persist();showToast('Booking restored successfully.');
+}
+function permanentDelete(id){let b=trash.find(x=>x.id===id);if(!b)return;if(confirm(`Permanently delete ${b.customer}'s booking? This cannot be undone.`)){trash=trash.filter(x=>x.id!==id);persist();showToast('Booking permanently deleted.')}}
+function emptyTrash(){if(!trash.length){showToast('Trash is already empty.');return}if(confirm(`Permanently delete all ${trash.length} trashed booking(s)? This cannot be undone.`)){trash=[];persist();showToast('Trash emptied.')}}
+function renderPayments(){let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);payTotal.textContent=money(total);payAdvance.textContent=money(adv);payBalance.textContent=money(Math.max(0,total-adv));payPaid.textContent=bookings.filter(b=>status(b)==='paid').length;let arr=bookings.filter(b=>status(b)==='pending');pendingBody.innerHTML=arr.map(b=>`<tr><td>${esc(b.customer)}</td><td>${esc(b.design)}</td><td>${esc(b.mobile||'—')}</td><td>${money(b.price)}</td><td>${money(b.advance)}</td><td><b>${money(Math.max(0,b.price-b.advance))}</b></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No pending payments. Great work!</td></tr>'}
+function renderMethods(){
+ let g=bookings.filter(b=>(b.paymentMethod||'gpay')==='gpay'),c=bookings.filter(b=>b.paymentMethod==='cash');
+ let gt=g.reduce((s,b)=>s+Number(b.advance||0),0),ct=c.reduce((s,b)=>s+Number(b.advance||0),0);
+ gpayTotal.textContent=money(gt);cashTotal.textContent=money(ct);methodTotal.textContent=money(gt+ct);
+ methodCount.textContent=bookings.length;
+ let f=methodFilter.value,q=methodSearch.value.toLowerCase();
+ let arr=bookings.filter(b=>(!f||(b.paymentMethod||'gpay')===f)&&(!q||[b.customer,b.design,b.mobile].join(' ').toLowerCase().includes(q)));
+ methodBody.innerHTML=arr.map(b=>`<tr><td><b>${esc(b.customer)}</b></td><td>${esc(b.design)}</td><td>${esc(b.bookDate)}</td><td><span class="status ${(b.paymentMethod||'gpay')==='cash'?'pending':'available'}">${methodLabel(b).toUpperCase()}</span></td><td><b>${money(b.advance)}</b></td><td>${esc(b.mobile||'—')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No payment entries found.</td></tr>';
+}
+['methodFilter','methodSearch'].forEach(id=>document.getElementById(id).addEventListener('input',renderMethods));
+function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderTrash()}
+function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Booking Date','Return Date','Mobile','Price','Advance','Balance','Payment Method','Note'];let rows=bookings.map(b=>[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.price,b.advance,Math.max(0,b.price-b.advance),methodLabel(b),b.note]);let csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
+document.getElementById('exportBtn').onclick=exportCSV;document.getElementById('printBtn').onclick=()=>{showPage('records');setTimeout(()=>window.print(),100)};
+renderAll();
+</script>
+</body></html>
