@@ -454,6 +454,17 @@ body.locked .login-screen{display:flex}
     </div>
   </div>
 </div>
+<div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="modal-card" style="max-width:380px">
+    <div class="modal-head"><h3 id="exitTitle">Exit CRM</h3><button type="button" class="modal-close" id="exitCloseBtn" aria-label="Close">&times;</button></div>
+    <p style="margin:0 0 6px;font-size:14px;font-weight:600;color:#111">Are you sure you want to exit CRM?</p>
+    <p style="margin:0;font-size:12px;color:#666;line-height:1.5">You can cancel to stay on the Dashboard, or exit using normal browser navigation.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn light" id="exitCancelBtn">Cancel</button>
+      <button type="button" class="btn danger" id="exitConfirmBtn">Exit</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 const SUPABASE_URL='https://sincdpbfmckrbsenezmh.supabase.co';
@@ -802,18 +813,193 @@ function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFract
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=({dashboard:'Dashboard',booking:document.getElementById('editId').value?'Edit Booking':'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',reminders:'Return Reminders',trash:'Trash'})[id];closeDrawer();if(id==='records')renderRecords();if(id==='payments')renderPayments();if(id==='methods')renderMethods();if(id==='expenses'){const dEl=document.getElementById('expDate');if(dEl&&!dEl.value&&!document.getElementById('expEditId').value)dEl.value=today();renderExpenses()}if(id==='reminders')renderReminders();if(id==='trash')renderTrash();if(id==='dashboard')renderDashboard();window.scrollTo(0,0)}
+let currentPage='dashboard';
+let allowBrowserExit=false;
+let historyArmBound=false;
+const PAGE_TITLES={dashboard:'Dashboard',booking:'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',reminders:'Return Reminders',trash:'Trash'};
+function isModalOpen(id){const el=document.getElementById(id);return Boolean(el&&el.classList.contains('open'))}
+function closeExitModalUI(){const el=document.getElementById('exitModal');if(el)el.classList.remove('open')}
+function applyPageUI(id){
+ if(!PAGE_TITLES[id])id='dashboard';
+ currentPage=id;
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById('topTitle').textContent=(id==='booking'&&document.getElementById('editId').value)?'Edit Booking':PAGE_TITLES[id];
+ if(id==='records')renderRecords();
+ if(id==='payments')renderPayments();
+ if(id==='methods')renderMethods();
+ if(id==='expenses'){const dEl=document.getElementById('expDate');if(dEl&&!dEl.value&&!document.getElementById('expEditId').value)dEl.value=today();renderExpenses()}
+ if(id==='reminders')renderReminders();
+ if(id==='trash')renderTrash();
+ if(id==='dashboard')renderDashboard();
+ window.scrollTo(0,0);
+}
+function pushAppState(pageId,overlay=null){
+ const st={aarviCrm:true,role:'app',page:pageId};
+ if(overlay)st.overlay=overlay;
+ try{history.pushState(st,'')}catch(e){}
+}
+function replaceAppState(role,pageId,overlay=null){
+ const st={aarviCrm:true,role,page:pageId};
+ if(overlay)st.overlay=overlay;
+ try{history.replaceState(st,'')}catch(e){}
+}
+function ensureAppHistoryBase(){
+ if(!history.state||!history.state.aarviCrm)replaceAppState('base','dashboard');
+ if(history.state&&history.state.role==='base')pushAppState(currentPage);
+}
+function pushOverlayState(overlay){
+ if(document.body.classList.contains('locked'))return;
+ if(history.state&&history.state.overlay===overlay)return;
+ ensureAppHistoryBase();
+ pushAppState(currentPage,overlay);
+}
+function popOverlayState(overlay){
+ if(history.state&&history.state.overlay===overlay){
+  try{history.back()}catch(e){}
+ }
+}
+function armHistoryGuardOnGesture(){
+ if(historyArmBound)return;
+ historyArmBound=true;
+ const onFirstGesture=()=>{
+  if(document.body.classList.contains('locked')||allowBrowserExit||isModalOpen('exitModal'))return;
+  ensureAppHistoryBase();
+ };
+ ['pointerdown','keydown'].forEach(evt=>document.addEventListener(evt,onFirstGesture,{once:true,capture:true}));
+}
+function initHistoryForSession(){
+ allowBrowserExit=false;
+ closeExitModalUI();
+ if(!history.state||!history.state.aarviCrm){
+  replaceAppState('base','dashboard');
+  pushAppState(currentPage);
+ }else if(history.state.role==='base'){
+  pushAppState(currentPage);
+ }else if(history.state.page&&PAGE_TITLES[history.state.page]){
+  currentPage=history.state.page;
+  if(history.state.overlay)replaceAppState('app',currentPage);
+  applyPageUI(currentPage);
+ }
+ armHistoryGuardOnGesture();
+}
+function showPage(id){
+ if(!PAGE_TITLES[id])id='dashboard';
+ closeExitModalUI();
+ allowBrowserExit=false;
+ const drawerOpen=sidebarEl.classList.contains('open');
+ if(id===currentPage){
+  if(drawerOpen)closeDrawer(true);
+  applyPageUI(id);
+  return;
+ }
+ if(!document.body.classList.contains('locked')){
+  if(drawerOpen&&history.state&&history.state.overlay==='drawer'){
+   closeDrawer(false);
+   replaceAppState('app',id);
+  }else{
+   if(drawerOpen)closeDrawer(false);
+   ensureAppHistoryBase();
+   pushAppState(id);
+  }
+ }else if(drawerOpen){
+  closeDrawer(false);
+ }
+ applyPageUI(id);
+}
 document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 const sidebarEl=document.getElementById('sidebar');
 const drawerBackdrop=document.getElementById('drawerBackdrop');
 const menuBtn=document.getElementById('menuBtn');
-function closeDrawer(){sidebarEl.classList.remove('open');document.body.classList.remove('drawer-open');menuBtn.setAttribute('aria-expanded','false')}
-function openDrawer(){sidebarEl.classList.add('open');document.body.classList.add('drawer-open');menuBtn.setAttribute('aria-expanded','true')}
+function closeDrawer(syncHistory=true){
+ const wasOpen=sidebarEl.classList.contains('open');
+ sidebarEl.classList.remove('open');
+ document.body.classList.remove('drawer-open');
+ menuBtn.setAttribute('aria-expanded','false');
+ if(syncHistory&&wasOpen)popOverlayState('drawer');
+}
+function openDrawer(){
+ if(sidebarEl.classList.contains('open'))return;
+ sidebarEl.classList.add('open');
+ document.body.classList.add('drawer-open');
+ menuBtn.setAttribute('aria-expanded','true');
+ pushOverlayState('drawer');
+}
+function openExitModal(){
+ const el=document.getElementById('exitModal');
+ if(!el)return;
+ el.classList.add('open');
+ const cancelBtn=document.getElementById('exitCancelBtn');
+ if(cancelBtn)setTimeout(()=>cancelBtn.focus(),30);
+}
+function cancelExitModal(){
+ closeExitModalUI();
+ allowBrowserExit=false;
+ if(!document.body.classList.contains('locked'))ensureAppHistoryBase();
+}
+function confirmExitCRM(){
+ closeExitModalUI();
+ allowBrowserExit=true;
+ try{history.back()}catch(e){}
+ setTimeout(()=>{
+  if(allowBrowserExit&&!document.hidden){
+   allowBrowserExit=false;
+   showToast('Press Back once more to exit CRM.');
+  }
+ },250);
+}
+document.getElementById('exitCancelBtn').addEventListener('click',cancelExitModal);
+document.getElementById('exitCloseBtn').addEventListener('click',cancelExitModal);
+document.getElementById('exitConfirmBtn').addEventListener('click',confirmExitCRM);
+document.getElementById('exitModal').addEventListener('click',e=>{if(e.target.id==='exitModal')cancelExitModal()});
+window.addEventListener('popstate',e=>{
+ if(document.body.classList.contains('locked')||allowBrowserExit)return;
+ const st=e.state;
+ const stOverlay=(st&&st.aarviCrm)?(st.overlay||null):null;
+ let closedAnyOverlay=false;
+ if(isModalOpen('collectModal')&&stOverlay!=='collect'){closeCollectModal(false);closedAnyOverlay=true}
+ if(isModalOpen('slipModal')&&stOverlay!=='slip'){closeSlipModal(false);closedAnyOverlay=true}
+ if(sidebarEl.classList.contains('open')&&stOverlay!=='drawer'){closeDrawer(false);closedAnyOverlay=true}
+ if(closedAnyOverlay){
+  if(st&&st.aarviCrm&&st.role==='base'){
+   pushAppState(currentPage);
+  }else if(st&&st.aarviCrm&&st.page&&st.page!==currentPage){
+   applyPageUI(st.page);
+  }
+  return;
+ }
+ if(isModalOpen('exitModal')){
+  closeExitModalUI();
+  return;
+ }
+ if(st&&st.aarviCrm&&st.role==='base'){
+  if(currentPage!=='dashboard'){
+   applyPageUI('dashboard');
+   pushAppState('dashboard');
+   return;
+  }
+  openExitModal();
+  return;
+ }
+ if(st&&st.aarviCrm&&st.role==='app'){
+  closeExitModalUI();
+  if(st.overlay==='drawer'&&!sidebarEl.classList.contains('open')){
+   replaceAppState('app',st.page||currentPage);
+  }
+  if(st.page&&st.page!==currentPage)applyPageUI(st.page);
+ }
+});
 menuBtn.setAttribute('aria-controls','sidebar');menuBtn.setAttribute('aria-expanded','false');
-menuBtn.onclick=()=>sidebarEl.classList.contains('open')?closeDrawer():openDrawer();
-drawerBackdrop.addEventListener('click',closeDrawer);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
-window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawer()});
+menuBtn.onclick=()=>sidebarEl.classList.contains('open')?closeDrawer(true):openDrawer();
+drawerBackdrop.addEventListener('click',()=>closeDrawer(true));
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(isModalOpen('exitModal')){cancelExitModal();return}
+ if(isModalOpen('collectModal')){closeCollectModal(true);return}
+ if(isModalOpen('slipModal')){closeSlipModal(true);return}
+ if(sidebarEl.classList.contains('open'))closeDrawer(true);
+});
+window.addEventListener('resize',()=>{if(window.innerWidth>900&&sidebarEl.classList.contains('open'))closeDrawer(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sb&&!document.body.classList.contains('locked'))syncFromCloud(true)});
 window.addEventListener('focus',()=>{if(sb&&!document.body.classList.contains('locked'))syncFromCloud(true)});
 document.getElementById('syncBtn').addEventListener('click',()=>syncFromCloud(false));
@@ -1611,9 +1797,14 @@ function openCollectModal(id){
  document.getElementById('collectAmt').value=String(bal);
  setCollectMode('gpay');
  document.getElementById('collectModal').classList.add('open');
+ pushOverlayState('collect');
 }
-function closeCollectModal(){document.getElementById('collectModal').classList.remove('open')}
-document.getElementById('collectModal').addEventListener('click',e=>{if(e.target.id==='collectModal')closeCollectModal()});
+function closeCollectModal(syncHistory=true){
+ const wasOpen=isModalOpen('collectModal');
+ document.getElementById('collectModal').classList.remove('open');
+ if(syncHistory&&wasOpen)popOverlayState('collect');
+}
+document.getElementById('collectModal').addEventListener('click',e=>{if(e.target.id==='collectModal')closeCollectModal(true)});
 document.getElementById('collectForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!sb)return;
@@ -1682,9 +1873,14 @@ function openSlipModal(id){
   <div class="slip-foot">${b.createdBy?`Booked by ${esc(b.createdBy)} &middot; `:''}Issued ${prettyDate(today())} &middot; Thank you for choosing House of Aarvi</div>
  </div>`;
  document.getElementById('slipModal').classList.add('open');
+ pushOverlayState('slip');
 }
-function closeSlipModal(){document.getElementById('slipModal').classList.remove('open')}
-document.getElementById('slipModal').addEventListener('click',e=>{if(e.target.id==='slipModal')closeSlipModal()});
+function closeSlipModal(syncHistory=true){
+ const wasOpen=isModalOpen('slipModal');
+ document.getElementById('slipModal').classList.remove('open');
+ if(syncHistory&&wasOpen)popOverlayState('slip');
+}
+document.getElementById('slipModal').addEventListener('click',e=>{if(e.target.id==='slipModal')closeSlipModal(true)});
 document.getElementById('slipPrintBtn').addEventListener('click',()=>{
  document.body.classList.add('printing-slip');
  window.print();
@@ -1791,6 +1987,7 @@ async function unlockWithClient(client,notify){
  if(!getStaffName())setStaffName('Staff');
  else setStaffName(getStaffName());
  document.body.classList.remove('locked');
+ initHistoryForSession();
  renderAll();
  await syncFromCloud(true);
  await migrateLocalIfAny();
@@ -1806,7 +2003,8 @@ async function unlockWithClient(client,notify){
 }
 function lockCRM(){
  try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}
- closeCollectModal();closeSlipModal();
+ closeExitModalUI();
+ closeCollectModal(false);closeSlipModal(false);
  stopRealtimeSync();
  sb=null;
  bookings=[];
@@ -1819,9 +2017,12 @@ function lockCRM(){
  isSavingExpense=false;
  deletingExpIds.clear();
  syncQueuedOpts=null;
+ allowBrowserExit=false;
  resetExpenseForm();
  renderAll();
- closeDrawer();
+ closeDrawer(false);
+ applyPageUI('dashboard');
+ replaceAppState('base','dashboard');
  document.body.classList.add('locked');
  loginPassword.value='';
  loginPassword.type='password';
