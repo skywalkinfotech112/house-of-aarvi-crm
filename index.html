@@ -14,13 +14,13 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:man
 .nav-label{color:#777;font-size:10px;letter-spacing:1.5px;padding:24px 12px 9px}.nav button{width:100%;border:0;background:transparent;color:#bbb;text-align:left;padding:12px;border-radius:8px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#292929;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.side-foot{margin-top:auto;padding:16px 12px;color:#777;font-size:11px;border-top:1px solid #333}
 .main{margin-left:250px;width:calc(100% - 250px);min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:3}.top-left{display:flex;align-items:center;gap:14px}.topbar h2{font-size:17px;margin:0}.topbar small{color:#888}.avatar{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700}.menu-btn{display:none;background:none;border:0;font-size:22px}
 .content{padding:30px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;gap:15px}.eyebrow{color:#888;text-transform:uppercase;font-size:10px;letter-spacing:1.8px}.page-head h1{font-size:27px;margin:5px 0 0;letter-spacing:-.7px}.page-head p{margin:5px 0 0;color:#777}
-.btn{border:1px solid #111;background:#111;color:white;border-radius:7px;padding:10px 15px;font-weight:600}.btn:hover{background:#333}.btn.light{background:#fff;color:#111;border-color:#ddd}.btn.danger{background:#fff;color:var(--red);border-color:#f0c9c6}.btn.small{padding:7px 11px;font-size:11px;border-radius:6px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn{border:1px solid #111;background:#111;color:white;border-radius:7px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}.btn:hover{background:#333}.btn.light{background:#fff;color:#111;border-color:#ddd}.btn.light:hover{background:#f7f7f7}.btn.danger{background:#fff;color:var(--red);border-color:#f0c9c6}.btn.wa{background:#e8f5ed;color:#18794e;border-color:#bfe3cc}.btn.wa:hover{background:#dbf0e3}.btn.small{padding:7px 11px;font-size:11px;border-radius:6px}.btn:disabled{opacity:.4;cursor:not-allowed}
 .grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:11px}.stat{padding:19px}.stat-top{display:flex;justify-content:space-between;color:#777;font-size:12px}.stat .num{font-size:27px;font-weight:700;margin-top:12px;letter-spacing:-1px}.stat .hint{font-size:11px;color:#999;margin-top:4px}.panel{padding:22px;margin-bottom:18px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel-title h3{margin:0;font-size:15px}.panel-title span{font-size:11px;color:#888}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#444}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #ddd;border-radius:7px;padding:11px 12px;background:#fff;outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:#555;box-shadow:0 0 0 3px #1111110b}.field textarea{min-height:82px;resize:vertical}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{max-width:300px}.toolbar select{width:auto;min-width:150px}.table-wrap{overflow:auto;border:1px solid #e7e7e7;border-radius:12px;background:#fff}table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;background:#fff}th,td{text-align:left;padding:15px 14px;border-bottom:1px solid #eee;font-size:12px;white-space:nowrap}th{background:#f7f7f7;color:#666;font-size:10px;text-transform:uppercase;letter-spacing:1.1px;position:sticky;top:0}tbody tr{transition:background .15s}tbody tr:hover{background:#fafafa}td:first-child{min-width:155px}tr:last-child td{border-bottom:0}.muted{color:#888}.status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:750;letter-spacing:.35px}.status.booked{background:#fce8e6;color:#a12b22}.status.available,.status.paid{background:#e8f5ed;color:#18794e}.status.pending{background:#fff4db;color:#946200}.actions{display:flex;gap:6px}.empty{text-align:center;color:#999;padding:32px!important}
 .check-result{padding:18px;border-radius:9px;margin-top:16px;display:none}.check-result.available{display:block;background:#eaf6ee;border:1px solid #cce8d4;color:#17663f}.check-result.booked{display:block;background:#fff0ee;border:1px solid #f2d1cc;color:#a12b22}.result-title{font-size:20px;font-weight:750}.result-detail{margin-top:8px;font-size:12px;line-height:1.8}
 .quick-grid{grid-template-columns:1.3fr 1fr}.mini-list{display:flex;flex-direction:column}.mini-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}.mini-row:last-child{border:0}.mini-row strong{display:block;font-size:12px}.mini-row small{color:#888}.money{font-variant-numeric:tabular-nums;font-weight:650}
-.notice{font-size:11px;color:#888;margin-top:10px;line-height:1.6}.toast{position:fixed;right:22px;bottom:22px;background:#111;color:white;padding:12px 16px;border-radius:8px;z-index:20;box-shadow:0 8px 30px #0002;display:none}
+.notice{font-size:11px;color:#888;margin-top:10px;line-height:1.6}.toast{position:fixed;right:22px;bottom:22px;background:#111;color:white;padding:12px 16px;border-radius:8px;z-index:1200;box-shadow:0 8px 30px #0002;display:none}
 @media(max-width:900px){.sidebar{transform:translateX(-100%);box-shadow:10px 0 30px #0002}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.menu-btn{display:block}.content{padding:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.topbar{height:62px;padding:0 16px}.content{padding:17px 13px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:23px}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:22px}.stat .stat-top{font-size:10px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar>*{max-width:none!important;width:100%!important}.form-actions{flex-direction:column-reverse}.form-actions .btn{width:100%}}
 @media print{.sidebar,.topbar,.no-print,.btn,.toolbar{display:none!important}.main{margin:0;width:100%}.content{padding:0}.page{display:none!important}#records.page{display:block!important}.panel{border:0;padding:0}body{background:#fff}}
@@ -112,7 +112,70 @@ body.locked .login-screen{display:flex}
 .sync-dot{width:7px;height:7px;border-radius:50%;background:#18794e}
 .sync-pill.syncing .sync-dot{background:#b58100}
 .sync-pill.error .sync-dot{background:#b42318}
-@media print{body.locked .login-screen,body.locked .app{display:none!important}}
+.picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cat-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cat-tab{border:1px solid #ddd;background:#fafafa;color:#444;border-radius:7px;padding:10px 8px;font-size:12px;font-weight:600;text-align:center;transition:background .15s,color .15s,border-color .15s}
+.cat-tab:hover{border-color:#999;color:#111}
+.cat-tab.active{background:#111;color:#fff;border-color:#111}
+.staff-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #e2e2e2;background:#fff;color:#111;border-radius:999px;padding:4px 12px 4px 4px;font-size:12px;font-weight:600}
+.staff-pill:hover{background:#f7f7f7;border-color:#ccc}
+.staff-pill .avatar{width:28px;height:28px;font-size:12px}
+.bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid #e2e2e2;background:#fff;color:#111}
+.bell-btn:hover{background:#f7f7f7;border-color:#ccc}
+.bell-badge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}
+.bell-badge.show{display:inline-flex}
+.today-board{background:#fff;border:1px solid var(--line);border-left:4px solid #111;border-radius:12px;padding:18px 20px;margin-bottom:20px;box-shadow:0 5px 22px rgba(0,0,0,.04)}
+.today-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.today-head h3{margin:0;font-size:15px}
+.today-head span{font-size:11px;color:#777}
+.today-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.today-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid #eaeaea;background:#fafafa}
+.today-item.urgent{background:#fff4f2;border-color:#f2d1cc}
+.today-item.warn{background:#fffaf0;border-color:#f1dfb3}
+.today-item.ok{background:#f2faf5;border-color:#cce8d4}
+.today-item strong{display:block;font-size:13px;color:#111}
+.today-item small{display:block;font-size:11px;color:#666;margin-top:2px;line-height:1.4}
+.today-clear{padding:10px 12px;border-radius:9px;background:#f2faf5;border:1px solid #cce8d4;color:#17663f;font-size:12px;font-weight:600}
+@media(max-width:760px){.today-list{grid-template-columns:1fr}}
+.booking-meta{margin-top:8px;font-size:11px;color:#888;display:flex;flex-wrap:wrap;gap:6px 12px}
+.status.split{background:#ede9fe;color:#5b21b6}
+.check-inline{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#333;padding:8px 0 2px}
+.check-inline input{width:16px;height:16px;accent-color:#111}
+.stats.stats-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1100;overflow-y:auto}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:440px;background:#fff;border:1px solid #e5e5e5;border-radius:15px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.32);margin:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eee;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:16px}
+.modal-close{border:0;background:#f3f3f3;color:#333;width:30px;height:30px;border-radius:50%;font-size:16px;line-height:1;display:grid;place-items:center}
+.modal-close:hover{background:#e5e5e5}
+.modal-summary{background:#f7f7f7;border:1px solid #eaeaea;border-radius:10px;padding:12px;margin-bottom:14px;font-size:12px;line-height:1.65}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.slip-box{border:1px solid #dcdcdc;border-radius:12px;overflow:hidden;background:#fff}
+.slip-head{background:#111;color:#fff;padding:16px;text-align:center;border-bottom:2px solid #c5a15a}
+.slip-head img{width:110px;height:54px;object-fit:contain;display:block;margin:0 auto 6px}
+.slip-head strong{display:block;font-size:14px;letter-spacing:1.4px}
+.slip-head small{display:block;color:#c5a15a;font-size:9px;letter-spacing:1.4px;margin-top:2px}
+.slip-body{padding:16px;font-size:12px}
+.slip-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #ececec}
+.slip-row:last-child{border-bottom:0}
+.slip-row span{color:#666}
+.slip-row strong{text-align:right;color:#111}
+.slip-total{background:#faf8f3;border:1px solid #eadfbf;border-radius:8px;padding:10px 12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.slip-foot{padding:10px 16px 14px;text-align:center;font-size:10px;color:#888;border-top:1px solid #f0f0f0}
+@media(max-width:1100px){.stats.stats-5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.picker-grid{grid-template-columns:minmax(0,1fr);gap:12px}.stats.stats-5{grid-template-columns:repeat(2,minmax(0,1fr))}.modal-card{padding:16px}.modal-actions{flex-direction:column-reverse}.modal-actions .btn{width:100%}.staff-pill span#staffLabel{display:none}}
+.expenses-banner{display:none;background:#fff8eb;border:1px solid #eed6a4;border-left:4px solid #c58f1a;color:#6e4b08;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.expenses-banner.error{background:#fff3f3;border-color:#efc2c2;border-left-color:#c62828;color:#8e1d1d}
+.expenses-banner strong{display:block;margin-bottom:2px;font-size:13px}
+.num.pos{color:var(--green)}.num.neg{color:var(--red)}
+.exp-cat-badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#f4efe5;color:#6a5219}
+.exp-filter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.exp-filter-row .exp-filter-field{display:flex;flex-direction:column;gap:4px;min-width:140px;flex:1}
+.exp-filter-row .exp-filter-field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.exp-pagination{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #eee;font-size:12px;color:var(--muted)}
+.exp-page-btns{display:flex;gap:8px;align-items:center}
+@media print{body.locked .login-screen,body.locked .app{display:none!important}body.printing-slip .app,body.printing-slip #collectModal,body.printing-slip .modal-head,body.printing-slip .modal-actions{display:none!important}body.printing-slip #slipModal{position:static!important;background:#fff!important;padding:0!important;display:block!important}body.printing-slip #slipModal .modal-card{box-shadow:none!important;border:0!important;max-width:420px!important;margin:0 auto!important;padding:0!important}}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
@@ -128,6 +191,10 @@ body.locked .login-screen{display:flex}
     <h1 class="login-title" id="loginTitle">CRM Login</h1>
     <p class="login-sub">Enter your security password to access bookings and payment records.</p>
     <form class="login-form" id="loginForm" autocomplete="off">
+      <div class="field" style="margin-bottom:12px">
+        <label for="loginStaff">Your Name (Staff) *</label>
+        <input id="loginStaff" type="text" maxlength="24" placeholder="e.g. Aarvi / Riya / Kinjal" required>
+      </div>
       <label for="loginPassword">Password</label>
       <div class="pass-wrap">
         <input id="loginPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter password" required>
@@ -149,6 +216,7 @@ body.locked .login-screen{display:flex}
     <button data-page="records"><span class="ico">▤</span>Booking Records</button>
     <button data-page="payments"><span class="ico">₹</span>Payment Summary</button>
     <button data-page="methods"><span class="ico">▣</span>GPay / Cash Details</button>
+    <button data-page="expenses"><span class="ico">⊟</span>Expenses</button>
     <button data-page="reminders"><span class="ico">◷</span>Return Reminders <span id="reminderCount" style="margin-left:auto;background:#c5a15a;color:#111;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
     <button data-page="trash"><span class="ico">♲</span>Trash <span id="trashCount" style="margin-left:auto;background:#333;color:#fff;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
   </nav>
@@ -162,20 +230,31 @@ body.locked .login-screen{display:flex}
 </aside>
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 <main class="main">
-<header class="topbar"><div class="top-left"><button class="menu-btn" id="menuBtn">☰</button><div><h2 id="topTitle">Dashboard</h2><small>Manage your rental bookings</small></div></div><div class="top-right"><button type="button" class="sync-pill" id="syncBtn" title="Refresh bookings from cloud"><span class="sync-dot"></span><span id="syncText">Live</span></button><div class="avatar">A</div></div></header>
+<header class="topbar"><div class="top-left"><button class="menu-btn" id="menuBtn">☰</button><div><h2 id="topTitle">Dashboard</h2><small>Manage your rental bookings</small></div></div><div class="top-right"><button type="button" class="bell-btn" id="todayBellBtn" title="Today's work notifications" aria-label="Today's notifications"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="bell-badge" id="bellBadge">0</span></button><button type="button" class="sync-pill" id="syncBtn" title="Refresh bookings from cloud"><span class="sync-dot"></span><span id="syncText">Live</span></button><button type="button" class="staff-pill" id="staffBtn" title="Change staff name"><span class="avatar" id="staffAvatar">A</span><span id="staffLabel">Staff</span></button></div></header>
 <div class="content">
 <section class="page active" id="dashboard">
  <div class="page-head"><div><div class="eyebrow">Overview</div><h1>Dashboard</h1><p>Your House of Aarvi booking overview.</p></div><button class="btn" onclick="showPage('booking')">＋ Add New Booking</button></div>
+ <div class="today-board" id="todayBoard">
+  <div class="today-head"><h3>Today&rsquo;s Work Notifications</h3><span id="todayDateLabel"></span></div>
+  <div id="todayNotifyBody"></div>
+ </div>
  <div class="grid stats">
   <div class="stat"><div class="stat-top">Total Bookings <span>▤</span></div><div class="num" id="statTotal">0</div><div class="hint">All saved booking entries</div></div>
   <div class="stat"><div class="stat-top">Today's Bookings <span>◷</span></div><div class="num" id="statToday">0</div><div class="hint">Bookings starting today</div></div>
   <div class="stat"><div class="stat-top">Total Rental Value <span>₹</span></div><div class="num" id="statRevenue">₹0</div><div class="hint">Total price of all bookings</div></div>
   <div class="stat"><div class="stat-top">Pending Balance <span>◌</span></div><div class="num" id="statPending">₹0</div><div class="hint">Amount yet to be collected</div></div>
  </div>
+ <div class="grid stats stats-5">
+  <div class="stat"><div class="stat-top">Today&rsquo;s Expenses <span>⊟</span></div><div class="num" id="statExpToday">₹0</div><div class="hint" id="statExpTodayHint">Outflow recorded today</div></div>
+  <div class="stat"><div class="stat-top">This Month Expenses <span>◷</span></div><div class="num" id="statExpMonth">₹0</div><div class="hint">Current month shop expenses</div></div>
+  <div class="stat"><div class="stat-top">Total Expenses <span>−</span></div><div class="num" id="statExpTotal">₹0</div><div class="hint">All recorded expenses</div></div>
+  <div class="stat"><div class="stat-top">Expense Split <span>▣</span></div><div class="num" id="statExpSplit" style="font-size:17px;line-height:1.35">GPay ₹0<br>Cash ₹0</div><div class="hint">GPay vs Cash expenses</div></div>
+  <div class="stat"><div class="stat-top">Net Balance <span>₹</span></div><div class="num" id="statNetBalance">₹0</div><div class="hint" id="statNetHint">Rental collected &minus; Expenses</div></div>
+ </div>
  <div class="grid quick-grid">
   <div class="panel"><div class="panel-title"><h3>Recent Booking Records</h3><button class="btn light small" onclick="showPage('records')">View All</button></div><div class="mini-list" id="recentList"></div></div>
-  <div class="panel"><div class="panel-title"><h3>Quick Availability Check</h3><span>Design + date</span></div>
-   <div class="form-grid"><div class="field"><label>Design Number</label><input id="quickDesign" placeholder="e.g. A-101"></div><div class="field"><label>Booking Date</label><input id="quickDate" type="date"></div></div>
+  <div class="panel"><div class="panel-title"><h3>Quick Availability Check</h3><span>Category + design + date</span></div>
+   <div class="form-grid"><div class="field full" id="quickPickerMount"></div><div class="field full"><label>Booking Date</label><input id="quickDate" type="date"></div></div>
    <div style="margin-top:14px"><button class="btn" onclick="quickCheck()">Check Now</button></div><div id="quickResult" class="check-result"></div>
    <div class="notice">Check whether a design is already booked for a specific date. For multi-day rentals, use the availability page and enter the full date range.</div>
   </div>
@@ -188,12 +267,16 @@ body.locked .login-screen{display:flex}
   <div class="form-grid">
    <div class="field"><label>Customer Name *</label><input id="customer" required placeholder="Enter customer name"></div>
    <div class="field"><label>Mobile Number</label><input id="mobile" inputmode="tel" placeholder="Enter mobile number"></div>
-   <div class="field"><label>Design Number *</label><input id="design" required maxlength="10" placeholder="Up to 10 characters"></div>
+   <div class="field full" id="bookingPickerMount"></div>
    <div class="field"><label>Booking Date *</label><input id="bookDate" type="date" required></div>
    <div class="field"><label>Return Date</label><input id="returnDate" type="date"></div>
    <div class="field"><label>Total Rental Price (₹) *</label><input id="price" type="number" min="0" step="0.01" required placeholder="0"></div>
    <div class="field"><label>Advance Received (₹)</label><input id="advance" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
-   <div class="field"><label>Payment Method *</label><select id="paymentMethod" required><option value="gpay">GPay</option><option value="cash">Cash</option></select></div>
+   <div class="field"><label>Payment Method *</label><select id="paymentMethod" required><option value="gpay">GPay</option><option value="cash">Cash</option><option value="split">Split (GPay + Cash)</option></select></div>
+   <div class="field"><label>Security Deposit (₹)</label><input id="deposit" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+   <div class="field full" id="splitPayFields" style="display:none"><div class="picker-grid"><div class="field"><label for="gpayPaidInput">GPay Amount (₹)</label><input id="gpayPaidInput" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><div class="field"><label for="cashPaidInput">Cash Amount (₹)</label><input id="cashPaidInput" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div></div></div>
+   <div class="field"><label>Deposit Method</label><select id="depositMethod"><option value="cash">Cash</option><option value="gpay">GPay</option></select></div>
+   <div class="field" id="depositReturnedWrap" style="display:none;justify-content:flex-end"><label class="check-inline"><input type="checkbox" id="depositReturned"> Security deposit returned</label></div>
    <div class="field full"><label>Note</label><textarea id="note" placeholder="Additional details..."></textarea></div>
   </div>
   <div class="form-actions"><button type="button" class="btn light" id="cancelEdit" style="display:none" onclick="resetForm()">Cancel Edit</button><button class="btn" type="submit" id="saveBtn">Save Booking</button></div>
@@ -201,9 +284,9 @@ body.locked .login-screen{display:flex}
  <p class="notice">* Required fields. A booking blocks the design from the Booking Date through the Return Date (inclusive). If Return Date is empty, only the Booking Date is blocked.</p>
 </section>
 <section class="page" id="availability">
- <div class="page-head"><div><div class="eyebrow">Inventory check</div><h1>Check Date Availability</h1><p>Find out whether a choli design is free or already booked.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">Inventory check</div><h1>Check Date Availability</h1><p>Find out whether a saree, choli, or other design is free or already booked.</p></div></div>
  <div class="panel"><div class="form-grid">
-  <div class="field"><label>Design Number *</label><input id="checkDesign" placeholder="Enter design number"></div>
+  <div class="field full" id="checkPickerMount"></div>
   <div class="field"><label>From Date *</label><input id="checkFrom" type="date"></div>
   <div class="field"><label>To Date</label><input id="checkTo" type="date"></div>
  </div><div style="margin-top:18px"><button class="btn" onclick="checkAvailability()">Check Availability</button></div><div id="availabilityResult" class="check-result"></div></div>
@@ -216,27 +299,96 @@ body.locked .login-screen{display:flex}
 </section>
 <section class="page" id="payments">
  <div class="page-head"><div><div class="eyebrow">Accounts</div><h1>Payment Summary</h1><p>Track rental value, advance received and pending amount.</p></div></div>
- <div class="grid stats">
+ <div class="grid stats stats-5">
   <div class="stat"><div class="stat-top">Total Rental Value</div><div class="num" id="payTotal">₹0</div></div>
-  <div class="stat"><div class="stat-top">Advance Collected</div><div class="num" id="payAdvance">₹0</div></div>
+  <div class="stat"><div class="stat-top">Rental Collected</div><div class="num" id="payAdvance">₹0</div></div>
   <div class="stat"><div class="stat-top">Balance Due</div><div class="num" id="payBalance">₹0</div></div>
   <div class="stat"><div class="stat-top">Fully Paid Bookings</div><div class="num" id="payPaid">0</div></div>
+  <div class="stat"><div class="stat-top">Deposit Held</div><div class="num" id="payDepositHeld">₹0</div><div class="hint">Refundable security</div></div>
  </div>
- <div class="panel"><div class="panel-title"><h3>Pending Payments</h3></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Design</th><th>Mobile</th><th>Total Price</th><th>Advance</th><th>Balance Due</th></tr></thead><tbody id="pendingBody"></tbody></table></div></div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-top">Total Expenses</div><div class="num" id="payExpTotal">₹0</div><div class="hint" id="payExpBreak">GPay ₹0 &middot; Cash ₹0</div></div>
+  <div class="stat"><div class="stat-top">Net Balance</div><div class="num" id="payNetBalance">₹0</div><div class="hint">Rental Collected &minus; Expenses</div></div>
+  <div class="stat"><div class="stat-top">Net GPay</div><div class="num" id="payNetGpay">₹0</div><div class="hint" id="payNetGpayHint">In ₹0 &minus; Out ₹0</div></div>
+  <div class="stat"><div class="stat-top">Net Cash</div><div class="num" id="payNetCash">₹0</div><div class="hint" id="payNetCashHint">In ₹0 &minus; Out ₹0</div></div>
+ </div>
+ <div class="panel">
+  <div class="panel-title"><h3>Pending Payments (To Collect)</h3><span id="pendingCount">0 pending</span></div>
+  <div class="toolbar no-print"><input id="pendingSearch" placeholder="Search pending customer, mobile or design..."></div>
+  <div class="booking-card-grid" id="pendingCards"></div>
+ </div>
 </section>
 <section class="page" id="methods">
  <div class="page-head"><div><div class="eyebrow">Payment collection</div><h1>GPay / Cash Details</h1><p>See how much advance has been received through each payment method and view customer-wise entries.</p></div></div>
  <div class="grid stats">
-  <div class="stat"><div class="stat-top">Total Received by GPay</div><div class="num" id="gpayTotal">₹0</div><div class="hint">Advance recorded as GPay</div></div>
-  <div class="stat"><div class="stat-top">Total Received by Cash</div><div class="num" id="cashTotal">₹0</div><div class="hint">Advance recorded as Cash</div></div>
-  <div class="stat"><div class="stat-top">Total Advance Received</div><div class="num" id="methodTotal">₹0</div><div class="hint">GPay + Cash</div></div>
+  <div class="stat"><div class="stat-top">Total Received by GPay</div><div class="num" id="gpayTotal">₹0</div><div class="hint">Rental payments via GPay</div></div>
+  <div class="stat"><div class="stat-top">Total Received by Cash</div><div class="num" id="cashTotal">₹0</div><div class="hint">Rental payments via Cash</div></div>
+  <div class="stat"><div class="stat-top">Total Rental Collected</div><div class="num" id="methodTotal">₹0</div><div class="hint">GPay + Cash</div></div>
   <div class="stat"><div class="stat-top">Payment Entries</div><div class="num" id="methodCount">0</div><div class="hint">All recorded bookings</div></div>
  </div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-top">GPay Expenses</div><div class="num" id="methodGpayExp">₹0</div><div class="hint">Outflow via GPay</div></div>
+  <div class="stat"><div class="stat-top">Cash Expenses</div><div class="num" id="methodCashExp">₹0</div><div class="hint">Outflow via Cash</div></div>
+  <div class="stat"><div class="stat-top">Net GPay</div><div class="num" id="methodNetGpay">₹0</div><div class="hint">GPay Collected &minus; Expenses</div></div>
+  <div class="stat"><div class="stat-top">Net Cash</div><div class="num" id="methodNetCash">₹0</div><div class="hint">Cash Collected &minus; Expenses</div></div>
+ </div>
  <div class="panel">
-  <div class="panel-title"><h3>Payment Entries by Method</h3><span>Customer name and advance amount</span></div>
-  <div class="toolbar no-print"><select id="methodFilter"><option value="">All Methods</option><option value="gpay">GPay Only</option><option value="cash">Cash Only</option></select><input id="methodSearch" placeholder="Search customer or design..."></div>
-  <div class="table-wrap"><table><thead><tr><th>Customer Name</th><th>Design Number</th><th>Booking Date</th><th>Payment Method</th><th>Advance Received</th><th>Mobile</th></tr></thead><tbody id="methodBody"></tbody></table></div>
-  <div class="notice">This summary adds the Advance amount entered in each booking and groups it by the selected payment method. If a customer pays the remaining balance later, update the booking's advance amount and payment method accordingly.</div>
+  <div class="panel-title"><h3>Payment Entries by Method</h3><span>GPay, Cash, and Split breakdown</span></div>
+  <div class="toolbar no-print"><select id="methodFilter"><option value="">All Methods</option><option value="gpay">Includes GPay</option><option value="cash">Includes Cash</option><option value="split">Split Only (GPay + Cash)</option></select><input id="methodSearch" placeholder="Search customer or design..."></div>
+  <div class="table-wrap"><table><thead><tr><th>Customer Name</th><th>Design Number</th><th>Booking Date</th><th>Method</th><th>GPay</th><th>Cash</th><th>Total Paid</th><th>Mobile</th></tr></thead><tbody id="methodBody"></tbody></table></div>
+  <div class="notice">This summary adds GPay and Cash rental collections (both initial advance and collected balance payments). Refundable security deposits are tracked separately in Payment Summary.</div>
+ </div>
+</section>
+<section class="page" id="expenses">
+ <div class="page-head"><div><div class="eyebrow">Accounts</div><h1>Expenses</h1><p>Record shop expenses, compare GPay &amp; Cash outflows, and track true net rental balance.</p></div><button type="button" class="btn light no-print" id="exportExpBtn">⇩ Export Expenses CSV</button></div>
+ <div class="expenses-banner" id="expUnavailableBanner" role="status"></div>
+ <div class="grid stats stats-5">
+  <div class="stat"><div class="stat-top">Rental Collected</div><div class="num" id="expSumRental">₹0</div><div class="hint">Excl. security deposit</div></div>
+  <div class="stat"><div class="stat-top">Total Expenses</div><div class="num" id="expSumTotal">₹0</div><div class="hint" id="expSumCountHint">0 saved entries</div></div>
+  <div class="stat"><div class="stat-top">Net Balance</div><div class="num" id="expSumNet">₹0</div><div class="hint">Rental Collected &minus; Expenses</div></div>
+  <div class="stat"><div class="stat-top">Net GPay</div><div class="num" id="expSumNetGpay">₹0</div><div class="hint" id="expSumGpayHint">In ₹0 &minus; Out ₹0</div></div>
+  <div class="stat"><div class="stat-top">Net Cash</div><div class="num" id="expSumNetCash">₹0</div><div class="hint" id="expSumCashHint">In ₹0 &minus; Out ₹0</div></div>
+ </div>
+ <div class="grid stats">
+  <div class="stat"><div class="stat-top">GPay Collected</div><div class="num" id="expGpayIn">₹0</div><div class="hint">Rental via GPay</div></div>
+  <div class="stat"><div class="stat-top">GPay Expenses</div><div class="num" id="expGpayOut">₹0</div><div class="hint">Paid via GPay</div></div>
+  <div class="stat"><div class="stat-top">Cash Collected</div><div class="num" id="expCashIn">₹0</div><div class="hint">Rental via Cash</div></div>
+  <div class="stat"><div class="stat-top">Cash Expenses</div><div class="num" id="expCashOut">₹0</div><div class="hint">Paid via Cash</div></div>
+ </div>
+ <div class="panel no-print" style="margin-bottom:16px">
+  <div class="panel-title"><h3 id="expFormTitle">Add Expense</h3><span id="expFormHint">Positive amount &amp; method required</span></div>
+  <form id="expenseForm" autocomplete="off">
+   <input type="hidden" id="expEditId">
+   <div class="grid two">
+    <div class="field"><label for="expTitle">Expense Title *</label><input id="expTitle" maxlength="120" required placeholder="e.g. Dry cleaning 10 cholis"></div>
+    <div class="field"><label for="expCategory">Category *</label><select id="expCategory" required><option value="Dry Cleaning / Laundry">Dry Cleaning / Laundry</option><option value="Alteration / Tailoring">Alteration / Tailoring</option><option value="Purchase / Stock">Purchase / Stock</option><option value="Shop Rent">Shop Rent</option><option value="Electricity">Electricity</option><option value="Staff / Salary">Staff / Salary</option><option value="Packing / Misc">Packing / Misc</option><option value="Other">Other</option></select></div>
+    <div class="field"><label for="expAmount">Amount (₹) *</label><input id="expAmount" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="Enter amount"></div>
+    <div class="field"><label for="expPaymentMethod">Payment Method *</label><select id="expPaymentMethod" required><option value="cash">Cash</option><option value="gpay">GPay</option></select></div>
+    <div class="field"><label for="expDate">Expense Date *</label><input id="expDate" type="date" required></div>
+    <div class="field"><label for="expNote">Note (Optional)</label><input id="expNote" maxlength="250" placeholder="Vendor, bill no., or remarks..."></div>
+   </div>
+   <div class="actions" style="margin-top:14px">
+    <button class="btn" type="submit" id="expSaveBtn">Save Expense</button>
+    <button class="btn light" type="button" id="expCancelEdit" style="display:none">Cancel Edit</button>
+    <button class="btn light" type="button" id="expResetBtn">Clear</button>
+   </div>
+  </form>
+ </div>
+ <div class="panel">
+  <div class="panel-title"><h3>Expense Entries</h3><span id="expFilteredMeta">0 entries &middot; ₹0</span></div>
+  <div class="toolbar no-print">
+   <input id="expSearch" placeholder="Search expense title, note or staff...">
+   <select id="expFilterCat"><option value="">All Categories</option><option value="Dry Cleaning / Laundry">Dry Cleaning / Laundry</option><option value="Alteration / Tailoring">Alteration / Tailoring</option><option value="Purchase / Stock">Purchase / Stock</option><option value="Shop Rent">Shop Rent</option><option value="Electricity">Electricity</option><option value="Staff / Salary">Staff / Salary</option><option value="Packing / Misc">Packing / Misc</option><option value="Other">Other</option></select>
+   <button type="button" class="btn light small" id="expClearFiltersBtn">Reset Filters</button>
+  </div>
+  <div class="exp-filter-row no-print">
+   <div class="exp-filter-field"><label for="expFilterMonth">Monthly Filter</label><input id="expFilterMonth" type="month"></div>
+   <div class="exp-filter-field"><label for="expFilterFrom">From Date</label><input id="expFilterFrom" type="date"></div>
+   <div class="exp-filter-field"><label for="expFilterTo">To Date</label><input id="expFilterTo" type="date"></div>
+  </div>
+  <div class="booking-card-grid" id="expensesCards"></div>
+  <div class="exp-pagination no-print" id="expPagination" style="display:none"></div>
+  <div class="notice">Security deposits (held or returned) are never included in Rental Collected or Net Balance calculations.</div>
  </div>
 </section>
 
@@ -261,23 +413,181 @@ body.locked .login-screen{display:flex}
   <div class="notice">Restoring a booking puts it back into Booking Records and makes its dates unavailable again. Permanent deletion cannot be undone.</div>
  </div>
 </section>
-</div></main></div><div class="toast" id="toast"></div>
+</div></main></div>
+<div class="modal-backdrop" id="collectModal" role="dialog" aria-modal="true" aria-labelledby="collectTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="collectTitle">Collect Balance Payment</h3><button type="button" class="modal-close" onclick="closeCollectModal()" aria-label="Close">&times;</button></div>
+    <div class="modal-summary" id="collectInfo"></div>
+    <form id="collectForm">
+      <input type="hidden" id="collectId">
+      <div class="field" style="margin-bottom:12px">
+        <label>Payment Method *</label>
+        <div class="cat-tabs" id="collectMethodTabs" role="group" aria-label="Collection method">
+          <button type="button" class="cat-tab active" data-cm="gpay" aria-pressed="true">GPay</button>
+          <button type="button" class="cat-tab" data-cm="cash" aria-pressed="false">Cash</button>
+          <button type="button" class="cat-tab" data-cm="split" aria-pressed="false">Split</button>
+        </div>
+      </div>
+      <div class="field" id="collectSingleWrap" style="margin-bottom:12px">
+        <label for="collectAmt">Amount Collecting (₹) *</label>
+        <input id="collectAmt" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+      </div>
+      <div class="picker-grid" id="collectSplitWrap" style="display:none;margin-bottom:12px">
+        <div class="field"><label for="collectGpay">GPay (₹)</label><input id="collectGpay" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+        <div class="field"><label for="collectCash">Cash (₹)</label><input id="collectCash" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn light" onclick="closeCollectModal()">Cancel</button>
+        <button type="submit" class="btn" id="collectSubmitBtn">Confirm Payment</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal-backdrop" id="slipModal" role="dialog" aria-modal="true" aria-labelledby="slipTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="slipTitle">Booking Slip / Receipt</h3><button type="button" class="modal-close" onclick="closeSlipModal()" aria-label="Close">&times;</button></div>
+    <div id="slipPreview"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn light" onclick="closeSlipModal()">Close</button>
+      <button type="button" class="btn light" id="slipPrintBtn">PDF / Print</button>
+      <button type="button" class="btn wa" id="slipShareBtn">Share / Save Image</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 const SUPABASE_URL='https://sincdpbfmckrbsenezmh.supabase.co';
 const SUPABASE_KEY='sb_publishable_alu-9AS-d_cIVU63YROvcA_dXtkwOfP';
 const AUTH_KEY='house_of_aarvi_pin_v1';
+const STAFF_KEY='house_of_aarvi_staff_v1';
 const LEGACY_KEY='house_of_aarvi_bookings_v1';
 const LEGACY_TRASH_KEY='house_of_aarvi_trash_v1';
 const MIGRATED_KEY='house_of_aarvi_migrated_v1';
 
 let bookings=[];
 let trash=[];
+let expenses=[];
+let expensesUnavailable=false;
+let expensesStatusMsg='';
+let expPage=1;
+const EXP_PAGE_SIZE=20;
+let lastSyncFingerprint='';
+let isSavingExpense=false;
+const deletingExpIds=new Set();
 let sb=null;
 let syncChannel=null;
 let syncTimer=null;
 let isSyncing=false;
+let activeSyncPromise=null;
+let syncQueuedOpts=null;
+
+function genId(){
+ return (window.crypto&&typeof window.crypto.randomUUID==='function')
+  ?window.crypto.randomUUID()
+  :(String(Date.now())+'-'+Math.random().toString(36).slice(2,10));
+}
+function round2(n){return Math.round(Number(n||0)*100)/100}
+function isMissingRelationError(err){
+ if(!err)return false;
+ const msg=String(err.message||err.details||'');
+ return err.code==='PGRST205'||err.code==='42P01'||/does not exist|Could not find the table|schema cache/i.test(msg);
+}
+function rowToExpense(r){
+ return {
+  id:String(r.id),
+  title:r.title||'',
+  category:r.category||'Other',
+  amount:round2(Number(r.amount||0)),
+  paymentMethod:r.payment_method==='gpay'?'gpay':'cash',
+  expDate:r.exp_date||'',
+  note:r.note||'',
+  createdBy:r.created_by||'',
+  updatedBy:r.updated_by||'',
+  createdAt:r.created_at||new Date().toISOString(),
+  updatedAt:r.updated_at||r.created_at||''
+ };
+}
+function expenseToRow(e){
+ return {
+  id:String(e.id),
+  title:String(e.title||'').trim(),
+  category:e.category||'Other',
+  amount:round2(Number(e.amount||0)),
+  payment_method:e.paymentMethod==='gpay'?'gpay':'cash',
+  exp_date:e.expDate,
+  note:e.note||'',
+  created_by:e.createdBy||'',
+  updated_by:e.updatedBy||'',
+  created_at:e.createdAt||new Date().toISOString()
+ };
+}
+function computeFinancialSummary(bookingsList,expensesList,todayKey){
+ const refDay=todayKey||today();
+ const monthKey=refDay.slice(0,7);
+ let rentalCollected=0,gpayCollected=0,cashCollected=0;
+ for(const b of (bookingsList||[])){
+  rentalCollected+=Number(b.advance||0);
+  gpayCollected+=Number(b.gpayPaid||0);
+  cashCollected+=Number(b.cashPaid||0);
+ }
+ let totalExpenses=0,gpayExpenses=0,cashExpenses=0,todayExpenses=0,monthExpenses=0,todayExpCount=0;
+ for(const e of (expensesList||[])){
+  const amt=Number(e.amount||0);
+  totalExpenses+=amt;
+  if(e.paymentMethod==='gpay')gpayExpenses+=amt; else cashExpenses+=amt;
+  if(e.expDate===refDay){todayExpenses+=amt;todayExpCount++}
+  if((e.expDate||'').startsWith(monthKey))monthExpenses+=amt;
+ }
+ rentalCollected=round2(rentalCollected);
+ gpayCollected=round2(gpayCollected);
+ cashCollected=round2(cashCollected);
+ totalExpenses=round2(totalExpenses);
+ gpayExpenses=round2(gpayExpenses);
+ cashExpenses=round2(cashExpenses);
+ todayExpenses=round2(todayExpenses);
+ monthExpenses=round2(monthExpenses);
+ return {
+  rentalCollected,
+  gpayCollected,
+  cashCollected,
+  totalExpenses,
+  gpayExpenses,
+  cashExpenses,
+  todayExpenses,
+  todayExpCount,
+  monthExpenses,
+  netBalance:round2(rentalCollected-totalExpenses),
+  netGpay:round2(gpayCollected-gpayExpenses),
+  netCash:round2(cashCollected-cashExpenses)
+ };
+}
+function setNetNum(el,val){
+ if(!el)return;
+ el.textContent=money(val);
+ el.classList.remove('pos','neg');
+ if(val>0)el.classList.add('pos');
+ else if(val<0)el.classList.add('neg');
+}
+
+function getStaffName(){
+ try{return (localStorage.getItem(STAFF_KEY)||'').trim()}catch(e){return ''}
+}
+function setStaffName(name){
+ const clean=String(name||'').trim().slice(0,24);
+ try{if(clean)localStorage.setItem(STAFF_KEY,clean)}catch(e){}
+ const lbl=document.getElementById('staffLabel'),av=document.getElementById('staffAvatar'),inp=document.getElementById('loginStaff');
+ if(lbl)lbl.textContent=clean||'Staff';
+ if(av)av.textContent=(clean||'A').charAt(0).toUpperCase();
+ if(inp&&clean)inp.value=clean;
+ return clean;
+}
 
 function rowToBooking(r){
+ const adv=Number(r.advance||0);
+ const pm=r.payment_method||'gpay';
+ let gp=r.gpay_paid!=null?Number(r.gpay_paid):0;
+ let cp=r.cash_paid!=null?Number(r.cash_paid):0;
+ if(gp===0&&cp===0&&adv>0){gp=pm==='gpay'?adv:0;cp=pm==='cash'?adv:0}
  return {
   id:String(r.id),
   customer:r.customer||'',
@@ -286,13 +596,23 @@ function rowToBooking(r){
   bookDate:r.book_date||'',
   returnDate:r.return_date||r.book_date||'',
   price:Number(r.price||0),
-  advance:Number(r.advance||0),
-  paymentMethod:r.payment_method||'gpay',
+  advance:adv,
+  gpayPaid:gp,
+  cashPaid:cp,
+  paymentMethod:pm,
+  paymentLog:Array.isArray(r.payment_log)?r.payment_log:[],
+  deposit:Number(r.deposit||0),
+  depositMethod:r.deposit_method||'cash',
+  depositReturned:Boolean(r.deposit_returned),
+  depositReturnedAt:r.deposit_returned_at||null,
+  createdBy:r.created_by||'',
+  updatedBy:r.updated_by||'',
   note:r.note||'',
   returned:Boolean(r.returned),
   returnedAt:r.returned_at||null,
   deletedAt:r.deleted_at||null,
-  createdAt:r.created_at||new Date().toISOString()
+  createdAt:r.created_at||new Date().toISOString(),
+  updatedAt:r.updated_at||r.created_at||''
  };
 }
 function bookingToRow(b){
@@ -305,7 +625,16 @@ function bookingToRow(b){
   return_date:b.returnDate||b.bookDate,
   price:Number(b.price||0),
   advance:Number(b.advance||0),
+  gpay_paid:Number(b.gpayPaid||0),
+  cash_paid:Number(b.cashPaid||0),
   payment_method:b.paymentMethod||'gpay',
+  payment_log:Array.isArray(b.paymentLog)?b.paymentLog:[],
+  deposit:Number(b.deposit||0),
+  deposit_method:b.depositMethod||'cash',
+  deposit_returned:Boolean(b.depositReturned),
+  deposit_returned_at:b.depositReturnedAt||null,
+  created_by:b.createdBy||'',
+  updated_by:b.updatedBy||'',
   note:b.note||'',
   returned:Boolean(b.returned),
   returned_at:b.returnedAt||null,
@@ -338,27 +667,88 @@ async function verifyPinWithCloud(pin){
   return {ok:false,networkError:true,message:'Unable to reach cloud server. Check internet connection.'};
  }
 }
-async function syncFromCloud(quiet=false){
- if(!sb||isSyncing)return false;
- isSyncing=true;
- setSyncState('syncing','Syncing…');
- try{
-  const {data,error}=await sb.from('bookings').select('*').order('created_at',{ascending:false});
-  if(error)throw error;
-  const all=(data||[]).map(rowToBooking);
-  bookings=all.filter(b=>!b.deletedAt);
-  trash=all.filter(b=>Boolean(b.deletedAt));
-  renderAll();
-  setSyncState('','Live');
-  if(!quiet)showToast('Synced with cloud.');
-  return true;
- }catch(e){
-  setSyncState('error','Offline');
-  if(!quiet)showToast('Cloud sync failed. Check internet.');
-  return false;
- }finally{
-  isSyncing=false;
+async function syncFromCloud(quiet=false,forceRender=false){
+ if(!sb)return false;
+ if(isSyncing){
+  syncQueuedOpts={
+   quiet:syncQueuedOpts?(syncQueuedOpts.quiet&&quiet):quiet,
+   forceRender:(syncQueuedOpts?syncQueuedOpts.forceRender:false)||forceRender
+  };
+  return activeSyncPromise?await activeSyncPromise:false;
  }
+ isSyncing=true;
+ activeSyncPromise=(async ()=>{
+  let nextOpts={quiet,forceRender};
+  let lastOk=false;
+  try{
+   while(nextOpts&&sb&&!document.body.classList.contains('locked')){
+    const curQuiet=nextOpts.quiet;
+    const curForce=nextOpts.forceRender;
+    nextOpts=null;
+    setSyncState('syncing','Syncing…');
+    try{
+     const client=sb;
+     const [bRes,eRes]=await Promise.allSettled([
+      client.from('bookings').select('*').order('created_at',{ascending:false}),
+      client.from('expenses').select('*').order('exp_date',{ascending:false}).order('created_at',{ascending:false})
+     ]);
+     if(!sb||sb!==client||document.body.classList.contains('locked'))return false;
+     if(bRes.status==='rejected')throw bRes.reason;
+     if(bRes.value.error)throw bRes.value.error;
+     const all=(bRes.value.data||[]).map(rowToBooking);
+     bookings=all.filter(b=>!b.deletedAt);
+     trash=all.filter(b=>Boolean(b.deletedAt));
+
+     if(eRes.status==='rejected'){
+      expensesUnavailable=false;
+      expensesStatusMsg='Could not load expenses from cloud. Check internet and tap Sync.';
+     }else if(eRes.value.error){
+      if(isMissingRelationError(eRes.value.error)){
+       expenses=[];
+       expensesUnavailable=true;
+       expensesStatusMsg='Expenses table (public.expenses) is not migrated in Supabase yet. Bookings continue normally; apply supabase_expenses_migration.sql manually in Supabase SQL Editor to enable cloud expenses.';
+      }else{
+       expensesUnavailable=false;
+       expensesStatusMsg='Could not load expenses: '+(eRes.value.error.message||'Cloud error');
+      }
+     }else{
+      expensesUnavailable=false;
+      expensesStatusMsg='';
+      expenses=(eRes.value.data||[]).map(rowToExpense);
+     }
+
+     const sig=[
+      all.length,all.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.price,x.advance,x.deposit,x.depositReturned?1:0,x.returned?1:0,x.deletedAt||''].join(':')).join('|'),
+      expenses.length,expenses.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.amount,x.paymentMethod,x.expDate].join(':')).join('|'),
+      expensesUnavailable?'1':'0',expensesStatusMsg
+     ].join('#');
+     if(!curQuiet||curForce||sig!==lastSyncFingerprint){
+      lastSyncFingerprint=sig;
+      renderAll();
+     }
+     setSyncState('','Live');
+     if(!curQuiet)showToast('Synced with cloud.');
+     lastOk=true;
+    }catch(e){
+     if(sb&&!document.body.classList.contains('locked')){
+      setSyncState('error','Offline');
+      if(!curQuiet)showToast('Cloud sync failed. Check internet.');
+     }
+     lastOk=false;
+    }
+    if(syncQueuedOpts&&sb&&!document.body.classList.contains('locked')){
+     nextOpts=syncQueuedOpts;
+     syncQueuedOpts=null;
+    }
+   }
+   return lastOk;
+  }finally{
+   isSyncing=false;
+   syncQueuedOpts=null;
+   activeSyncPromise=null;
+  }
+ })();
+ return await activeSyncPromise;
 }
 async function migrateLocalIfAny(){
  if(!sb)return;
@@ -412,7 +802,7 @@ function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFract
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function today(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=({dashboard:'Dashboard',booking:document.getElementById('editId').value?'Edit Booking':'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',reminders:'Return Reminders',trash:'Trash'})[id];closeDrawer();if(id==='records')renderRecords();if(id==='payments')renderPayments();if(id==='methods')renderMethods();if(id==='reminders')renderReminders();if(id==='trash')renderTrash();if(id==='dashboard')renderDashboard();window.scrollTo(0,0)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('topTitle').textContent=({dashboard:'Dashboard',booking:document.getElementById('editId').value?'Edit Booking':'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',reminders:'Return Reminders',trash:'Trash'})[id];closeDrawer();if(id==='records')renderRecords();if(id==='payments')renderPayments();if(id==='methods')renderMethods();if(id==='expenses'){const dEl=document.getElementById('expDate');if(dEl&&!dEl.value&&!document.getElementById('expEditId').value)dEl.value=today();renderExpenses()}if(id==='reminders')renderReminders();if(id==='trash')renderTrash();if(id==='dashboard')renderDashboard();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 const sidebarEl=document.getElementById('sidebar');
 const drawerBackdrop=document.getElementById('drawerBackdrop');
@@ -427,27 +817,186 @@ window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawer()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sb&&!document.body.classList.contains('locked'))syncFromCloud(true)});
 window.addEventListener('focus',()=>{if(sb&&!document.body.classList.contains('locked'))syncFromCloud(true)});
 document.getElementById('syncBtn').addEventListener('click',()=>syncFromCloud(false));
+function bindZeroClear(el){
+ if(!el)return;
+ el.addEventListener('focus',()=>{if(el.value==='0')el.value=''});
+ el.addEventListener('blur',()=>{if(el.value.trim()==='')el.value='0'});
+}
 const advanceInput=document.getElementById('advance');
-advanceInput.addEventListener('focus',()=>{if(advanceInput.value==='0')advanceInput.value=''});
-advanceInput.addEventListener('blur',()=>{if(advanceInput.value.trim()==='')advanceInput.value='0'});
+const depositInput=document.getElementById('deposit');
+const gpayPaidInput=document.getElementById('gpayPaidInput');
+const cashPaidInput=document.getElementById('cashPaidInput');
+const paymentMethodEl=document.getElementById('paymentMethod');
+const splitPayFieldsEl=document.getElementById('splitPayFields');
+[advanceInput,depositInput,gpayPaidInput,cashPaidInput,document.getElementById('collectGpay'),document.getElementById('collectCash')].forEach(bindZeroClear);
+function syncSplitInputsUI(){
+ const isSplit=paymentMethodEl.value==='split';
+ splitPayFieldsEl.style.display=isSplit?'block':'none';
+ advanceInput.readOnly=isSplit;
+ if(isSplit)advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
+}
+depositInput.addEventListener('input',()=>{
+ if(document.getElementById('editId').value){
+  document.getElementById('depositReturnedWrap').style.display=Number(depositInput.value||0)>0?'flex':'none';
+ }
+});
+paymentMethodEl.addEventListener('change',()=>{
+ if(paymentMethodEl.value==='split'){
+  const cur=Number(advanceInput.value||0);
+  if(Number(gpayPaidInput.value||0)===0&&Number(cashPaidInput.value||0)===0&&cur>0){
+   gpayPaidInput.value=String(cur);cashPaidInput.value='0';
+  }
+ }
+ syncSplitInputsUI();
+});
+[gpayPaidInput,cashPaidInput].forEach(el=>el.addEventListener('input',()=>{
+ if(paymentMethodEl.value==='split')advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
+}));
 document.getElementById('bookDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
+const DESIGN_RANGES={saree:{label:'Saree',min:501,max:524},choli:{label:'Choli',min:101,max:156}};
+const pickerState={};
+function normDesign(s){return String(s||'').trim().replace(/\s+/g,' ')}
+function mountDesignPicker(mountId,prefix,required){
+ const mount=document.getElementById(mountId);
+ if(!mount)return;
+ const star=required?' *':'';
+ mount.innerHTML=`<div class="picker-grid">
+  <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category">
+   <button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>
+   <button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>
+   <button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>
+  </div></div>
+  <div class="field"><label for="${prefix}DesignSelect">Design Number${star}</label>
+   <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, or Other first</option></select>
+   <input id="${prefix}DesignOther" type="text" maxlength="24" placeholder="Enter design number manually" style="display:none">
+  </div>
+ </div>`;
+ pickerState[prefix]={cat:''};
+ mount.querySelectorAll('.cat-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>selectPickerCategory(prefix,btn.dataset.cat,true));
+ });
+}
+function selectPickerCategory(prefix,cat,focusField=false){
+ const mount=document.getElementById(prefix+'PickerMount');
+ if(!mount)return;
+ pickerState[prefix]={cat};
+ mount.querySelectorAll('.cat-tab').forEach(btn=>{
+  const on=btn.dataset.cat===cat;
+  btn.classList.toggle('active',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+ });
+ const sel=document.getElementById(prefix+'DesignSelect');
+ const inp=document.getElementById(prefix+'DesignOther');
+ const lbl=mount.querySelector('label[for]');
+ if(cat==='other'){
+  sel.style.display='none';
+  sel.disabled=true;
+  inp.style.display='block';
+  lbl.setAttribute('for',prefix+'DesignOther');
+  if(focusField)inp.focus();
+  return;
+ }
+ inp.style.display='none';
+ sel.style.display='block';
+ lbl.setAttribute('for',prefix+'DesignSelect');
+ const cfg=DESIGN_RANGES[cat];
+ if(!cfg){
+  sel.innerHTML='<option value="">Select Saree, Choli, or Other first</option>';
+  sel.disabled=true;
+  return;
+ }
+ sel.disabled=false;
+ const opts=[`<option value="">Select ${cfg.label} (${cfg.min}&ndash;${cfg.max})</option>`];
+ for(let n=cfg.min;n<=cfg.max;n++)opts.push(`<option value="${n}">${n}</option>`);
+ sel.innerHTML=opts.join('');
+ if(focusField)sel.focus();
+}
+function getPickerDesign(prefix){
+ const cat=(pickerState[prefix]||{}).cat||'';
+ if(!cat)return {ok:false,error:'Please select Saree, Choli, or Other first.',value:''};
+ if(cat==='other'){
+  const inp=document.getElementById(prefix+'DesignOther');
+  const val=normDesign(inp?inp.value:'');
+  if(!val){if(inp)inp.focus();return {ok:false,error:'Please enter the design number.',value:''}}
+  return {ok:true,value:val};
+ }
+ const sel=document.getElementById(prefix+'DesignSelect');
+ const num=sel?sel.value:'';
+ if(!num){if(sel)sel.focus();return {ok:false,error:`Please select a ${DESIGN_RANGES[cat].label} design number.`,value:''}}
+ return {ok:true,value:`${DESIGN_RANGES[cat].label} ${num}`};
+}
+function setPickerDesign(prefix,rawDesign){
+ const val=normDesign(rawDesign);
+ if(!val){
+  const inp=document.getElementById(prefix+'DesignOther');
+  if(inp)inp.value='';
+  selectPickerCategory(prefix,'',false);
+  return;
+ }
+ const m=val.match(/^(saree|choli)\s+(\d+)$/i);
+ let cat='',num='';
+ if(m){
+  const maybeCat=m[1].toLowerCase(),n=Number(m[2]);
+  if(n>=DESIGN_RANGES[maybeCat].min&&n<=DESIGN_RANGES[maybeCat].max){cat=maybeCat;num=String(n)}
+ }else if(/^\d+$/.test(val)){
+  const n=Number(val);
+  if(n>=DESIGN_RANGES.saree.min&&n<=DESIGN_RANGES.saree.max){cat='saree';num=String(n)}
+  else if(n>=DESIGN_RANGES.choli.min&&n<=DESIGN_RANGES.choli.max){cat='choli';num=String(n)}
+ }
+ if(cat){
+  selectPickerCategory(prefix,cat,false);
+  document.getElementById(prefix+'DesignSelect').value=num;
+ }else{
+  selectPickerCategory(prefix,'other',false);
+  document.getElementById(prefix+'DesignOther').value=val;
+ }
+}
+mountDesignPicker('quickPickerMount','quick',false);
+mountDesignPicker('bookingPickerMount','booking',true);
+mountDesignPicker('checkPickerMount','check',true);
+
 function overlaps(aStart,aEnd,bStart,bEnd){return aStart<=bEnd&&bStart<=aEnd}
-function conflicts(design,from,to,excludeId=''){return bookings.filter(b=>b.id!==excludeId&&b.design.toLowerCase()===design.toLowerCase()&&overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))}
+function conflicts(design,from,to,excludeId=''){const target=normDesign(design).toLowerCase();return bookings.filter(b=>b.id!==excludeId&&normDesign(b.design).toLowerCase()===target&&overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))}
 document.getElementById('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!sb){showToast('Not connected to cloud.');return}
+ const picked=getPickerDesign('booking');
+ if(!picked.ok){showToast(picked.error);return}
  let id=document.getElementById('editId').value;
  const existing=id?bookings.find(x=>x.id===id):null;
+ const staff=getStaffName()||'Staff';
+ const pm=paymentMethodEl.value||'gpay';
+ const gpayVal=pm==='split'?Number(gpayPaidInput.value||0):(pm==='gpay'?Number(advance.value||0):0);
+ const cashVal=pm==='split'?Number(cashPaidInput.value||0):(pm==='cash'?Number(advance.value||0):0);
+ const advTotal=pm==='split'?(gpayVal+cashVal):Number(advance.value||0);
+ const resolvedPm=(gpayVal>0&&cashVal>0)?'split':(pm==='split'?(cashVal>0?'cash':'gpay'):pm);
+ const depAmt=Number(depositInput.value||0);
+ const depReturned=Boolean(id&&depAmt>0&&document.getElementById('depositReturned').checked);
+ let log=existing&&Array.isArray(existing.paymentLog)?[...existing.paymentLog]:[];
+ if(!existing&&advTotal>0){
+  log=[{amount:advTotal,gpay:gpayVal,cash:cashVal,method:resolvedPm,type:'advance',at:new Date().toISOString(),by:staff}];
+ }else if(existing&&(advTotal!==existing.advance||gpayVal!==existing.gpayPaid||cashVal!==existing.cashPaid)){
+  log.push({amount:advTotal,gpay:gpayVal,cash:cashVal,method:resolvedPm,type:'edited',at:new Date().toISOString(),by:staff});
+ }
  let b={
   id:id||String(Date.now()),
   customer:customer.value.trim(),
   mobile:mobile.value.trim(),
-  design:design.value.trim(),
+  design:picked.value,
   bookDate:bookDate.value,
   returnDate:returnDate.value||bookDate.value,
   price:Number(price.value),
-  advance:Number(advance.value||0),
-  paymentMethod:paymentMethod.value||'gpay',
+  advance:advTotal,
+  gpayPaid:gpayVal,
+  cashPaid:cashVal,
+  paymentMethod:resolvedPm,
+  paymentLog:log,
+  deposit:depAmt,
+  depositMethod:document.getElementById('depositMethod').value||'cash',
+  depositReturned:depReturned,
+  depositReturnedAt:depReturned?(existing&&existing.depositReturnedAt?existing.depositReturnedAt:new Date().toISOString()):null,
+  createdBy:existing?(existing.createdBy||staff):staff,
+  updatedBy:staff,
   note:note.value.trim(),
   returned:existing?Boolean(existing.returned):false,
   returnedAt:existing?existing.returnedAt:null,
@@ -487,42 +1036,195 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   else saveBtnEl.textContent=prevLabel;
  }
 });
-function resetForm(){document.getElementById('bookingForm').reset();document.getElementById('editId').value='';document.getElementById('bookDate').value=today();document.getElementById('advance').value='0';document.getElementById('bookingHeading').textContent='New Booking Entry';document.getElementById('saveBtn').textContent='Save Booking';document.getElementById('cancelEdit').style.display='none'}
-function editBooking(id){let b=bookings.find(x=>x.id===id);if(!b)return;showPage('booking');editId.value=b.id;customer.value=b.customer;mobile.value=b.mobile;design.value=b.design;bookDate.value=b.bookDate;returnDate.value=b.returnDate||'';price.value=b.price;advance.value=b.advance;paymentMethod.value=b.paymentMethod||'gpay';note.value=b.note||'';bookingHeading.textContent='Edit Booking';saveBtn.textContent='Update Booking';cancelEdit.style.display='inline-block';document.getElementById('topTitle').textContent='Edit Booking'}
+function resetForm(){
+ document.getElementById('bookingForm').reset();
+ document.getElementById('editId').value='';
+ setPickerDesign('booking','');
+ document.getElementById('bookDate').value=today();
+ advanceInput.value='0';
+ depositInput.value='0';
+ gpayPaidInput.value='0';
+ cashPaidInput.value='0';
+ document.getElementById('depositMethod').value='cash';
+ document.getElementById('depositReturned').checked=false;
+ document.getElementById('depositReturnedWrap').style.display='none';
+ syncSplitInputsUI();
+ document.getElementById('bookingHeading').textContent='New Booking Entry';
+ document.getElementById('saveBtn').textContent='Save Booking';
+ document.getElementById('cancelEdit').style.display='none';
+}
+function editBooking(id){
+ let b=bookings.find(x=>x.id===id);if(!b)return;
+ showPage('booking');
+ editId.value=b.id;
+ customer.value=b.customer;
+ mobile.value=b.mobile;
+ setPickerDesign('booking',b.design);
+ bookDate.value=b.bookDate;
+ returnDate.value=b.returnDate||'';
+ price.value=b.price;
+ advanceInput.value=b.advance;
+ gpayPaidInput.value=b.gpayPaid||0;
+ cashPaidInput.value=b.cashPaid||0;
+ paymentMethodEl.value=(b.gpayPaid>0&&b.cashPaid>0)?'split':(b.paymentMethod||'gpay');
+ syncSplitInputsUI();
+ depositInput.value=b.deposit||0;
+ document.getElementById('depositMethod').value=b.depositMethod||'cash';
+ document.getElementById('depositReturned').checked=Boolean(b.depositReturned);
+ document.getElementById('depositReturnedWrap').style.display=(b.deposit>0)?'flex':'none';
+ note.value=b.note||'';
+ bookingHeading.textContent='Edit Booking';
+ saveBtn.textContent='Update Booking';
+ cancelEdit.style.display='inline-block';
+ document.getElementById('topTitle').textContent='Edit Booking';
+}
 async function deleteBooking(id){
  let b=bookings.find(x=>x.id===id);if(!b||!sb)return;
  if(!confirm(`Move booking for ${b.customer} (${b.design}) to Trash? You can restore it later.`))return;
- const {error}=await sb.from('bookings').update({deleted_at:new Date().toISOString()}).eq('id',id);
+ const {error}=await sb.from('bookings').update({deleted_at:new Date().toISOString(),updated_by:getStaffName()||'Staff'}).eq('id',id);
  if(error){showToast('Failed to move booking to Trash.');return}
  await syncFromCloud(true);broadcastSync();showToast('Booking moved to Trash.');
 }
 function status(b){return b.advance>=b.price?'paid':'pending'}
-function methodLabel(b){return (b.paymentMethod||'gpay')==='cash'?'Cash':'GPay'}
-function renderDashboard(){let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);statTotal.textContent=bookings.length;statToday.textContent=bookings.filter(b=>b.bookDate===today()).length;statRevenue.textContent=money(total);statPending.textContent=money(Math.max(0,total-adv));recentList.innerHTML=bookings.slice(0,5).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>${esc(b.bookDate)} · ${esc(b.mobile||'No mobile')}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>'}
+function methodLabel(b){
+ if(b.gpayPaid>0&&b.cashPaid>0)return 'Split';
+ if(b.paymentMethod==='split')return 'Split';
+ return (b.paymentMethod||'gpay')==='cash'?'Cash':'GPay';
+}
+function methodTone(b){
+ const m=methodLabel(b).toLowerCase();
+ return m==='cash'?'pending':m==='split'?'split':'available';
+}
+function staffMetaHTML(b){
+ const parts=[];
+ if(b.createdBy)parts.push(`Added by <b>${esc(b.createdBy)}</b>`);
+ if(b.updatedBy&&b.updatedBy!==b.createdBy)parts.push(`Updated by <b>${esc(b.updatedBy)}</b>`);
+ return parts.length?`<div class="booking-meta">${parts.map(p=>`<span>${p}</span>`).join('')}</div>`:'';
+}
+function normalizeIndianPhone(mobile){
+ let d=String(mobile||'').replace(/\D/g,'');
+ if(d.length===11&&d.startsWith('0'))d=d.slice(1);
+ if(d.length===10)return '91'+d;
+ if(d.length>=11&&d.length<=15)return d;
+ return '';
+}
+function buildWhatsAppMessage(b,mode,stateLabel){
+ const bal=Math.max(0,Number(b.price||0)-Number(b.advance||0));
+ const balLine=bal>0?`બાકી રકમ: ${money(bal)}`:'પેમેન્ટ સ્ટેટસ: પૂર્ણ (Paid)';
+ if(mode==='payment'){
+  return `નમસ્તે ${b.customer},\nHouse of Aarvi તરફથી તમારા બુકિંગ (${b.design} · ${prettyDate(b.bookDate)}) માટે બાકી પેમેન્ટની યાદ.\n\nકુલ રકમ: ${money(b.price)}\nજમા: ${money(b.advance)}\nબાકી રકમ: ${money(bal)}\n\nકૃપા કરીને બાકી રકમ જમા કરાવશો. આભાર!`;
+ }
+ if(mode==='reminder'){
+  const remExtra=bal>0?`\nબાકી રકમ: ${money(bal)}`:'';
+  if(stateLabel==='Overdue')return `નમસ્તે ${b.customer}, House of Aarvi તરફથી યાદ અપાવવાનું કે તમારી ડિઝાઇન ${b.design} ની રિટર્ન તારીખ (${prettyDate(b.returnDate)}) વીતી ગઈ છે. કૃપા કરીને વહેલી તકે પરત કરવા વિનંતી.${remExtra}`;
+  if(stateLabel==='Due Today')return `નમસ્તે ${b.customer}, House of Aarvi તરફથી યાદ અપાવવાનું કે તમારી ડિઝાઇન ${b.design} આજે (${prettyDate(b.returnDate)}) રિટર્ન કરવાની છે.${remExtra}\nઆભાર!`;
+  if(stateLabel==='Due Tomorrow')return `નમસ્તે ${b.customer}, House of Aarvi તરફથી યાદ અપાવવાનું કે તમારી ડિઝાઇન ${b.design} આવતીકાલે (${prettyDate(b.returnDate)}) રિટર્ન કરવાની છે.${remExtra}\nઆભાર!`;
+  return `નમસ્તે ${b.customer}, House of Aarvi તરફથી તમારી ડિઝાઇન ${b.design} ની રિટર્ન તારીખ ${prettyDate(b.returnDate)} છે.${remExtra}\nઆભાર!`;
+ }
+ return `નમસ્તે ${b.customer},\nHouse of Aarvi માં તમારું બુકિંગ કન્ફર્મ થયું છે.\n\nડિઝાઇન: ${b.design}\nબુકિંગ તારીખ: ${prettyDate(b.bookDate)}\nરિટર્ન તારીખ: ${prettyDate(b.returnDate||b.bookDate)}\nકુલ રકમ: ${money(b.price)}\nજમા (Advance): ${money(b.advance)}\n${balLine}\n\nઆભાર!`;
+}
+function contactActionsHTML(b,mode,stateLabel=''){
+ const phone=normalizeIndianPhone(b.mobile);
+ const callIco='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+ const waIco='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+ if(!phone)return `<button type="button" class="btn light small" disabled title="No valid mobile number">${callIco}Call</button><button type="button" class="btn wa small" disabled title="No valid mobile number">${waIco}WhatsApp</button>`;
+ const telHref='tel:+'+phone;
+ const waHref='https://wa.me/'+phone+'?text='+encodeURIComponent(buildWhatsAppMessage(b,mode,stateLabel));
+ return `<a class="btn light small" href="${telHref}">${callIco}Call</a><a class="btn wa small" href="${waHref}" target="_blank" rel="noopener noreferrer">${waIco}WhatsApp</a>`;
+}
+function jumpToReminders(filter){
+ showPage('reminders');
+ reminderFilter.value=filter;
+ reminderDate.value='';
+ reminderSearch.value='';
+ renderReminders();
+}
+function jumpToTodayBookings(){
+ showPage('records');
+ recordSearch.value='';
+ recordPayment.value='';
+ recordDate.value=today();
+ renderRecords();
+}
+function getTodaySummary(){
+ const tKey=today();
+ const tomKey=shiftDateKey(tKey,1);
+ const overdue=bookings.filter(b=>b.returnDate&&!b.returned&&b.returnDate<tKey);
+ const dueToday=bookings.filter(b=>b.returnDate&&!b.returned&&b.returnDate===tKey);
+ const dueTomorrow=bookings.filter(b=>b.returnDate&&!b.returned&&b.returnDate===tomKey);
+ const pickupsToday=bookings.filter(b=>b.bookDate===tKey);
+ const pendingList=bookings.filter(b=>status(b)==='pending');
+ const pendingTotal=pendingList.reduce((s,b)=>s+Math.max(0,b.price-b.advance),0);
+ return {tKey,overdue,dueToday,dueTomorrow,pickupsToday,pendingList,pendingTotal};
+}
+function renderTodayNotifications(){
+ const {tKey,overdue,dueToday,dueTomorrow,pickupsToday,pendingList,pendingTotal}=getTodaySummary();
+ const urgentCount=overdue.length+dueToday.length+pickupsToday.length;
+ const badge=document.getElementById('bellBadge');
+ if(badge){
+  badge.textContent=urgentCount>99?'99+':String(urgentCount);
+  badge.classList.toggle('show',urgentCount>0);
+ }
+ const lbl=document.getElementById('todayDateLabel');
+ if(lbl)lbl.textContent=`${prettyDate(tKey)} · Tomorrow returns: ${dueTomorrow.length}`;
+ const body=document.getElementById('todayNotifyBody');
+ if(!body)return;
+ const preview=arr=>arr.slice(0,2).map(b=>`${esc(b.customer)} (${esc(b.design)})`).join(', ')+(arr.length>2?` +${arr.length-2} more`:'');
+ const items=[];
+ if(overdue.length)items.push(`<div class="today-item urgent"><div><strong>${overdue.length} Overdue Return${overdue.length>1?'s':''}</strong><small>${preview(overdue)}</small></div><button type="button" class="btn danger small" onclick="jumpToReminders('overdue')">View</button></div>`);
+ if(dueToday.length)items.push(`<div class="today-item warn"><div><strong>${dueToday.length} Return${dueToday.length>1?'s':''} Due Today</strong><small>${preview(dueToday)}</small></div><button type="button" class="btn small" onclick="jumpToReminders('today')">View</button></div>`);
+ if(pickupsToday.length)items.push(`<div class="today-item ok"><div><strong>${pickupsToday.length} Booking${pickupsToday.length>1?'s':''} Starting Today</strong><small>${preview(pickupsToday)}</small></div><button type="button" class="btn light small" onclick="jumpToTodayBookings()">View</button></div>`);
+ if(pendingList.length)items.push(`<div class="today-item warn"><div><strong>${money(pendingTotal)} Pending (${pendingList.length} Customer${pendingList.length>1?'s':''})</strong><small>${preview(pendingList)}</small></div><button type="button" class="btn light small" onclick="showPage('payments')">Collect</button></div>`);
+ body.innerHTML=items.length?`<div class="today-list">${items.join('')}</div>`:'<div class="today-clear">All clear for today! No overdue returns, pickups, or pending payments.</div>';
+}
+document.getElementById('todayBellBtn').addEventListener('click',()=>{showPage('dashboard');document.getElementById('todayBoard').scrollIntoView({behavior:'smooth',block:'nearest'})});
+function renderDashboard(){
+ renderTodayNotifications();
+ let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);
+ statTotal.textContent=bookings.length;
+ statToday.textContent=bookings.filter(b=>b.bookDate===today()).length;
+ statRevenue.textContent=money(total);
+ statPending.textContent=money(Math.max(0,total-adv));
+ const fs=computeFinancialSummary(bookings,expenses,today());
+ document.getElementById('statExpToday').textContent=money(fs.todayExpenses);
+ document.getElementById('statExpTodayHint').textContent=fs.todayExpCount?`${fs.todayExpCount} entry today`:'Outflow recorded today';
+ document.getElementById('statExpMonth').textContent=money(fs.monthExpenses);
+ document.getElementById('statExpTotal').textContent=money(fs.totalExpenses);
+ document.getElementById('statExpSplit').innerHTML=`GPay ${money(fs.gpayExpenses)}<br>Cash ${money(fs.cashExpenses)}`;
+ setNetNum(document.getElementById('statNetBalance'),fs.netBalance);
+ document.getElementById('statNetHint').textContent=`Rental ${money(fs.rentalCollected)} − Exp ${money(fs.totalExpenses)}`;
+ recentList.innerHTML=bookings.slice(0,5).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>${esc(b.bookDate)} · ${esc(b.mobile||'No mobile')}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>';
+}
 function renderRecords(){
  let q=recordSearch.value.toLowerCase(),d=recordDate.value,p=recordPayment.value;
- let arr=bookings.filter(b=>(!q||[b.customer,b.mobile,b.design].join(' ').toLowerCase().includes(q))&&(!d||b.bookDate===d)&&(!p||status(b)===p))
+ let arr=bookings.filter(b=>(!q||[b.customer,b.mobile,b.design,b.createdBy,b.updatedBy].join(' ').toLowerCase().includes(q))&&(!d||b.bookDate===d)&&(!p||status(b)===p))
  .sort((a,b)=>(a.bookDate||'').localeCompare(b.bookDate||'')||(a.customer||'').localeCompare(b.customer||''));
- recordsCards.innerHTML=arr.map(b=>`<article class="booking-card">
+ recordsCards.innerHTML=arr.map(b=>{
+  const bal=Math.max(0,b.price-b.advance);
+  const splitHint=(b.gpayPaid>0&&b.cashPaid>0)?` (G ${money(b.gpayPaid)} / C ${money(b.cashPaid)})`:'';
+  const depHtml=b.deposit>0?`<div class="booking-field"><label>Security Deposit (${esc((b.depositMethod||'cash').toUpperCase())})</label><strong>${money(b.deposit)} &middot; ${b.depositReturned?'Returned':'Held'}</strong></div>`:'';
+  return `<article class="booking-card">
  <div class="booking-card-head"><div><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">Design No. ${esc(b.design)}</div></div>
- <div class="booking-badges"><span class="status ${b.paymentMethod==='cash'?'pending':'available'}">${methodLabel(b).toUpperCase()}</span><span class="status ${status(b)}">${status(b).toUpperCase()}</span></div></div>
+ <div class="booking-badges"><span class="status ${methodTone(b)}">${methodLabel(b).toUpperCase()}</span><span class="status ${status(b)}">${status(b).toUpperCase()}</span></div></div>
  <div class="booking-fields">
  <div class="booking-field"><label>Booking Date</label><strong>${esc(b.bookDate)}</strong></div>
  <div class="booking-field"><label>Return Date</label><strong>${esc(b.returnDate||b.bookDate)}</strong></div>
  <div class="booking-field"><label>Mobile Number</label><strong>${esc(b.mobile||'—')}</strong></div>
  <div class="booking-field"><label>Total Price</label><strong>${money(b.price)}</strong></div>
- <div class="booking-field"><label>Advance</label><strong>${money(b.advance)}</strong></div>
- <div class="booking-field"><label>Balance Due</label><strong>${money(Math.max(0,b.price-b.advance))}</strong></div></div>
+ <div class="booking-field"><label>Paid So Far</label><strong>${money(b.advance)}${splitHint}</strong></div>
+ <div class="booking-field"><label>Balance Due</label><strong>${money(bal)}</strong></div>${depHtml}</div>
  ${b.note?`<div class="booking-note"><b>Note:</b> ${esc(b.note)}</div>`:''}
- <div class="booking-card-actions no-print"><button class="btn light small" onclick="editBooking('${b.id}')">Edit Booking</button><button class="btn danger small" onclick="deleteBooking('${b.id}')">Move to Trash</button></div>
- </article>`).join('')||'<div class="empty" style="grid-column:1/-1;background:#fafafa;border:1px dashed #ddd;border-radius:10px">No matching booking records found.</div>';
+ ${staffMetaHTML(b)}
+ <div class="booking-card-actions no-print">${bal>0?`<button class="btn small" onclick="openCollectModal('${b.id}')">Collect Balance</button>`:''}<button class="btn light small" onclick="openSlipModal('${b.id}')">Slip / Bill</button>${contactActionsHTML(b,'booking')}<button class="btn light small" onclick="editBooking('${b.id}')">Edit</button><button class="btn danger small" onclick="deleteBooking('${b.id}')">Trash</button></div>
+ </article>`;
+ }).join('')||'<div class="empty" style="grid-column:1/-1;background:#fafafa;border:1px dashed #ddd;border-radius:10px">No matching booking records found.</div>';
  recordCount.textContent=`Showing ${arr.length} of ${bookings.length} booking(s).`;
 }
 ['recordSearch','recordDate','recordPayment'].forEach(id=>document.getElementById(id).addEventListener('input',renderRecords));
 function clearFilters(){recordSearch.value='';recordDate.value='';recordPayment.value='';renderRecords()}
 function resultHTML(matches,designNo,from,to){if(matches.length){let b=matches[0];return `<div class="result-title">✕ BOOKED</div><div>This design is not available for the selected date range.</div><div class="result-detail"><b>Design:</b> ${esc(designNo)}<br><b>Conflicting booking:</b> ${esc(b.customer)}<br><b>Booked from:</b> ${esc(b.bookDate)} <b>to</b> ${esc(b.returnDate||b.bookDate)}<br><b>Mobile:</b> ${esc(b.mobile||'—')}</div>`}return `<div class="result-title">✓ AVAILABLE</div><div>This design is free for the selected date range.</div><div class="result-detail"><b>Design:</b> ${esc(designNo)}<br><b>Checked dates:</b> ${esc(from)} to ${esc(to)}</div>`}
-async function checkAvailability(){let d=checkDesign.value.trim(),f=checkFrom.value,t=checkTo.value||f;if(!d||!f){showToast('Enter design number and from date.');return}if(t<f){showToast('To date cannot be before from date.');return}await syncFromCloud(true);let m=conflicts(d,f,t);availabilityResult.className='check-result '+(m.length?'booked':'available');availabilityResult.innerHTML=resultHTML(m,d,f,t)}
-async function quickCheck(){let d=quickDesign.value.trim(),f=quickDate.value;if(!d||!f){showToast('Enter design number and date.');return}await syncFromCloud(true);let m=conflicts(d,f,f);quickResult.className='check-result '+(m.length?'booked':'available');quickResult.innerHTML=resultHTML(m,d,f,f)}
+async function checkAvailability(){const picked=getPickerDesign('check');if(!picked.ok){showToast(picked.error);return}let d=picked.value,f=checkFrom.value,t=checkTo.value||f;if(!f){showToast('Enter from date.');return}if(t<f){showToast('To date cannot be before from date.');return}await syncFromCloud(true);let m=conflicts(d,f,t);availabilityResult.className='check-result '+(m.length?'booked':'available');availabilityResult.innerHTML=resultHTML(m,d,f,t)}
+async function quickCheck(){const picked=getPickerDesign('quick');if(!picked.ok){showToast(picked.error);return}let d=picked.value,f=quickDate.value;if(!f){showToast('Enter date.');return}await syncFromCloud(true);let m=conflicts(d,f,f);quickResult.className='check-result '+(m.length?'booked':'available');quickResult.innerHTML=resultHTML(m,d,f,f)}
 
 function dateKeyLocal(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function shiftDateKey(key,days){let d=new Date(key+'T12:00:00');d.setDate(d.getDate()+days);return dateKeyLocal(d)}
@@ -547,14 +1249,18 @@ function renderReminders(){
  reminderCards.innerHTML=arr.map(b=>{
   let state=b.returnDate<todayKey?'Overdue':b.returnDate===todayKey?'Due Today':b.returnDate===tomorrowKey?'Due Tomorrow':'Upcoming';
   let tone=state==='Overdue'?'booked':state==='Due Today'?'pending':'available';
-  return `<article class="booking-card"><div class="booking-card-head"><div><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">Design ${esc(b.design)} · ${esc(b.mobile||'No mobile')}</div></div><div class="booking-badges"><span class="status ${tone}">${state}</span></div></div><div class="booking-fields"><div class="booking-field"><label>Return Date</label><strong>${prettyDate(b.returnDate)}</strong></div><div class="booking-field"><label>Booking Date</label><strong>${prettyDate(b.bookDate)}</strong></div><div class="booking-field"><label>Rental Price</label><strong>${money(b.price)}</strong></div></div><div class="booking-card-actions"><button class="btn light small" onclick="editBooking('${b.id}')">View / Edit Booking</button><button class="btn small" onclick="markReturned('${b.id}')">Mark Returned</button></div></article>`;
+  return `<article class="booking-card"><div class="booking-card-head"><div><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">Design ${esc(b.design)} · ${esc(b.mobile||'No mobile')}</div></div><div class="booking-badges"><span class="status ${tone}">${state}</span></div></div><div class="booking-fields"><div class="booking-field"><label>Return Date</label><strong>${prettyDate(b.returnDate)}</strong></div><div class="booking-field"><label>Booking Date</label><strong>${prettyDate(b.bookDate)}</strong></div><div class="booking-field"><label>Balance Due</label><strong>${money(Math.max(0,b.price-b.advance))}</strong></div>${b.deposit>0?`<div class="booking-field"><label>Security Deposit</label><strong>${money(b.deposit)} &middot; ${b.depositReturned?'Returned':'Held'}</strong></div>`:''}</div>${staffMetaHTML(b)}<div class="booking-card-actions no-print">${contactActionsHTML(b,'reminder',state)}<button class="btn light small" onclick="editBooking('${b.id}')">View / Edit</button><button class="btn small" onclick="markReturned('${b.id}')">Mark Returned</button></div></article>`;
  }).join('')||'<div class="empty" style="grid-column:1/-1">No return reminders match your filters.</div>';
 }
 function clearReminderFilters(){reminderSearch.value='';reminderFilter.value='all';reminderDate.value='';renderReminders()}
 async function markReturned(id){
  let b=bookings.find(x=>x.id===id);if(!b||!sb)return;
  if(!confirm(`Mark ${b.customer}'s ${b.design} as returned? This removes the return reminder but keeps the booking record.`))return;
- const {error}=await sb.from('bookings').update({returned:true,returned_at:new Date().toISOString()}).eq('id',id);
+ const upd={returned:true,returned_at:new Date().toISOString(),updated_by:getStaffName()||'Staff'};
+ if(b.deposit>0&&!b.depositReturned&&confirm(`Also mark ${money(b.deposit)} security deposit as returned to ${b.customer}?`)){
+  upd.deposit_returned=true;upd.deposit_returned_at=new Date().toISOString();
+ }
+ const {error}=await sb.from('bookings').update(upd).eq('id',id);
  if(error){showToast('Failed to update return status.');return}
  await syncFromCloud(true);broadcastSync();showToast('Marked as returned.');
 }
@@ -591,46 +1297,529 @@ async function emptyTrash(){
  if(error){showToast('Failed to empty Trash.');return}
  await syncFromCloud(true);broadcastSync();showToast('Trash emptied.');
 }
-function renderPayments(){let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);payTotal.textContent=money(total);payAdvance.textContent=money(adv);payBalance.textContent=money(Math.max(0,total-adv));payPaid.textContent=bookings.filter(b=>status(b)==='paid').length;let arr=bookings.filter(b=>status(b)==='pending');pendingBody.innerHTML=arr.map(b=>`<tr><td>${esc(b.customer)}</td><td>${esc(b.design)}</td><td>${esc(b.mobile||'—')}</td><td>${money(b.price)}</td><td>${money(b.advance)}</td><td><b>${money(Math.max(0,b.price-b.advance))}</b></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No pending payments. Great work!</td></tr>'}
+function renderPayments(){
+ let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);
+ let depHeld=bookings.filter(b=>b.deposit>0&&!b.depositReturned).reduce((s,b)=>s+b.deposit,0);
+ payTotal.textContent=money(total);payAdvance.textContent=money(adv);payBalance.textContent=money(Math.max(0,total-adv));
+ payPaid.textContent=bookings.filter(b=>status(b)==='paid').length;
+ payDepositHeld.textContent=money(depHeld);
+ const fs=computeFinancialSummary(bookings,expenses,today());
+ document.getElementById('payExpTotal').textContent=money(fs.totalExpenses);
+ document.getElementById('payExpBreak').textContent=`GPay ${money(fs.gpayExpenses)} · Cash ${money(fs.cashExpenses)}`;
+ setNetNum(document.getElementById('payNetBalance'),fs.netBalance);
+ setNetNum(document.getElementById('payNetGpay'),fs.netGpay);
+ document.getElementById('payNetGpayHint').textContent=`In ${money(fs.gpayCollected)} − Out ${money(fs.gpayExpenses)}`;
+ setNetNum(document.getElementById('payNetCash'),fs.netCash);
+ document.getElementById('payNetCashHint').textContent=`In ${money(fs.cashCollected)} − Out ${money(fs.cashExpenses)}`;
+ const q=(document.getElementById('pendingSearch').value||'').trim().toLowerCase();
+ let arr=bookings.filter(b=>status(b)==='pending'&&(!q||[b.customer,b.mobile,b.design].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>(b.price-b.advance)-(a.price-a.advance));
+ document.getElementById('pendingCount').textContent=`${arr.length} customer(s) pending`;
+ document.getElementById('pendingCards').innerHTML=arr.map(b=>{
+  const bal=Math.max(0,b.price-b.advance);
+  return `<article class="booking-card">
+   <div class="booking-card-head"><div><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">${esc(b.design)} &middot; ${esc(b.mobile||'No mobile')}</div></div><div class="booking-badges"><span class="status pending">DUE ${money(bal)}</span></div></div>
+   <div class="booking-fields">
+    <div class="booking-field"><label>Total Price</label><strong>${money(b.price)}</strong></div>
+    <div class="booking-field"><label>Paid So Far</label><strong>${money(b.advance)}</strong></div>
+    <div class="booking-field"><label>Balance Due</label><strong style="color:var(--red)">${money(bal)}</strong></div>
+    <div class="booking-field"><label>Booking Date</label><strong>${prettyDate(b.bookDate)}</strong></div>
+    <div class="booking-field"><label>Return Date</label><strong>${prettyDate(b.returnDate||b.bookDate)}</strong></div>
+   </div>
+   ${staffMetaHTML(b)}
+   <div class="booking-card-actions no-print"><button class="btn small" onclick="openCollectModal('${b.id}')">Collect Balance</button>${contactActionsHTML(b,'payment')}<button class="btn light small" onclick="openSlipModal('${b.id}')">Slip / Bill</button></div>
+  </article>`;
+ }).join('')||'<div class="empty" style="grid-column:1/-1;background:#fafafa;border:1px dashed #ddd;border-radius:10px">No pending payments. Great work!</div>';
+}
+document.getElementById('pendingSearch').addEventListener('input',renderPayments);
 function renderMethods(){
- let g=bookings.filter(b=>(b.paymentMethod||'gpay')==='gpay'),c=bookings.filter(b=>b.paymentMethod==='cash');
- let gt=g.reduce((s,b)=>s+Number(b.advance||0),0),ct=c.reduce((s,b)=>s+Number(b.advance||0),0);
+ let gt=bookings.reduce((s,b)=>s+Number(b.gpayPaid||0),0),ct=bookings.reduce((s,b)=>s+Number(b.cashPaid||0),0);
  gpayTotal.textContent=money(gt);cashTotal.textContent=money(ct);methodTotal.textContent=money(gt+ct);
  methodCount.textContent=bookings.length;
+ const fs=computeFinancialSummary(bookings,expenses,today());
+ document.getElementById('methodGpayExp').textContent=money(fs.gpayExpenses);
+ document.getElementById('methodCashExp').textContent=money(fs.cashExpenses);
+ setNetNum(document.getElementById('methodNetGpay'),fs.netGpay);
+ setNetNum(document.getElementById('methodNetCash'),fs.netCash);
  let f=methodFilter.value,q=methodSearch.value.toLowerCase();
- let arr=bookings.filter(b=>(!f||(b.paymentMethod||'gpay')===f)&&(!q||[b.customer,b.design,b.mobile].join(' ').toLowerCase().includes(q)));
- methodBody.innerHTML=arr.map(b=>`<tr><td><b>${esc(b.customer)}</b></td><td>${esc(b.design)}</td><td>${esc(b.bookDate)}</td><td><span class="status ${(b.paymentMethod||'gpay')==='cash'?'pending':'available'}">${methodLabel(b).toUpperCase()}</span></td><td><b>${money(b.advance)}</b></td><td>${esc(b.mobile||'—')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No payment entries found.</td></tr>';
+ let arr=bookings.filter(b=>{
+  const matchMethod=!f||(f==='gpay'&&b.gpayPaid>0)||(f==='cash'&&b.cashPaid>0)||(f==='split'&&b.gpayPaid>0&&b.cashPaid>0);
+  const matchQuery=!q||[b.customer,b.design,b.mobile].join(' ').toLowerCase().includes(q);
+  return matchMethod&&matchQuery;
+ });
+ methodBody.innerHTML=arr.map(b=>`<tr><td><b>${esc(b.customer)}</b></td><td>${esc(b.design)}</td><td>${esc(b.bookDate)}</td><td><span class="status ${methodTone(b)}">${methodLabel(b).toUpperCase()}</span></td><td class="money">${money(b.gpayPaid)}</td><td class="money">${money(b.cashPaid)}</td><td><b>${money(b.advance)}</b></td><td>${esc(b.mobile||'—')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No payment entries found.</td></tr>';
 }
 ['methodFilter','methodSearch'].forEach(id=>document.getElementById(id).addEventListener('input',renderMethods));
-function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderTrash();renderReminders()}
-function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Booking Date','Return Date','Mobile','Price','Advance','Balance','Payment Method','Note'];let rows=bookings.map(b=>[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.price,b.advance,Math.max(0,b.price-b.advance),methodLabel(b),b.note]);let csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
+function getFilteredExpenses(){
+ const q=(document.getElementById('expSearch')?.value||'').trim().toLowerCase();
+ const cat=document.getElementById('expFilterCat')?.value||'';
+ const mon=document.getElementById('expFilterMonth')?.value||'';
+ const from=document.getElementById('expFilterFrom')?.value||'';
+ const to=document.getElementById('expFilterTo')?.value||'';
+ return expenses.filter(e=>{
+  if(q&&![e.title,e.category,e.note,e.createdBy,e.updatedBy,e.paymentMethod].join(' ').toLowerCase().includes(q))return false;
+  if(cat&&e.category!==cat)return false;
+  if(mon&&!(e.expDate||'').startsWith(mon))return false;
+  if(from&&(e.expDate||'')<from)return false;
+  if(to&&(e.expDate||'')>to)return false;
+  return true;
+ }).sort((a,b)=>(b.expDate||'').localeCompare(a.expDate||'')||(b.createdAt||'').localeCompare(a.createdAt||''));
+}
+function renderExpensesBanner(){
+ const b=document.getElementById('expUnavailableBanner');
+ if(!b)return;
+ if(!expensesUnavailable&&!expensesStatusMsg){b.style.display='none';b.innerHTML='';b.classList.remove('error');return}
+ b.style.display='block';
+ b.classList.toggle('error',!expensesUnavailable&&Boolean(expensesStatusMsg));
+ b.innerHTML=expensesUnavailable
+  ?`<strong>Cloud Expenses Not Migrated Yet</strong>${esc(expensesStatusMsg)}`
+  :`<strong>Expenses Sync Notice</strong>${esc(expensesStatusMsg)}`;
+}
+function renderExpenses(){
+ renderExpensesBanner();
+ const fs=computeFinancialSummary(bookings,expenses,today());
+ document.getElementById('expSumRental').textContent=money(fs.rentalCollected);
+ document.getElementById('expSumTotal').textContent=money(fs.totalExpenses);
+ document.getElementById('expSumCountHint').textContent=`${expenses.length} saved entr${expenses.length===1?'y':'ies'}`;
+ setNetNum(document.getElementById('expSumNet'),fs.netBalance);
+ setNetNum(document.getElementById('expSumNetGpay'),fs.netGpay);
+ document.getElementById('expSumGpayHint').textContent=`In ${money(fs.gpayCollected)} − Out ${money(fs.gpayExpenses)}`;
+ setNetNum(document.getElementById('expSumNetCash'),fs.netCash);
+ document.getElementById('expSumCashHint').textContent=`In ${money(fs.cashCollected)} − Out ${money(fs.cashExpenses)}`;
+ document.getElementById('expGpayIn').textContent=money(fs.gpayCollected);
+ document.getElementById('expGpayOut').textContent=money(fs.gpayExpenses);
+ document.getElementById('expCashIn').textContent=money(fs.cashCollected);
+ document.getElementById('expCashOut').textContent=money(fs.cashExpenses);
+
+ const saveBtnEl=document.getElementById('expSaveBtn');
+ if(saveBtnEl&&!isSavingExpense){
+  saveBtnEl.disabled=expensesUnavailable;
+  saveBtnEl.title=expensesUnavailable?'Apply public.expenses migration in Supabase first':'';
+ }
+
+ const arr=getFilteredExpenses();
+ const filteredSum=round2(arr.reduce((s,e)=>s+Number(e.amount||0),0));
+ document.getElementById('expFilteredMeta').textContent=`${arr.length} entr${arr.length===1?'y':'ies'} · ${money(filteredSum)}`;
+
+ const totalPages=Math.max(1,Math.ceil(arr.length/EXP_PAGE_SIZE));
+ if(expPage>totalPages)expPage=totalPages;
+ if(expPage<1)expPage=1;
+ const start=(expPage-1)*EXP_PAGE_SIZE;
+ const pageItems=arr.slice(start,start+EXP_PAGE_SIZE);
+
+ const cardsEl=document.getElementById('expensesCards');
+ cardsEl.innerHTML=pageItems.map(e=>{
+  const staffMeta=(e.createdBy||e.updatedBy)?`<div class="staff-meta">${e.createdBy?`<span>Added by: <b>${esc(e.createdBy)}</b></span>`:''}${e.updatedBy&&e.updatedBy!==e.createdBy?`<span>Edited by: <b>${esc(e.updatedBy)}</b></span>`:''}</div>`:'';
+  const pmClass=e.paymentMethod==='gpay'?'gpay':'cash';
+  return `<article class="booking-card">
+   <div class="booking-card-head">
+    <div><div class="booking-customer">${esc(e.title)}</div><div class="booking-design"><span class="exp-cat-badge">${esc(e.category)}</span> &middot; ${prettyDate(e.expDate)}</div></div>
+    <div class="booking-badges"><span class="status ${pmClass}">${e.paymentMethod.toUpperCase()}</span></div>
+   </div>
+   <div class="booking-fields">
+    <div class="booking-field"><label>Amount</label><strong style="color:var(--red)">${money(e.amount)}</strong></div>
+    <div class="booking-field"><label>Date</label><strong>${esc(e.expDate)}</strong></div>
+    <div class="booking-field"><label>Method</label><strong>${e.paymentMethod==='gpay'?'GPay':'Cash'}</strong></div>
+   </div>
+   ${e.note?`<div class="booking-note"><b>Note:</b> ${esc(e.note)}</div>`:''}
+   ${staffMeta}
+   <div class="booking-card-actions no-print"><button type="button" class="btn light small" onclick="editExpense('${e.id}')">Edit</button><button type="button" class="btn danger small" onclick="deleteExpense('${e.id}')">Delete</button></div>
+  </article>`;
+ }).join('')||`<div class="empty" style="grid-column:1/-1;background:#fafafa;border:1px dashed #ddd;border-radius:10px">${expensesUnavailable?'Cloud Expenses table not migrated yet.':'No expenses match the selected filters.'}</div>`;
+
+ const pagEl=document.getElementById('expPagination');
+ if(arr.length>EXP_PAGE_SIZE){
+  pagEl.style.display='flex';
+  pagEl.innerHTML=`<span>Showing ${start+1}&ndash;${Math.min(start+pageItems.length,arr.length)} of ${arr.length}</span><div class="exp-page-btns"><button type="button" class="btn light small" ${expPage<=1?'disabled':''} onclick="setExpPage(${expPage-1})">Prev</button><span>Page ${expPage} / ${totalPages}</span><button type="button" class="btn light small" ${expPage>=totalPages?'disabled':''} onclick="setExpPage(${expPage+1})">Next</button></div>`;
+ }else{
+  pagEl.style.display='none';
+  pagEl.innerHTML='';
+ }
+}
+function setExpPage(p){expPage=p;renderExpenses();window.scrollTo({top:document.getElementById('expensesCards').offsetTop-90,behavior:'smooth'})}
+function resetExpenseForm(){
+ const f=document.getElementById('expenseForm');
+ if(f)f.reset();
+ document.getElementById('expEditId').value='';
+ document.getElementById('expDate').value=today();
+ document.getElementById('expPaymentMethod').value='cash';
+ document.getElementById('expFormTitle').textContent='Add Expense';
+ document.getElementById('expSaveBtn').textContent='Save Expense';
+ document.getElementById('expCancelEdit').style.display='none';
+}
+function editExpense(id){
+ const e=expenses.find(x=>x.id===id);if(!e)return;
+ showPage('expenses');
+ document.getElementById('expEditId').value=e.id;
+ document.getElementById('expTitle').value=e.title;
+ document.getElementById('expCategory').value=e.category;
+ document.getElementById('expAmount').value=e.amount;
+ document.getElementById('expPaymentMethod').value=e.paymentMethod;
+ document.getElementById('expDate').value=e.expDate;
+ document.getElementById('expNote').value=e.note||'';
+ document.getElementById('expFormTitle').textContent='Edit Expense';
+ document.getElementById('expSaveBtn').textContent='Update Expense';
+ document.getElementById('expCancelEdit').style.display='inline-block';
+ document.getElementById('expTitle').focus();
+}
+async function deleteExpense(id){
+ const e=expenses.find(x=>x.id===id);if(!e||!sb||deletingExpIds.has(id))return;
+ if(expensesUnavailable){showToast('Expenses table is not migrated yet.');return}
+ if(!confirm(`Delete expense "${e.title}" (${money(e.amount)})? This cannot be undone.`))return;
+ deletingExpIds.add(id);
+ try{
+  const {error}=await sb.from('expenses').delete().eq('id',id);
+  if(error){
+   if(isMissingRelationError(error)){expensesUnavailable=true;renderExpenses()}
+   showToast('Failed to delete expense: '+(error.message||'Check internet.'));
+   return;
+  }
+  await syncFromCloud(true,true);
+  broadcastSync();
+  showToast('Expense deleted.');
+ }catch(err){
+  showToast('Failed to delete expense. Check internet.');
+ }finally{
+  deletingExpIds.delete(id);
+ }
+}
+function exportExpensesCSV(){
+ const arr=getFilteredExpenses();
+ if(!arr.length){showToast('No expenses to export.');return}
+ const cols=['Title','Category','Amount','Payment Method','Date','Note','Added By','Updated By','Created At'];
+ const rows=arr.map(e=>[e.title,e.category,e.amount,e.paymentMethod==='gpay'?'GPay':'Cash',e.expDate,e.note,e.createdBy,e.updatedBy,e.createdAt]);
+ const csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='house-of-aarvi-expenses.csv';a.click();URL.revokeObjectURL(url);
+ showToast('Expenses CSV exported.');
+}
+document.getElementById('expenseForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ if(isSavingExpense||!sb)return;
+ if(expensesUnavailable){showToast('Expenses table is not migrated yet. Apply migration first.');return}
+ const editExpId=document.getElementById('expEditId').value;
+ const title=document.getElementById('expTitle').value.trim();
+ const category=document.getElementById('expCategory').value;
+ const amt=round2(Number(document.getElementById('expAmount').value));
+ const pm=document.getElementById('expPaymentMethod').value==='gpay'?'gpay':'cash';
+ const expDateVal=document.getElementById('expDate').value;
+ const noteVal=document.getElementById('expNote').value.trim();
+ if(!title){showToast('Enter an expense title.');document.getElementById('expTitle').focus();return}
+ if(!Number.isFinite(amt)||amt<=0){showToast('Expense amount must be greater than 0.');document.getElementById('expAmount').focus();return}
+ if(amt>9999999999.99){showToast('Expense amount exceeds maximum allowed limit.');document.getElementById('expAmount').focus();return}
+ if(!expDateVal){showToast('Select an expense date.');document.getElementById('expDate').focus();return}
+ const staff=getStaffName()||'Staff';
+ const existing=editExpId?expenses.find(x=>x.id===editExpId):null;
+ const item={
+  id:editExpId||genId(),
+  title,
+  category,
+  amount:amt,
+  paymentMethod:pm,
+  expDate:expDateVal,
+  note:noteVal,
+  createdBy:existing?(existing.createdBy||staff):staff,
+  updatedBy:staff,
+  createdAt:existing?existing.createdAt:new Date().toISOString()
+ };
+ const btn=document.getElementById('expSaveBtn');
+ isSavingExpense=true;
+ btn.disabled=true;
+ btn.textContent=editExpId?'Updating…':'Saving…';
+ try{
+  const row=expenseToRow(item);
+  const res=editExpId
+   ?await sb.from('expenses').update(row).eq('id',editExpId).select('id')
+   :await sb.from('expenses').insert(row);
+  if(res.error){
+   if(isMissingRelationError(res.error)){expensesUnavailable=true;renderExpenses()}
+   showToast('Failed to save expense: '+(res.error.message||'Check internet.'));
+   return;
+  }
+  if(editExpId&&(!res.data||!res.data.length)){
+   resetExpenseForm();
+   await syncFromCloud(true,true);
+   showToast('This expense was deleted on another device.');
+   return;
+  }
+  resetExpenseForm();
+  expPage=1;
+  await syncFromCloud(true,true);
+  broadcastSync();
+  showToast(editExpId?'Expense updated successfully.':'Expense saved successfully.');
+ }catch(err){
+  showToast('Failed to save expense. Check internet connection.');
+ }finally{
+  isSavingExpense=false;
+  btn.disabled=expensesUnavailable;
+  btn.textContent=document.getElementById('expEditId').value?'Update Expense':'Save Expense';
+ }
+});
+document.getElementById('expCancelEdit').addEventListener('click',resetExpenseForm);
+document.getElementById('expResetBtn').addEventListener('click',resetExpenseForm);
+document.getElementById('exportExpBtn').addEventListener('click',exportExpensesCSV);
+document.getElementById('expClearFiltersBtn').addEventListener('click',()=>{
+ ['expSearch','expFilterCat','expFilterMonth','expFilterFrom','expFilterTo'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+ expPage=1;renderExpenses();
+});
+['expSearch','expFilterCat','expFilterMonth','expFilterFrom','expFilterTo'].forEach(id=>{
+ const el=document.getElementById(id);
+ if(el){
+  const onFilter=()=>{expPage=1;renderExpenses()};
+  el.addEventListener('input',onFilter);
+  el.addEventListener('change',onFilter);
+ }
+});
+function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderExpenses();renderTrash();renderReminders()}
+function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Booking Date','Return Date','Mobile','Price','GPay Paid','Cash Paid','Total Paid','Balance','Method','Deposit','Deposit Status','Added By','Updated By','Note'];let rows=bookings.map(b=>[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.price,b.gpayPaid,b.cashPaid,b.advance,Math.max(0,b.price-b.advance),methodLabel(b),b.deposit,b.deposit>0?(b.depositReturned?'Returned':'Held'):'None',b.createdBy,b.updatedBy,b.note]);let csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
 document.getElementById('exportBtn').onclick=exportCSV;document.getElementById('printBtn').onclick=()=>{showPage('records');setTimeout(()=>window.print(),100)};
+
+/* Collect Balance Modal */
+let collectMode='gpay';
+let collectMaxBal=0;
+function setCollectMode(mode){
+ collectMode=mode;
+ document.querySelectorAll('#collectMethodTabs .cat-tab').forEach(btn=>{
+  const on=btn.dataset.cm===mode;
+  btn.classList.toggle('active',on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+ });
+ const singleWrap=document.getElementById('collectSingleWrap');
+ const splitWrap=document.getElementById('collectSplitWrap');
+ const amtEl=document.getElementById('collectAmt');
+ if(mode==='split'){
+  singleWrap.style.display='none';
+  amtEl.required=false;
+  splitWrap.style.display='grid';
+  document.getElementById('collectGpay').value=String(collectMaxBal);
+  document.getElementById('collectCash').value='0';
+ }else{
+  splitWrap.style.display='none';
+  singleWrap.style.display='flex';
+  amtEl.required=true;
+ }
+}
+document.querySelectorAll('#collectMethodTabs .cat-tab').forEach(btn=>btn.addEventListener('click',()=>setCollectMode(btn.dataset.cm)));
+function openCollectModal(id){
+ const b=bookings.find(x=>x.id===id);if(!b)return;
+ const bal=Math.max(0,b.price-b.advance);
+ if(bal<=0){showToast('This booking is already fully paid.');return}
+ collectMaxBal=bal;
+ document.getElementById('collectId').value=b.id;
+ document.getElementById('collectInfo').innerHTML=`<b>${esc(b.customer)}</b> &middot; ${esc(b.design)}<br>Total: <b>${money(b.price)}</b> &middot; Paid: <b>${money(b.advance)}</b> (GPay ${money(b.gpayPaid)} + Cash ${money(b.cashPaid)})<br>Balance Due: <b style="color:var(--red)">${money(bal)}</b>`;
+ document.getElementById('collectAmt').max=String(bal);
+ document.getElementById('collectAmt').value=String(bal);
+ setCollectMode('gpay');
+ document.getElementById('collectModal').classList.add('open');
+}
+function closeCollectModal(){document.getElementById('collectModal').classList.remove('open')}
+document.getElementById('collectModal').addEventListener('click',e=>{if(e.target.id==='collectModal')closeCollectModal()});
+document.getElementById('collectForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!sb)return;
+ const id=document.getElementById('collectId').value;
+ const b=bookings.find(x=>x.id===id);if(!b)return;
+ const bal=Math.max(0,b.price-b.advance);
+ let addG=0,addC=0;
+ if(collectMode==='split'){
+  addG=Number(document.getElementById('collectGpay').value||0);
+  addC=Number(document.getElementById('collectCash').value||0);
+ }else if(collectMode==='gpay'){
+  addG=Number(document.getElementById('collectAmt').value||0);
+ }else{
+  addC=Number(document.getElementById('collectAmt').value||0);
+ }
+ const addTotal=Math.round((addG+addC)*100)/100;
+ if(addTotal<=0){showToast('Enter payment amount.');return}
+ if(addTotal>bal+0.01){showToast(`Amount cannot exceed balance due (${money(bal)}).`);return}
+ const newGpay=Math.round((b.gpayPaid+addG)*100)/100;
+ const newCash=Math.round((b.cashPaid+addC)*100)/100;
+ const newAdv=Math.min(b.price,Math.round((newGpay+newCash)*100)/100);
+ const newMethod=(newGpay>0&&newCash>0)?'split':(newGpay>0?'gpay':'cash');
+ const staff=getStaffName()||'Staff';
+ const newLog=[...(b.paymentLog||[]),{amount:addTotal,gpay:addG,cash:addC,method:collectMode,type:'balance',at:new Date().toISOString(),by:staff}];
+ const btn=document.getElementById('collectSubmitBtn');
+ btn.disabled=true;btn.textContent='Saving…';
+ try{
+  const {error}=await sb.from('bookings').update({
+   advance:newAdv,gpay_paid:newGpay,cash_paid:newCash,payment_method:newMethod,payment_log:newLog,updated_by:staff
+  }).eq('id',id);
+  if(error)throw error;
+  closeCollectModal();
+  await syncFromCloud(true);broadcastSync();
+  showToast('Payment collected successfully.');
+ }catch(err){
+  showToast('Failed to record payment.');
+ }finally{
+  btn.disabled=false;btn.textContent='Confirm Payment';
+ }
+});
+
+/* Branded Booking Slip Modal + Canvas PNG + Print */
+let activeSlipBooking=null;
+function openSlipModal(id){
+ const b=bookings.find(x=>x.id===id);if(!b)return;
+ activeSlipBooking=b;
+ const bal=Math.max(0,b.price-b.advance);
+ const logoSrc=brandLogo?brandLogo.src:'';
+ const slipNo='HOA-'+String(b.id).slice(-6);
+ const paySplit=(b.gpayPaid>0&&b.cashPaid>0)?`GPay ${money(b.gpayPaid)} + Cash ${money(b.cashPaid)}`:methodLabel(b);
+ document.getElementById('slipPreview').innerHTML=`<div class="slip-box">
+  <div class="slip-head">${logoSrc?`<img src="${logoSrc}" alt="House of Aarvi">`:''}<strong>HOUSE OF AARVI</strong><small>CHOLI &amp; SAREE RENTAL SLIP</small></div>
+  <div class="slip-body">
+   <div class="slip-row"><span>Slip No.</span><strong>#${esc(slipNo)}</strong></div>
+   <div class="slip-row"><span>Customer</span><strong>${esc(b.customer)}</strong></div>
+   <div class="slip-row"><span>Mobile</span><strong>${esc(b.mobile||'—')}</strong></div>
+   <div class="slip-row"><span>Design No.</span><strong>${esc(b.design)}</strong></div>
+   <div class="slip-row"><span>Booking Date</span><strong>${prettyDate(b.bookDate)}</strong></div>
+   <div class="slip-row"><span>Return Date</span><strong>${prettyDate(b.returnDate||b.bookDate)}</strong></div>
+   <div class="slip-row"><span>Total Rental</span><strong>${money(b.price)}</strong></div>
+   <div class="slip-row"><span>Paid (${esc(paySplit)})</span><strong>${money(b.advance)}</strong></div>
+   ${b.deposit>0?`<div class="slip-row"><span>Security Deposit (${esc((b.depositMethod||'cash').toUpperCase())})</span><strong>${money(b.deposit)} &middot; ${b.depositReturned?'Returned':'Held'}</strong></div>`:''}
+   ${b.note?`<div class="slip-row"><span>Note</span><strong>${esc(b.note)}</strong></div>`:''}
+   <div class="slip-total"><span>${bal>0?'Balance Due':'Payment Status'}</span><strong style="color:${bal>0?'#b42318':'#18794e'}">${bal>0?money(bal):'FULLY PAID'}</strong></div>
+  </div>
+  <div class="slip-foot">${b.createdBy?`Booked by ${esc(b.createdBy)} &middot; `:''}Issued ${prettyDate(today())} &middot; Thank you for choosing House of Aarvi</div>
+ </div>`;
+ document.getElementById('slipModal').classList.add('open');
+}
+function closeSlipModal(){document.getElementById('slipModal').classList.remove('open')}
+document.getElementById('slipModal').addEventListener('click',e=>{if(e.target.id==='slipModal')closeSlipModal()});
+document.getElementById('slipPrintBtn').addEventListener('click',()=>{
+ document.body.classList.add('printing-slip');
+ window.print();
+ setTimeout(()=>document.body.classList.remove('printing-slip'),300);
+});
+function renderSlipCanvas(b){
+ const w=840,h=1080,cv=document.createElement('canvas');
+ cv.width=w;cv.height=h;
+ const ctx=cv.getContext('2d');
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#111111';ctx.fillRect(0,0,w,230);
+ ctx.fillStyle='#c5a15a';ctx.fillRect(0,226,w,6);
+ if(brandLogo&&brandLogo.complete&&brandLogo.naturalWidth){
+  const ratio=Math.min(180/brandLogo.naturalWidth,95/brandLogo.naturalHeight);
+  const lw=brandLogo.naturalWidth*ratio,lh=brandLogo.naturalHeight*ratio;
+  ctx.drawImage(brandLogo,(w-lw)/2,24,lw,lh);
+ }
+ ctx.textAlign='center';
+ ctx.fillStyle='#ffffff';ctx.font='700 28px Inter, Arial, sans-serif';
+ ctx.fillText('HOUSE OF AARVI',w/2,162);
+ ctx.fillStyle='#c5a15a';ctx.font='600 15px Inter, Arial, sans-serif';
+ ctx.fillText('CHOLI & SAREE RENTAL SLIP',w/2,192);
+
+ const slipNo='HOA-'+String(b.id).slice(-6);
+ const bal=Math.max(0,b.price-b.advance);
+ const paySplit=(b.gpayPaid>0&&b.cashPaid>0)?`GPay ${money(b.gpayPaid)} + Cash ${money(b.cashPaid)}`:methodLabel(b);
+ const rows=[
+  ['Slip No.','#'+slipNo],
+  ['Customer',b.customer],
+  ['Mobile',b.mobile||'—'],
+  ['Design No.',b.design],
+  ['Booking Date',prettyDate(b.bookDate)],
+  ['Return Date',prettyDate(b.returnDate||b.bookDate)],
+  ['Total Rental',money(b.price)],
+  [`Paid (${paySplit})`,money(b.advance)]
+ ];
+ if(b.deposit>0)rows.push([`Security Deposit (${(b.depositMethod||'cash').toUpperCase()})`,`${money(b.deposit)} (${b.depositReturned?'Returned':'Held'})`]);
+ if(b.note)rows.push(['Note',String(b.note).slice(0,44)]);
+
+ let y=290;
+ rows.forEach(([k,v])=>{
+  ctx.textAlign='left';ctx.fillStyle='#666666';ctx.font='500 22px Inter, Arial, sans-serif';
+  ctx.fillText(k,56,y);
+  ctx.textAlign='right';ctx.fillStyle='#111111';ctx.font='700 22px Inter, Arial, sans-serif';
+  ctx.fillText(String(v),w-56,y);
+  ctx.strokeStyle='#ececec';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(56,y+18);ctx.lineTo(w-56,y+18);ctx.stroke();
+  y+=58;
+ });
+
+ y+=12;
+ ctx.fillStyle='#faf8f3';ctx.fillRect(56,y,w-112,76);
+ ctx.strokeStyle='#eadfbf';ctx.lineWidth=2;ctx.strokeRect(56,y,w-112,76);
+ ctx.textAlign='left';ctx.fillStyle='#333333';ctx.font='700 24px Inter, Arial, sans-serif';
+ ctx.fillText(bal>0?'Balance Due':'Payment Status',82,y+46);
+ ctx.textAlign='right';ctx.fillStyle=bal>0?'#b42318':'#18794e';ctx.font='700 26px Inter, Arial, sans-serif';
+ ctx.fillText(bal>0?money(bal):'FULLY PAID',w-82,y+46);
+
+ ctx.textAlign='center';ctx.fillStyle='#888888';ctx.font='500 17px Inter, Arial, sans-serif';
+ const foot=(b.createdBy?`Booked by ${b.createdBy}  ·  `:'')+`Issued ${prettyDate(today())}  ·  Thank you for choosing House of Aarvi`;
+ ctx.fillText(foot,w/2,h-44);
+ return cv;
+}
+document.getElementById('slipShareBtn').addEventListener('click',async()=>{
+ if(!activeSlipBooking)return;
+ const b=activeSlipBooking;
+ const cv=renderSlipCanvas(b);
+ const safeName=String(b.design||'slip').replace(/[^a-zA-Z0-9_-]+/g,'-').toLowerCase();
+ const fileName=`house-of-aarvi-${safeName}.png`;
+ cv.toBlob(async blob=>{
+  if(!blob){showToast('Could not generate slip image.');return}
+  const file=new File([blob],fileName,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{
+    await navigator.share({files:[file],title:'House of Aarvi Booking Slip',text:`Booking slip for ${b.customer} (${b.design})`});
+    return;
+   }catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=fileName;a.click();URL.revokeObjectURL(url);
+  showToast('Slip image downloaded. You can share it on WhatsApp.');
+ },'image/png');
+});
 
 const loginLogo=document.getElementById('loginLogo');
 const brandLogo=document.querySelector('.brand-logo');
 if(loginLogo&&brandLogo)loginLogo.src=brandLogo.src;
 const loginForm=document.getElementById('loginForm');
+const loginStaff=document.getElementById('loginStaff');
 const loginPassword=document.getElementById('loginPassword');
 const loginErr=document.getElementById('loginErr');
 const loginCard=document.getElementById('loginCard');
 const passToggle=document.getElementById('passToggle');
 const unlockBtn=loginForm.querySelector('button[type="submit"]');
+setStaffName(getStaffName()||'');
+document.getElementById('staffBtn').addEventListener('click',()=>{
+ const cur=getStaffName()||'';
+ const next=prompt('Enter your staff name for this phone:',cur);
+ if(next!==null&&next.trim()){setStaffName(next);showToast(`Staff set to ${next.trim()}.`)}
+});
 
 async function unlockWithClient(client,notify){
  sb=client;
+ if(!getStaffName())setStaffName('Staff');
+ else setStaffName(getStaffName());
  document.body.classList.remove('locked');
  renderAll();
  await syncFromCloud(true);
  await migrateLocalIfAny();
  startRealtimeSync();
- if(notify)showToast('CRM unlocked.');
+ if(notify){
+  const s=getTodaySummary();
+  const parts=[];
+  if(s.overdue.length)parts.push(`${s.overdue.length} overdue`);
+  if(s.dueToday.length)parts.push(`${s.dueToday.length} return due today`);
+  if(s.pickupsToday.length)parts.push(`${s.pickupsToday.length} pickup today`);
+  showToast(parts.length?`Today: ${parts.join(' · ')}`:'CRM unlocked.');
+ }
 }
 function lockCRM(){
  try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}
+ closeCollectModal();closeSlipModal();
  stopRealtimeSync();
  sb=null;
  bookings=[];
  trash=[];
+ expenses=[];
+ expensesUnavailable=false;
+ expensesStatusMsg='';
+ expPage=1;
+ lastSyncFingerprint='';
+ isSavingExpense=false;
+ deletingExpIds.clear();
+ syncQueuedOpts=null;
+ resetExpenseForm();
  renderAll();
  closeDrawer();
  document.body.classList.add('locked');
@@ -639,7 +1828,7 @@ function lockCRM(){
  passToggle.textContent='Show';
  passToggle.setAttribute('aria-label','Show password');
  loginErr.textContent='';
- setTimeout(()=>loginPassword.focus(),50);
+ setTimeout(()=>{(loginStaff.value.trim()?loginPassword:loginStaff).focus()},50);
 }
 passToggle.addEventListener('click',()=>{
  const show=loginPassword.type==='password';
@@ -651,6 +1840,8 @@ passToggle.addEventListener('click',()=>{
 loginPassword.addEventListener('input',()=>{if(loginErr.textContent)loginErr.textContent=''});
 loginForm.addEventListener('submit',async e=>{
  e.preventDefault();
+ const staffInput=(loginStaff.value||'').trim();
+ if(!staffInput){loginErr.textContent='Please enter your staff name.';loginStaff.focus();return}
  const entered=loginPassword.value.trim();
  if(!entered)return;
  unlockBtn.disabled=true;
@@ -660,6 +1851,7 @@ loginForm.addEventListener('submit',async e=>{
  unlockBtn.disabled=false;
  unlockBtn.textContent='Unlock CRM';
  if(res.ok){
+  setStaffName(staffInput);
   try{sessionStorage.setItem(AUTH_KEY,entered)}catch(e){}
   loginPassword.value='';
   loginPassword.type='password';
@@ -685,7 +1877,7 @@ document.getElementById('lockBtn').onclick=lockCRM;
   try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}
  }
  renderAll();
- setTimeout(()=>loginPassword.focus(),50);
+ setTimeout(()=>{(loginStaff.value.trim()?loginPassword:loginStaff).focus()},50);
 })();
 </script>
 </body></html>
