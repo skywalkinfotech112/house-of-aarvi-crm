@@ -1039,7 +1039,7 @@ paymentMethodEl.addEventListener('change',()=>{
  if(paymentMethodEl.value==='split')advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
 }));
 document.getElementById('bookDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
-const DESIGN_RANGES={saree:{label:'Saree',min:501,max:524},choli:{label:'Choli',min:101,max:156},navratri_choli:{label:'Navratri Choli',min:201,max:250}};
+const DESIGN_RANGES={saree:{label:'Saree',min:501,max:524},choli:{label:'Choli',min:101,max:156},navratri_choli:{label:'Navratri Choli',min:201,max:250},all:{label:'All Categories',min:1,max:9999}};
 const pickerState={};
 function normDesign(s){return String(s||'').trim().replace(/\s+/g,' ')}
 function mountDesignPicker(mountId,prefix,required){
@@ -1048,13 +1048,14 @@ function mountDesignPicker(mountId,prefix,required){
  const star=required?' *':'';
  mount.innerHTML=`<div class="picker-grid">
   <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category">
+   <button type="button" class="cat-tab" data-cat="all" aria-pressed="false">All Categories</button>
    <button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>
    <button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>
    <button type="button" class="cat-tab" data-cat="navratri_choli" aria-pressed="false">Navratri Choli</button>
    <button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>
   </div></div>
   <div class="field"><label for="${prefix}DesignSelect">Design Number${star}</label>
-   <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, Navratri Choli, or Other first</option></select>
+   <select id="${prefix}DesignSelect" disabled><option value="">Select All Categories, Saree, Choli, Navratri Choli, or Other first</option></select>
    <input id="${prefix}DesignOther" type="text" maxlength="24" placeholder="Enter design number manually" style="display:none">
   </div>
  </div>`;
@@ -1075,10 +1076,11 @@ function selectPickerCategory(prefix,cat,focusField=false){
  const sel=document.getElementById(prefix+'DesignSelect');
  const inp=document.getElementById(prefix+'DesignOther');
  const lbl=mount.querySelector('label[for]');
- if(cat==='other'){
+ if(cat==='other' || cat==='all'){
   sel.style.display='none';
   sel.disabled=true;
   inp.style.display='block';
+  inp.placeholder = cat==='all' ? 'Enter design number (works across all categories)' : 'Enter design number manually';
   lbl.setAttribute('for',prefix+'DesignOther');
   if(focusField)inp.focus();
   return;
@@ -1100,11 +1102,12 @@ function selectPickerCategory(prefix,cat,focusField=false){
 }
 function getPickerDesign(prefix){
  const cat=(pickerState[prefix]||{}).cat||'';
- if(!cat)return {ok:false,error:'Please select Saree, Choli, Navratri Choli, or Other first.',value:''};
- if(cat==='other'){
+ if(!cat)return {ok:false,error:'Please select All Categories, Saree, Choli, Navratri Choli, or Other first.',value:''};
+ if(cat==='other' || cat==='all'){
   const inp=document.getElementById(prefix+'DesignOther');
   const val=normDesign(inp?inp.value:'');
   if(!val){if(inp)inp.focus();return {ok:false,error:'Please enter the design number.',value:''}}
+  if(cat==='all') return {ok:true,value:`All Categories ${val}`};
   return {ok:true,value:val};
  }
  const sel=document.getElementById(prefix+'DesignSelect');
@@ -1120,18 +1123,25 @@ function setPickerDesign(prefix,rawDesign){
   selectPickerCategory(prefix,'',false);
   return;
  }
- const m=val.match(/^(saree|choli|navratri choli)\s+(\d+)$/i);
+ const m=val.match(/^(all categories|saree|choli|navratri choli)\s+(\S+)$/i);
  let cat='',num='';
  if(m){
-  const maybeCat=m[1].toLowerCase().replace(' ','_'),n=Number(m[2]);
-  if(n>=DESIGN_RANGES[maybeCat].min&&n<=DESIGN_RANGES[maybeCat].max){cat=maybeCat;num=String(n)}
+  const maybeCat=m[1].toLowerCase().replace(' ','_'),n=String(m[2]);
+  if(maybeCat==='all_categories'){
+   cat='all';num=n;
+  }else if(n>=DESIGN_RANGES[maybeCat].min&&n<=DESIGN_RANGES[maybeCat].max){
+   cat=maybeCat;num=n;
+  }
  }else if(/^\d+$/.test(val)){
   const n=Number(val);
   if(n>=DESIGN_RANGES.saree.min&&n<=DESIGN_RANGES.saree.max){cat='saree';num=String(n)}
   else if(n>=DESIGN_RANGES.choli.min&&n<=DESIGN_RANGES.choli.max){cat='choli';num=String(n)}
   else if(n>=DESIGN_RANGES.navratri_choli.min&&n<=DESIGN_RANGES.navratri_choli.max){cat='navratri_choli';num=String(n)}
  }
- if(cat){
+ if(cat==='all'){
+  selectPickerCategory(prefix,'all',false);
+  document.getElementById(prefix+'DesignOther').value=num;
+ }else if(cat){
   selectPickerCategory(prefix,cat,false);
   document.getElementById(prefix+'DesignSelect').value=num;
  }else{
@@ -1144,7 +1154,38 @@ mountDesignPicker('bookingPickerMount','booking',true);
 mountDesignPicker('checkPickerMount','check',true);
 
 function overlaps(aStart,aEnd,bStart,bEnd){return aStart<=bEnd&&bStart<=aEnd}
-function conflicts(design,from,to,excludeId=''){const target=normDesign(design).toLowerCase();return bookings.filter(b=>b.id!==excludeId&&normDesign(b.design).toLowerCase()===target&&overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))}
+function conflicts(design,from,to,excludeId=''){
+ const target=normDesign(design).toLowerCase();
+ const isAll=target.startsWith('all categories ');
+ let allNum=null;
+ if(isAll){allNum=Number(target.replace('all categories ',''))}
+ return bookings.filter(b=>{
+  if(b.id===excludeId)return false;
+  if(!overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))return false;
+  const bd=normDesign(b.design).toLowerCase();
+  if(isAll){
+   if(bd.startsWith('all categories ')){
+    const n=Number(bd.replace('all categories ',''));
+    return n===allNum;
+   }
+   const m=bd.match(/^(saree|choli|navratri choli)\s+(\d+)$/i);
+   if(m){
+    const cat=m[1].toLowerCase().replace(' ','_'),n=Number(m[2]);
+    return n===allNum&&n>=DESIGN_RANGES[cat].min&&n<=DESIGN_RANGES[cat].max;
+   }
+   if(/^\d+$/.test(bd)){
+    const n=Number(bd);
+    return n===allNum&&(
+     (n>=DESIGN_RANGES.saree.min&&n<=DESIGN_RANGES.saree.max)||
+     (n>=DESIGN_RANGES.choli.min&&n<=DESIGN_RANGES.choli.max)||
+     (n>=DESIGN_RANGES.navratri_choli.min&&n<=DESIGN_RANGES.navratri_choli.max)
+    );
+   }
+   return false;
+  }
+  return bd===target;
+ });
+}
 document.getElementById('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!sb){showToast('Not connected to cloud.');return}
