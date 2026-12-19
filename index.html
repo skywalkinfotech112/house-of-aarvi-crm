@@ -1147,11 +1147,11 @@ function mountDesignPicker(mountId,prefix,required){
  if(!mount)return;
  const star=required?' *':'';
  const PICKER_CATS={
-  quick:['all','saree','choli','navratri','other'],
+  quick:['saree','choli','navratri','other'],
   booking:['saree','choli','navratri','other'],
   check:['saree','choli','navratri','other']
  };
- const PICKER_DEFAULT_CAT={check:'saree'};
+ const PICKER_DEFAULT_CAT={quick:'saree',check:'saree'};
  const cats=PICKER_CATS[prefix]||PICKER_CATS.booking;
  const defaultCat=PICKER_DEFAULT_CAT[prefix]||'';
  const catLabel={all:'All Categories',saree:'Saree',choli:'Choli',navratri:'Navratri',other:'Other'};
