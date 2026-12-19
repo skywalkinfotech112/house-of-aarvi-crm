@@ -404,7 +404,7 @@ body.locked .login-screen{display:flex}
      <option value="">Select category</option>
      <option value="saree">Saree</option>
      <option value="choli">Choli</option>
-     <option value="navratri_choli">Navratri</option>
+     <option value="navratri">Navratri</option>
      <option value="other">Other</option>
     </select>
    </div>
@@ -424,7 +424,7 @@ body.locked .login-screen{display:flex}
     <option value="">All Categories</option>
     <option value="saree">Saree</option>
     <option value="choli">Choli</option>
-    <option value="navratri_choli">Navratri</option>
+    <option value="navratri">Navratri</option>
     <option value="other">Other</option>
    </select>
   </div>
@@ -591,11 +591,15 @@ function expenseToRow(e){
   created_at:e.createdAt||new Date().toISOString()
  };
 }
-const DESIGN_CATEGORY_LABELS={saree:'Saree',choli:'Choli',navratri_choli:'Navratri',other:'Other'};
+const DESIGN_CATEGORY_LABELS={saree:'Saree',choli:'Choli',navratri:'Navratri',other:'Other'};
+function canonicalDesignCategory(cat){
+ if(cat==='navratri_choli')return 'navratri';
+ return cat;
+}
 function rowToDesign(r){
  return {
   id:String(r.id),
-  category:String(r.category||'other'),
+  category:canonicalDesignCategory(String(r.category||'other')),
   designNumber:String(r.design_number||'').trim(),
   createdBy:r.created_by||'',
   createdAt:r.created_at||new Date().toISOString()
@@ -1147,7 +1151,7 @@ function mountDesignPicker(mountId,prefix,required){
   showAllTab?'<button type="button" class="cat-tab" data-cat="all" aria-pressed="false">All Categories</button>':'',
   '<button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>',
   '<button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>',
-  '<button type="button" class="cat-tab" data-cat="navratri_choli" aria-pressed="false">Navratri</button>',
+  '<button type="button" class="cat-tab" data-cat="navratri" aria-pressed="false">Navratri</button>',
   '<button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>'
  ].join('');
  mount.innerHTML=`<div class="picker-grid">
@@ -1234,7 +1238,7 @@ function setPickerDesign(prefix,rawDesign){
  const m=val.match(/^(all categories|saree|choli|navratri choli|navratri)\s+(\S+)$/i);
  let cat='',num='';
  if(m){
-  const labelKey=(()=>{const k=m[1].toLowerCase().replace(/\s+/g,'_');return k==='navratri'?'navratri_choli':k})();
+  const labelKey=canonicalDesignCategory(m[1].toLowerCase().replace(/\s+/g,'_'));
   if(labelKey==='all_categories'){
    cat='all';num=m[2];
   }else if(Object.prototype.hasOwnProperty.call(DESIGN_CATEGORY_LABELS,labelKey)){
@@ -1274,7 +1278,7 @@ function resolveDesignParts(rawDesign){
  const m=val.match(/^(all categories|saree|choli|navratri choli|navratri)\s+(\S+)$/);
  if(m){
   if(m[1]==='all categories')return {all:true,num:m[2]};
-  const k=m[1]==='navratri'?'navratri_choli':m[1].replace(' ','_');
+  const k=canonicalDesignCategory(m[1].replace(' ','_'));
   return {cat:k,num:m[2]};
  }
  if(/^\d+$/.test(val)){
