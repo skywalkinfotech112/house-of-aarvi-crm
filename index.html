@@ -1039,7 +1039,7 @@ paymentMethodEl.addEventListener('change',()=>{
  if(paymentMethodEl.value==='split')advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
 }));
 document.getElementById('bookDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
-const DESIGN_RANGES={saree:{label:'Saree',min:501,max:524},choli:{label:'Choli',min:101,max:156},navratri_choli:{label:'Navratri Choli',min:201,max:250},all:{label:'All Categories',min:1,max:9999}};
+const DESIGN_RANGES={saree:{label:'Saree',min:501,max:525},choli:{label:'Choli',min:101,max:156},navratri_choli:{label:'Navratri Choli',min:201,max:250},all:{label:'All Categories',min:1,max:9999}};
 const pickerState={};
 function normDesign(s){return String(s||'').trim().replace(/\s+/g,' ')}
 function mountDesignPicker(mountId,prefix,required){
