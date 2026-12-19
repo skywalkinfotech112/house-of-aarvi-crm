@@ -285,7 +285,7 @@ body.locked .login-screen{display:flex}
  <p class="notice">* Required fields. A booking blocks the design from the Booking Date through the Return Date (inclusive). If Return Date is empty, only the Booking Date is blocked.</p>
 </section>
 <section class="page" id="availability">
- <div class="page-head"><div><div class="eyebrow">Inventory check</div><h1>Check Date Availability</h1><p>Find out whether a saree, choli, navratri choli, or other design is free or already booked.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">Inventory check</div><h1>Check Date Availability</h1><p>Find out whether a saree, choli, navratri, or other design is free or already booked.</p></div></div>
  <div class="panel"><div class="form-grid">
   <div class="field full" id="checkPickerMount"></div>
   <div class="field"><label>From Date *</label><input id="checkFrom" type="date"></div>
@@ -404,7 +404,7 @@ body.locked .login-screen{display:flex}
      <option value="">Select category</option>
      <option value="saree">Saree</option>
      <option value="choli">Choli</option>
-     <option value="navratri_choli">Navratri Choli</option>
+     <option value="navratri_choli">Navratri</option>
      <option value="other">Other</option>
     </select>
    </div>
@@ -424,7 +424,7 @@ body.locked .login-screen{display:flex}
     <option value="">All Categories</option>
     <option value="saree">Saree</option>
     <option value="choli">Choli</option>
-    <option value="navratri_choli">Navratri Choli</option>
+    <option value="navratri_choli">Navratri</option>
     <option value="other">Other</option>
    </select>
   </div>
@@ -591,7 +591,7 @@ function expenseToRow(e){
   created_at:e.createdAt||new Date().toISOString()
  };
 }
-const DESIGN_CATEGORY_LABELS={saree:'Saree',choli:'Choli',navratri_choli:'Navratri Choli',other:'Other'};
+const DESIGN_CATEGORY_LABELS={saree:'Saree',choli:'Choli',navratri_choli:'Navratri',other:'Other'};
 function rowToDesign(r){
  return {
   id:String(r.id),
@@ -1147,13 +1147,13 @@ function mountDesignPicker(mountId,prefix,required){
   showAllTab?'<button type="button" class="cat-tab" data-cat="all" aria-pressed="false">All Categories</button>':'',
   '<button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>',
   '<button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>',
-  '<button type="button" class="cat-tab" data-cat="navratri_choli" aria-pressed="false">Navratri Choli</button>',
+  '<button type="button" class="cat-tab" data-cat="navratri_choli" aria-pressed="false">Navratri</button>',
   '<button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>'
  ].join('');
  mount.innerHTML=`<div class="picker-grid">
   <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category">${tabs}</div></div>
   <div class="field"><label for="${prefix}DesignSelect">Design Number${star}</label>
-   <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, Navratri Choli, or Other first</option></select>
+   <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, Navratri, or Other first</option></select>
    <input id="${prefix}DesignOther" type="text" maxlength="24" placeholder="Enter design number manually" style="display:none">
   </div>
  </div>`;
@@ -1188,7 +1188,7 @@ function selectPickerCategory(prefix,cat,focusField=false){
  lbl.setAttribute('for',prefix+'DesignSelect');
  const catLabel=DESIGN_CATEGORY_LABELS[cat];
  if(!catLabel){
-  sel.innerHTML='<option value="">Select Saree, Choli, Navratri Choli, or Other first</option>';
+  sel.innerHTML='<option value="">Select Saree, Choli, Navratri, or Other first</option>';
   sel.disabled=true;
   return;
  }
@@ -1209,7 +1209,7 @@ function selectPickerCategory(prefix,cat,focusField=false){
 }
 function getPickerDesign(prefix){
  const cat=(pickerState[prefix]||{}).cat||'';
- if(!cat)return {ok:false,error:'Please select Saree, Choli, Navratri Choli, or Other first.',value:''};
+ if(!cat)return {ok:false,error:'Please select Saree, Choli, Navratri, or Other first.',value:''};
  if(cat==='other' || cat==='all'){
   const inp=document.getElementById(prefix+'DesignOther');
   const val=normDesign(inp?inp.value:'');
@@ -1231,10 +1231,10 @@ function setPickerDesign(prefix,rawDesign){
   selectPickerCategory(prefix,'',false);
   return;
  }
- const m=val.match(/^(all categories|saree|choli|navratri choli)\s+(\S+)$/i);
+ const m=val.match(/^(all categories|saree|choli|navratri choli|navratri)\s+(\S+)$/i);
  let cat='',num='';
  if(m){
-  const labelKey=m[1].toLowerCase().replace(/\s+/g,'_');
+  const labelKey=(()=>{const k=m[1].toLowerCase().replace(/\s+/g,'_');return k==='navratri'?'navratri_choli':k})();
   if(labelKey==='all_categories'){
    cat='all';num=m[2];
   }else if(Object.prototype.hasOwnProperty.call(DESIGN_CATEGORY_LABELS,labelKey)){
@@ -1271,10 +1271,11 @@ mountDesignPicker('checkPickerMount','check',true);
 function resolveDesignParts(rawDesign){
  const val=normDesign(rawDesign).toLowerCase();
  if(!val)return null;
- const m=val.match(/^(all categories|saree|choli|navratri choli)\s+(\S+)$/);
+ const m=val.match(/^(all categories|saree|choli|navratri choli|navratri)\s+(\S+)$/);
  if(m){
   if(m[1]==='all categories')return {all:true,num:m[2]};
-  return {cat:m[1].replace(' ','_'),num:m[2]};
+  const k=m[1]==='navratri'?'navratri_choli':m[1].replace(' ','_');
+  return {cat:k,num:m[2]};
  }
  if(/^\d+$/.test(val)){
   const hit=designNumbers.find(d=>d.designNumber.toLowerCase()===val);
@@ -1297,6 +1298,11 @@ function conflicts(design,from,to,excludeId=''){
    if(parts.all)return parts.num===allNum;
    if(parts.cat)return parts.num===allNum;
    return false;
+  }
+  const parts=resolveDesignParts(b.design);
+  if(targetParts&&targetParts.cat){
+   return (Boolean(parts&&parts.cat)&&parts.cat===targetParts.cat&&parts.num===targetParts.num)
+    ||normDesign(b.design).toLowerCase()===target;
   }
   return normDesign(b.design).toLowerCase()===target;
  });
