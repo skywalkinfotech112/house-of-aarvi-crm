@@ -1146,25 +1146,30 @@ function mountDesignPicker(mountId,prefix,required){
  const mount=document.getElementById(mountId);
  if(!mount)return;
  const star=required?' *':'';
- const showAllTab=prefix!=='booking';
- const tabs=[
-  showAllTab?'<button type="button" class="cat-tab" data-cat="all" aria-pressed="false">All Categories</button>':'',
-  '<button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>',
-  '<button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>',
-  '<button type="button" class="cat-tab" data-cat="navratri" aria-pressed="false">Navratri</button>',
-  '<button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>'
- ].join('');
+ const PICKER_CATS={
+  quick:['all','saree','choli','navratri','other'],
+  booking:['saree','choli','navratri','other'],
+  check:['saree','choli','navratri','other']
+ };
+ const PICKER_DEFAULT_CAT={check:'saree'};
+ const cats=PICKER_CATS[prefix]||PICKER_CATS.booking;
+ const defaultCat=PICKER_DEFAULT_CAT[prefix]||'';
+ const catLabel={all:'All Categories',saree:'Saree',choli:'Choli',navratri:'Navratri',other:'Other'};
+ const tabs=cats.map(c=>`<button type="button" class="cat-tab" data-cat="${c}" aria-pressed="false">${catLabel[c]}</button>`).join('');
+ const tabsStyle=cats.length<4?` style="grid-template-columns:repeat(${cats.length},minmax(0,1fr))"`:'';
  mount.innerHTML=`<div class="picker-grid">
-  <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category">${tabs}</div></div>
+  <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category"${tabsStyle}>${tabs}</div></div>
   <div class="field"><label for="${prefix}DesignSelect">Design Number${star}</label>
    <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, Navratri, or Other first</option></select>
-   <input id="${prefix}DesignOther" type="text" maxlength="24" placeholder="Enter design number manually" style="display:none">
+   <input id="${prefix}DesignOther" type="text" maxlength="24" list="${prefix}DesignOtherList" placeholder="Enter design number manually" style="display:none">
+   <datalist id="${prefix}DesignOtherList"></datalist>
   </div>
  </div>`;
  pickerState[prefix]={cat:''};
  mount.querySelectorAll('.cat-tab').forEach(btn=>{
   btn.addEventListener('click',()=>selectPickerCategory(prefix,btn.dataset.cat,true));
  });
+ if(defaultCat)selectPickerCategory(prefix,defaultCat,false);
 }
 function selectPickerCategory(prefix,cat,focusField=false){
  const mount=document.getElementById(prefix+'PickerMount');
@@ -1183,6 +1188,14 @@ function selectPickerCategory(prefix,cat,focusField=false){
   sel.disabled=true;
   inp.style.display='block';
   inp.placeholder=cat==='all'?'Enter design number (works across all categories)':'Enter design number manually';
+  const list=document.getElementById(prefix+'DesignOtherList');
+  if(list){
+   const otherNums=cat==='other'
+    ?designNumbers.filter(d=>d.category==='other').map(d=>d.designNumber)
+    :[];
+   list.innerHTML=otherNums.map(n=>`<option value="${esc(n)}"></option>`).join('');
+   inp.setAttribute('list',cat==='other'?prefix+'DesignOtherList':'');
+  }
   lbl.setAttribute('for',prefix+'DesignOther');
   if(focusField)inp.focus();
   return;
