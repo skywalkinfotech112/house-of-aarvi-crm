@@ -217,6 +217,7 @@ body.locked .login-screen{display:flex}
     <button data-page="payments"><span class="ico">₹</span>Payment Summary</button>
     <button data-page="methods"><span class="ico">▣</span>GPay / Cash Details</button>
     <button data-page="expenses"><span class="ico">⊟</span>Expenses</button>
+    <button data-page="designs"><span class="ico">◫</span>Design Management</button>
     <button data-page="reminders"><span class="ico">◷</span>Return Reminders <span id="reminderCount" style="margin-left:auto;background:#c5a15a;color:#111;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
     <button data-page="trash"><span class="ico">♲</span>Trash <span id="trashCount" style="margin-left:auto;background:#333;color:#fff;border-radius:20px;padding:2px 7px;font-size:10px">0</span></button>
   </nav>
@@ -392,6 +393,60 @@ body.locked .login-screen{display:flex}
  </div>
 </section>
 
+<section class="page" id="designs">
+ <div class="page-head"><div><div class="eyebrow">Configuration</div><h1>Design Management</h1><p>Add, view, and manage design numbers by category.</p></div></div>
+ <div class="panel" style="margin-bottom:20px">
+  <div class="panel-title"><h3>Add New Design Number</h3></div>
+  <form id="designForm" class="form-grid">
+   <div class="field">
+    <label for="designCategory">Category *</label>
+    <select id="designCategory" required>
+     <option value="">Select category</option>
+     <option value="saree">Saree</option>
+     <option value="choli">Choli</option>
+     <option value="navratri_choli">Navratri Choli</option>
+     <option value="other">Other</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="designNumber">Design Number *</label>
+    <input type="text" id="designNumber" placeholder="e.g., 526" maxlength="50" required>
+   </div>
+   <div class="field full">
+    <button type="submit" class="btn" id="designSubmitBtn">+ Add Design Number</button>
+   </div>
+  </form>
+ </div>
+ <div class="panel">
+  <div class="panel-title"><h3>Existing Design Numbers</h3><span id="designCount">Loading...</span></div>
+  <div class="toolbar">
+   <select id="designFilterCategory">
+    <option value="">All Categories</option>
+    <option value="saree">Saree</option>
+    <option value="choli">Choli</option>
+    <option value="navratri_choli">Navratri Choli</option>
+    <option value="other">Other</option>
+   </select>
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Category</th>
+      <th>Design Number</th>
+      <th>Added By</th>
+      <th>Created</th>
+      <th>Actions</th>
+     </tr>
+    </thead>
+    <tbody id="designTableBody">
+     <tr><td colspan="5" class="empty">Loading design numbers...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
 <section class="page" id="reminders">
  <div class="page-head"><div><div class="eyebrow">Upcoming returns</div><h1>Return Reminders</h1><p>See which customer needs to return a choli today, tomorrow, or on a selected date.</p></div></div>
  <div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
@@ -478,6 +533,10 @@ const MIGRATED_KEY='house_of_aarvi_migrated_v1';
 let bookings=[];
 let trash=[];
 let expenses=[];
+let designNumbers=[];
+let designsUnavailable=false;
+let designsStatusMsg='';
+let designsLoaded=false;
 let expensesUnavailable=false;
 let expensesStatusMsg='';
 let expPage=1;
@@ -531,6 +590,21 @@ function expenseToRow(e){
   updated_by:e.updatedBy||'',
   created_at:e.createdAt||new Date().toISOString()
  };
+}
+const DESIGN_CATEGORY_LABELS={saree:'Saree',choli:'Choli',navratri_choli:'Navratri Choli',other:'Other'};
+function rowToDesign(r){
+ return {
+  id:String(r.id),
+  category:String(r.category||'other'),
+  designNumber:String(r.design_number||'').trim(),
+  createdBy:r.created_by||'',
+  createdAt:r.created_at||new Date().toISOString()
+ };
+}
+function compareDesigns(a,b){
+ const an=Number(a.designNumber),bn=Number(b.designNumber);
+ if(Number.isFinite(an)&&Number.isFinite(bn)&&an!==bn)return an-bn;
+ return String(a.designNumber).localeCompare(String(b.designNumber));
 }
 function computeFinancialSummary(bookingsList,expensesList,todayKey){
  const refDay=todayKey||today();
@@ -699,9 +773,10 @@ async function syncFromCloud(quiet=false,forceRender=false){
     setSyncState('syncing','Syncing…');
     try{
      const client=sb;
-     const [bRes,eRes]=await Promise.allSettled([
+     const [bRes,eRes,dRes]=await Promise.allSettled([
       client.from('bookings').select('*').order('created_at',{ascending:false}),
-      client.from('expenses').select('*').order('exp_date',{ascending:false}).order('created_at',{ascending:false})
+      client.from('expenses').select('*').order('exp_date',{ascending:false}).order('created_at',{ascending:false}),
+      client.from('design_numbers').select('*').order('category').order('design_number')
      ]);
      if(!sb||sb!==client||document.body.classList.contains('locked'))return false;
      if(bRes.status==='rejected')throw bRes.reason;
@@ -728,10 +803,31 @@ async function syncFromCloud(quiet=false,forceRender=false){
       expenses=(eRes.value.data||[]).map(rowToExpense);
      }
 
+     if(dRes.status==='rejected'){
+      designsUnavailable=false;
+      designsStatusMsg='Could not load design numbers from cloud. Check internet and tap Sync.';
+     }else if(dRes.value.error){
+      if(isMissingRelationError(dRes.value.error)){
+       designNumbers=[];
+       designsUnavailable=true;
+       designsStatusMsg='Design numbers table (public.design_numbers) is not migrated in Supabase yet. Pickers fall back to saved values; apply design_numbers_migration.sql in the Supabase SQL Editor to enable managed design numbers.';
+      }else{
+       designsUnavailable=false;
+       designsStatusMsg='Could not load design numbers: '+(dRes.value.error.message||'Cloud error');
+      }
+     }else{
+      designsUnavailable=false;
+      designsStatusMsg='';
+      designNumbers=(dRes.value.data||[]).map(rowToDesign).sort(compareDesigns);
+     }
+     designsLoaded=true;
+
      const sig=[
       all.length,all.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.price,x.advance,x.deposit,x.depositReturned?1:0,x.returned?1:0,x.deletedAt||''].join(':')).join('|'),
       expenses.length,expenses.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.amount,x.paymentMethod,x.expDate].join(':')).join('|'),
-      expensesUnavailable?'1':'0',expensesStatusMsg
+      expensesUnavailable?'1':'0',expensesStatusMsg,
+      designNumbers.length,designNumbers.map(x=>x.category+':'+x.designNumber).join('|'),
+      designsUnavailable?'1':'0',designsStatusMsg
      ].join('#');
      if(!curQuiet||curForce||sig!==lastSyncFingerprint){
       lastSyncFingerprint=sig;
@@ -816,7 +912,7 @@ function showToast(msg){let t=document.getElementById('toast');t.textContent=msg
 let currentPage='dashboard';
 let allowBrowserExit=false;
 let historyArmBound=false;
-const PAGE_TITLES={dashboard:'Dashboard',booking:'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',reminders:'Return Reminders',trash:'Trash'};
+const PAGE_TITLES={dashboard:'Dashboard',booking:'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',designs:'Design Management',reminders:'Return Reminders',trash:'Trash'};
 function isModalOpen(id){const el=document.getElementById(id);return Boolean(el&&el.classList.contains('open'))}
 function closeExitModalUI(){const el=document.getElementById('exitModal');if(el)el.classList.remove('open')}
 function applyPageUI(id){
@@ -829,6 +925,7 @@ function applyPageUI(id){
  if(id==='payments')renderPayments();
  if(id==='methods')renderMethods();
  if(id==='expenses'){const dEl=document.getElementById('expDate');if(dEl&&!dEl.value&&!document.getElementById('expEditId').value)dEl.value=today();renderExpenses()}
+ if(id==='designs')renderDesigns();
  if(id==='reminders')renderReminders();
  if(id==='trash')renderTrash();
  if(id==='dashboard')renderDashboard();
@@ -1039,23 +1136,24 @@ paymentMethodEl.addEventListener('change',()=>{
  if(paymentMethodEl.value==='split')advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
 }));
 document.getElementById('bookDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
-const DESIGN_RANGES={saree:{label:'Saree',min:501,max:525},choli:{label:'Choli',min:101,max:156},navratri_choli:{label:'Navratri Choli',min:201,max:250},all:{label:'All Categories',min:1,max:9999}};
 const pickerState={};
 function normDesign(s){return String(s||'').trim().replace(/\s+/g,' ')}
 function mountDesignPicker(mountId,prefix,required){
  const mount=document.getElementById(mountId);
  if(!mount)return;
  const star=required?' *':'';
+ const showAllTab=prefix!=='booking';
+ const tabs=[
+  showAllTab?'<button type="button" class="cat-tab" data-cat="all" aria-pressed="false">All Categories</button>':'',
+  '<button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>',
+  '<button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>',
+  '<button type="button" class="cat-tab" data-cat="navratri_choli" aria-pressed="false">Navratri Choli</button>',
+  '<button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>'
+ ].join('');
  mount.innerHTML=`<div class="picker-grid">
-  <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category">
-   <button type="button" class="cat-tab" data-cat="all" aria-pressed="false">All Categories</button>
-   <button type="button" class="cat-tab" data-cat="saree" aria-pressed="false">Saree</button>
-   <button type="button" class="cat-tab" data-cat="choli" aria-pressed="false">Choli</button>
-   <button type="button" class="cat-tab" data-cat="navratri_choli" aria-pressed="false">Navratri Choli</button>
-   <button type="button" class="cat-tab" data-cat="other" aria-pressed="false">Other</button>
-  </div></div>
+  <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category">${tabs}</div></div>
   <div class="field"><label for="${prefix}DesignSelect">Design Number${star}</label>
-   <select id="${prefix}DesignSelect" disabled><option value="">Select All Categories, Saree, Choli, Navratri Choli, or Other first</option></select>
+   <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, Navratri Choli, or Other first</option></select>
    <input id="${prefix}DesignOther" type="text" maxlength="24" placeholder="Enter design number manually" style="display:none">
   </div>
  </div>`;
@@ -1080,7 +1178,7 @@ function selectPickerCategory(prefix,cat,focusField=false){
   sel.style.display='none';
   sel.disabled=true;
   inp.style.display='block';
-  inp.placeholder = cat==='all' ? 'Enter design number (works across all categories)' : 'Enter design number manually';
+  inp.placeholder=cat==='all'?'Enter design number (works across all categories)':'Enter design number manually';
   lbl.setAttribute('for',prefix+'DesignOther');
   if(focusField)inp.focus();
   return;
@@ -1088,21 +1186,30 @@ function selectPickerCategory(prefix,cat,focusField=false){
  inp.style.display='none';
  sel.style.display='block';
  lbl.setAttribute('for',prefix+'DesignSelect');
- const cfg=DESIGN_RANGES[cat];
- if(!cfg){
+ const catLabel=DESIGN_CATEGORY_LABELS[cat];
+ if(!catLabel){
   sel.innerHTML='<option value="">Select Saree, Choli, Navratri Choli, or Other first</option>';
   sel.disabled=true;
   return;
  }
+ const numbers=designNumbers
+  .filter(d=>d.category===cat)
+  .map(d=>d.designNumber)
+  .sort((a,b)=>{const an=Number(a),bn=Number(b);if(Number.isFinite(an)&&Number.isFinite(bn)&&an!==bn)return an-bn;return String(a).localeCompare(String(b))});
+ if(!numbers.length){
+  sel.innerHTML=`<option value="">No ${esc(catLabel)} designs saved yet${designsUnavailable?' (design table not migrated)':''}</option>`;
+  sel.disabled=true;
+  return;
+ }
  sel.disabled=false;
- const opts=[`<option value="">Select ${cfg.label} (${cfg.min}&ndash;${cfg.max})</option>`];
- for(let n=cfg.min;n<=cfg.max;n++)opts.push(`<option value="${n}">${n}</option>`);
+ const opts=[`<option value="">Select ${esc(catLabel)} design (${numbers.length} available)</option>`];
+ numbers.forEach(n=>opts.push(`<option value="${esc(n)}">${esc(n)}</option>`));
  sel.innerHTML=opts.join('');
  if(focusField)sel.focus();
 }
 function getPickerDesign(prefix){
  const cat=(pickerState[prefix]||{}).cat||'';
- if(!cat)return {ok:false,error:'Please select All Categories, Saree, Choli, Navratri Choli, or Other first.',value:''};
+ if(!cat)return {ok:false,error:'Please select Saree, Choli, Navratri Choli, or Other first.',value:''};
  if(cat==='other' || cat==='all'){
   const inp=document.getElementById(prefix+'DesignOther');
   const val=normDesign(inp?inp.value:'');
@@ -1112,8 +1219,9 @@ function getPickerDesign(prefix){
  }
  const sel=document.getElementById(prefix+'DesignSelect');
  const num=sel?sel.value:'';
- if(!num){if(sel)sel.focus();return {ok:false,error:`Please select a ${DESIGN_RANGES[cat].label} design number.`,value:''}}
- return {ok:true,value:`${DESIGN_RANGES[cat].label} ${num}`};
+ const catLabel=DESIGN_CATEGORY_LABELS[cat]||cat;
+ if(!num){if(sel)sel.focus();return {ok:false,error:`Please select a ${catLabel} design number.`,value:''}}
+ return {ok:true,value:`${catLabel} ${num}`};
 }
 function setPickerDesign(prefix,rawDesign){
  const val=normDesign(rawDesign);
@@ -1126,24 +1234,31 @@ function setPickerDesign(prefix,rawDesign){
  const m=val.match(/^(all categories|saree|choli|navratri choli)\s+(\S+)$/i);
  let cat='',num='';
  if(m){
-  const maybeCat=m[1].toLowerCase().replace(' ','_'),n=String(m[2]);
-  if(maybeCat==='all_categories'){
-   cat='all';num=n;
-  }else if(n>=DESIGN_RANGES[maybeCat].min&&n<=DESIGN_RANGES[maybeCat].max){
-   cat=maybeCat;num=n;
+  const labelKey=m[1].toLowerCase().replace(/\s+/g,'_');
+  if(labelKey==='all_categories'){
+   cat='all';num=m[2];
+  }else if(Object.prototype.hasOwnProperty.call(DESIGN_CATEGORY_LABELS,labelKey)){
+   cat=labelKey;num=m[2];
   }
  }else if(/^\d+$/.test(val)){
-  const n=Number(val);
-  if(n>=DESIGN_RANGES.saree.min&&n<=DESIGN_RANGES.saree.max){cat='saree';num=String(n)}
-  else if(n>=DESIGN_RANGES.choli.min&&n<=DESIGN_RANGES.choli.max){cat='choli';num=String(n)}
-  else if(n>=DESIGN_RANGES.navratri_choli.min&&n<=DESIGN_RANGES.navratri_choli.max){cat='navratri_choli';num=String(n)}
+  const hit=designNumbers.find(d=>d.designNumber===val);
+  if(hit){cat=hit.category;num=val}
  }
  if(cat==='all'){
   selectPickerCategory(prefix,'all',false);
   document.getElementById(prefix+'DesignOther').value=num;
  }else if(cat){
   selectPickerCategory(prefix,cat,false);
-  document.getElementById(prefix+'DesignSelect').value=num;
+  const sel=document.getElementById(prefix+'DesignSelect');
+  if(sel){
+   if(!designNumbers.some(d=>d.category===cat&&d.designNumber===num)){
+    const opt=document.createElement('option');
+    opt.value=num;
+    opt.textContent=num+' (saved design)';
+    sel.appendChild(opt);
+   }
+   sel.value=num;
+  }
  }else{
   selectPickerCategory(prefix,'other',false);
   document.getElementById(prefix+'DesignOther').value=val;
@@ -1153,37 +1268,37 @@ mountDesignPicker('quickPickerMount','quick',false);
 mountDesignPicker('bookingPickerMount','booking',true);
 mountDesignPicker('checkPickerMount','check',true);
 
+function resolveDesignParts(rawDesign){
+ const val=normDesign(rawDesign).toLowerCase();
+ if(!val)return null;
+ const m=val.match(/^(all categories|saree|choli|navratri choli)\s+(\S+)$/);
+ if(m){
+  if(m[1]==='all categories')return {all:true,num:m[2]};
+  return {cat:m[1].replace(' ','_'),num:m[2]};
+ }
+ if(/^\d+$/.test(val)){
+  const hit=designNumbers.find(d=>d.designNumber.toLowerCase()===val);
+  if(hit)return {cat:hit.category,num:val};
+ }
+ return null;
+}
 function overlaps(aStart,aEnd,bStart,bEnd){return aStart<=bEnd&&bStart<=aEnd}
 function conflicts(design,from,to,excludeId=''){
  const target=normDesign(design).toLowerCase();
- const isAll=target.startsWith('all categories ');
- let allNum=null;
- if(isAll){allNum=Number(target.replace('all categories ',''))}
+ const targetParts=resolveDesignParts(design);
+ const isAll=Boolean(targetParts&&targetParts.all);
+ const allNum=isAll?targetParts.num:null;
  return bookings.filter(b=>{
   if(b.id===excludeId)return false;
   if(!overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))return false;
-  const bd=normDesign(b.design).toLowerCase();
   if(isAll){
-   if(bd.startsWith('all categories ')){
-    const n=Number(bd.replace('all categories ',''));
-    return n===allNum;
-   }
-   const m=bd.match(/^(saree|choli|navratri choli)\s+(\d+)$/i);
-   if(m){
-    const cat=m[1].toLowerCase().replace(' ','_'),n=Number(m[2]);
-    return n===allNum&&n>=DESIGN_RANGES[cat].min&&n<=DESIGN_RANGES[cat].max;
-   }
-   if(/^\d+$/.test(bd)){
-    const n=Number(bd);
-    return n===allNum&&(
-     (n>=DESIGN_RANGES.saree.min&&n<=DESIGN_RANGES.saree.max)||
-     (n>=DESIGN_RANGES.choli.min&&n<=DESIGN_RANGES.choli.max)||
-     (n>=DESIGN_RANGES.navratri_choli.min&&n<=DESIGN_RANGES.navratri_choli.max)
-    );
-   }
+   const parts=resolveDesignParts(b.design);
+   if(!parts)return false;
+   if(parts.all)return parts.num===allNum;
+   if(parts.cat)return parts.num===allNum;
    return false;
   }
-  return bd===target;
+  return normDesign(b.design).toLowerCase()===target;
  });
 }
 document.getElementById('bookingForm').addEventListener('submit',async e=>{
@@ -1799,7 +1914,7 @@ document.getElementById('expClearFiltersBtn').addEventListener('click',()=>{
   el.addEventListener('change',onFilter);
  }
 });
-function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderExpenses();renderTrash();renderReminders()}
+function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderExpenses();renderTrash();renderReminders();renderDesigns()}
 function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Booking Date','Return Date','Mobile','Price','GPay Paid','Cash Paid','Total Paid','Balance','Method','Deposit','Deposit Status','Added By','Updated By','Note'];let rows=bookings.map(b=>[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.price,b.gpayPaid,b.cashPaid,b.advance,Math.max(0,b.price-b.advance),methodLabel(b),b.deposit,b.deposit>0?(b.depositReturned?'Returned':'Held'):'None',b.createdBy,b.updatedBy,b.note]);let csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
 document.getElementById('exportBtn').onclick=exportCSV;document.getElementById('printBtn').onclick=()=>{showPage('records');setTimeout(()=>window.print(),100)};
 
@@ -2053,6 +2168,10 @@ function lockCRM(){
  bookings=[];
  trash=[];
  expenses=[];
+ designNumbers=[];
+ designsUnavailable=false;
+ designsStatusMsg='';
+ designsLoaded=false;
  expensesUnavailable=false;
  expensesStatusMsg='';
  expPage=1;
@@ -2062,6 +2181,8 @@ function lockCRM(){
  syncQueuedOpts=null;
  allowBrowserExit=false;
  resetExpenseForm();
+ const lockedDesignForm=document.getElementById('designForm');
+ if(lockedDesignForm)lockedDesignForm.reset();
  renderAll();
  closeDrawer(false);
  applyPageUI('dashboard');
@@ -2122,6 +2243,97 @@ document.getElementById('lockBtn').onclick=lockCRM;
  }
  renderAll();
  setTimeout(()=>{(loginStaff.value.trim()?loginPassword:loginStaff).focus()},50);
+ 
+
+ 
 })();
+// === Design Management (Supabase-managed design numbers) ===
+function designCategoryIsValid(cat){return Boolean(cat)&&Object.prototype.hasOwnProperty.call(DESIGN_CATEGORY_LABELS,cat)}
+function renderDesigns(){
+ const filterSel=document.getElementById('designFilterCategory');
+ const filterCat=filterSel?filterSel.value:'';
+ const filtered=filterCat?designNumbers.filter(d=>d.category===filterCat):designNumbers;
+ const countEl=document.getElementById('designCount');
+ if(countEl)countEl.textContent=filterCat?`${filtered.length} of ${designNumbers.length} design(s)`:`${designNumbers.length} design(s)`;
+ const tbody=document.getElementById('designTableBody');
+ if(!tbody)return;
+ if(!designsLoaded){tbody.innerHTML='<tr><td colspan="5" class="empty">Loading design numbers…</td></tr>';return}
+ if(designsStatusMsg){tbody.innerHTML=`<tr><td colspan="5" class="empty">${esc(designsStatusMsg)}</td></tr>`;return}
+ if(!filtered.length){
+  const msg=filterCat
+   ?`No design numbers saved in ${esc(DESIGN_CATEGORY_LABELS[filterCat]||filterCat)} yet. Add one above.`
+   :'No design numbers saved yet. Add the first one above.';
+  tbody.innerHTML=`<tr><td colspan="5" class="empty">${msg}</td></tr>`;
+  return;
+ }
+ tbody.innerHTML=filtered.map(d=>{
+  const catLabel=DESIGN_CATEGORY_LABELS[d.category]||d.category;
+  const created=d.createdAt?prettyDate(String(d.createdAt).slice(0,10)):'—';
+  return `<tr><td>${esc(catLabel)}</td><td><strong>${esc(d.designNumber)}</strong></td><td>${esc(d.createdBy||'—')}</td><td>${esc(created)}</td><td class="actions no-print"><button class="btn danger small" onclick="deleteDesignNumber('${esc(d.id)}')">Delete</button></td></tr>`;
+ }).join('');
+}
+async function submitDesignNumber(e){
+ e.preventDefault();
+ if(!sb){showToast('Not connected to cloud.');return}
+ const catEl=document.getElementById('designCategory');
+ const numEl=document.getElementById('designNumber');
+ const cat=catEl?catEl.value:'';
+ const num=normDesign(numEl?numEl.value:'');
+ if(!designCategoryIsValid(cat)){showToast('Please select a category.');return}
+ if(!num){showToast('Please enter a design number.');if(numEl)numEl.focus();return}
+ if(num.length>50){showToast('Design number is too long (max 50 characters).');return}
+ if(designNumbers.some(d=>d.category===cat&&d.designNumber===num)){showToast('This design number already exists in this category.');return}
+ const btn=document.getElementById('designSubmitBtn');
+ const origText=btn?btn.textContent:'';
+ if(btn){btn.disabled=true;btn.textContent='Adding…'}
+ try{
+  const {error}=await sb.from('design_numbers').insert({category:cat,design_number:num,created_by:getStaffName()||'Staff'});
+  if(error){
+   if(error.code==='23505'){showToast('This design number already exists in this category.')}
+   else if(isMissingRelationError(error)){showToast('Design numbers table is not migrated yet. Run design_numbers_migration.sql in the Supabase SQL Editor.')}
+   else{console.error('Add design number failed:',error);showToast('Failed to add design number: '+(error.message||'cloud error'))}
+   return;
+  }
+  const form=document.getElementById('designForm');
+  if(form)form.reset();
+  await syncFromCloud(true);
+  broadcastSync();
+  renderDesigns();
+  showToast('Design number added.');
+ }catch(err){
+  console.error('Add design number failed:',err);
+  showToast('Failed to add design number.');
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent=origText}
+ }
+}
+async function deleteDesignNumber(id){
+ if(!sb){showToast('Not connected to cloud.');return}
+ const design=designNumbers.find(d=>d.id===String(id));
+ if(!design)return;
+ const catLabel=DESIGN_CATEGORY_LABELS[design.category]||design.category;
+ const ok=confirm(`Delete design number "${design.designNumber}" from ${catLabel}?\nExisting bookings keep this design number; it only disappears from new selections.`);
+ if(!ok)return;
+ try{
+  const {error}=await sb.from('design_numbers').delete().eq('id',String(id));
+  if(error){
+   if(isMissingRelationError(error)){showToast('Design numbers table is not migrated yet.')}
+   else{console.error('Delete design number failed:',error);showToast('Failed to delete design number: '+(error.message||'cloud error'))}
+   return;
+  }
+  await syncFromCloud(true);
+  broadcastSync();
+  renderDesigns();
+  showToast('Design number deleted.');
+ }catch(err){
+  console.error('Delete design number failed:',err);
+  showToast('Failed to delete design number.');
+ }
+}
+const designFormEl=document.getElementById('designForm');
+if(designFormEl)designFormEl.addEventListener('submit',submitDesignNumber);
+const designFilterEl=document.getElementById('designFilterCategory');
+if(designFilterEl)designFilterEl.addEventListener('change',renderDesigns);
+// === End Design Management ===
 </script>
 </body></html>
