@@ -277,6 +277,7 @@ body.locked .login-screen{display:flex}
    <div class="field"><label id="discountValueLabel" for="discountValue">Discount Value</label><input id="discountValue" type="number" min="0" step="0.01" value="0" inputmode="decimal" aria-describedby="discountHelp discountError"><small class="muted" id="discountHelp">No discount applied.</small></div>
    <div class="field full rental-price-result" aria-live="polite"><div><span>Final Rental Price</span><strong id="finalRentalPrice">₹0</strong><small id="discountBreakdown">No discount applied.</small></div><small class="rental-price-error" id="discountError" role="alert" hidden></small></div>
    <div class="field"><label>Advance Received (₹)</label><input id="advance" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+   <div class="field"><label for="advanceDate">Advance Payment Date</label><input id="advanceDate" type="date"></div>
    <div class="field"><label>Payment Method *</label><select id="paymentMethod" required><option value="gpay">GPay</option><option value="cash">Cash</option><option value="split">Split (GPay + Cash)</option></select></div>
    <div class="field"><label>Security Deposit (₹)</label><input id="deposit" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
    <div class="field full" id="splitPayFields" style="display:none"><div class="picker-grid"><div class="field"><label for="gpayPaidInput">GPay Amount (₹)</label><input id="gpayPaidInput" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><div class="field"><label for="cashPaidInput">Cash Amount (₹)</label><input id="cashPaidInput" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div></div></div>
@@ -486,6 +487,7 @@ body.locked .login-screen{display:flex}
         <div class="field"><label for="refundPaidTo">Paid To Name *</label><input id="refundPaidTo" type="text" maxlength="120" autocomplete="name" required></div>
         <div class="field full" id="refundTransactionWrap" style="display:none"><label for="refundTransactionId">GPay Transaction ID / UTR (Optional)</label><input id="refundTransactionId" type="text" maxlength="120" autocomplete="off"></div>
         <div class="field full"><label for="refundNote">Note (Optional)</label><textarea id="refundNote" maxlength="500"></textarea></div>
+        <div class="field full" id="markReturnDateWrap" style="display:none"><label for="itemReturnDate">Actual Item Return Date (if marking returned)</label><input id="itemReturnDate" type="date"></div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn light" onclick="closeRefundModal()">Cancel</button>
@@ -543,6 +545,10 @@ body.locked .login-screen{display:flex}
       <div class="picker-grid" id="collectSplitWrap" style="display:none;margin-bottom:12px">
         <div class="field"><label for="collectGpay">GPay (₹)</label><input id="collectGpay" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
         <div class="field"><label for="collectCash">Cash (₹)</label><input id="collectCash" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label for="collectDate">Payment Date *</label>
+        <input id="collectDate" type="date" required>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn light" onclick="closeCollectModal()">Cancel</button>
@@ -667,7 +673,7 @@ function readPendingRpc(operation,bookingId){
  if(!pending||typeof pending.key!=='string'||typeof pending.payload!=='string')throw new Error('A saved payment retry record is invalid. Contact support before retrying.');
  const payload=JSON.parse(pending.payload);
  if(!payload||typeof payload!=='object')throw new Error('A saved payment retry payload is invalid. Contact support before retrying.');
- return {key:pending.key,storageKey,payload};
+ return {key:pending.key,bookingId:pending.bookingId||null,storageKey,payload};
 }
 function getPendingRpc(operation,bookingId,payload,validateNew){
  const pending=readPendingRpc(operation,bookingId);
@@ -690,6 +696,16 @@ function clearPendingRpc(storageKey,key){
 const DEFINITIVE_RPC_ERROR_MESSAGES=new Map([
  ['P2010',new Set([
   'Booking, idempotency key, and payment amounts are required',
+  'Booking and idempotency key are required',
+  'Booking details, idempotency key, price, deposit, and payment amounts are required',
+  'Return date cannot be before booking date',
+  'Deposit method must be cash or gpay',
+  'Price, discount, deposit, and payment amounts cannot be negative',
+  'Percentage discount cannot exceed 100%',
+  'Fixed discount cannot exceed the original rental price',
+  'Final rental price cannot exceed the original rental price',
+  'Invalid discount type',
+  'Return note exceeds the allowed length',
   'Payment amounts must be non-negative and total more than zero',
   'Refund amounts must be non-negative and total more than zero',
   'Booking, idempotency key, refund amounts, and refund date are required',
@@ -698,7 +714,10 @@ const DEFINITIVE_RPC_ERROR_MESSAGES=new Map([
   'Refund must use exactly one positive payment method',
   'GPay transaction ID is only valid for a GPay refund'
  ])],
- ['P2011',new Set(['Payment exceeds the remaining booking balance'])],
+ ['P2011',new Set([
+  'Payment exceeds the remaining booking balance',
+  'Advance cannot be greater than total price'
+ ])],
  ['P2012',new Set([
   'Deposit is already marked returned; reconcile its refund total before refunding again',
   'Cumulative refund exceeds the remaining refundable deposit'
@@ -707,11 +726,15 @@ const DEFINITIVE_RPC_ERROR_MESSAGES=new Map([
  ['P2030',new Set(['A valid CRM PIN is required'])],
  ['P2031',new Set([
   'Staff name is required',
+  'Staff name is required for every booking',
   'Staff name is required for every payment',
   'Staff name is required for every refund',
   'Staff name is required for every refund adjustment',
+  'Staff name is required to mark an item returned',
   'Staff name exceeds the allowed length'
  ])],
+ ['P2040',new Set(['Payment and refund history is append-only and cannot be erased or modified'])],
+ ['P2041',new Set(['Booking is already marked returned'])],
  ['P2032',new Set([
   'Booking, refund entry, amount, and idempotency key are required',
   'Booking was not found or is not accessible',
@@ -896,6 +919,7 @@ function rowToBooking(r){
   note:r.note||'',
   returned:Boolean(r.returned),
   returnedAt:r.returned_at||null,
+  actualReturnDate:r.actual_return_date||null,
   deletedAt:r.deleted_at||null,
   createdAt:r.created_at||new Date().toISOString(),
   updatedAt:r.updated_at||r.created_at||''
@@ -1105,7 +1129,7 @@ async function syncFromCloud(quiet=false,forceRender=false){
      designsLoaded=true;
 
      const sig=[
-      all.length,all.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.price,x.originalPrice,x.discountType,x.discountValue,x.discountAmount,x.advance,x.deposit,x.depositRefunded,x.depositReturned?1:0,x.returned?1:0,x.deletedAt||''].join(':')).join('|'),
+      all.length,all.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.price,x.originalPrice,x.discountType,x.discountValue,x.discountAmount,x.advance,x.deposit,x.depositRefunded,x.depositReturned?1:0,x.returned?1:0,x.actualReturnDate||'',Array.isArray(x.paymentLog)?x.paymentLog.length:0,x.deletedAt||''].join(':')).join('|'),
       expenses.length,expenses.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.amount,x.paymentMethod,x.expDate].join(':')).join('|'),
       expensesUnavailable?'1':'0',expensesStatusMsg,
       designNumbers.length,designNumbers.map(x=>x.category+':'+x.designNumber).join('|'),
@@ -1471,7 +1495,7 @@ paymentMethodEl.addEventListener('change',()=>{
 [gpayPaidInput,cashPaidInput].forEach(el=>el.addEventListener('input',()=>{
  if(paymentMethodEl.value==='split')advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
 }));
-document.getElementById('bookDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
+document.getElementById('bookDate').value=today();document.getElementById('advanceDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
 const pickerState={};
 function normDesign(s){return String(s||'').trim().replace(/\s+/g,' ')}
 function mountDesignPicker(mountId,prefix,required){
@@ -1775,7 +1799,60 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
     .eq('deposit_refunded',b.depositRefunded)
     .select('id').maybeSingle();
   }else{
-   saveResult=await sb.from('bookings').insert(bookingToRow(b));
+   const payDateEl=document.getElementById('advanceDate');
+   const advancePayDate=(payDateEl&&payDateEl.value)||b.bookDate||today();
+   const createPayload={
+    customer:b.customer,
+    mobile:b.mobile,
+    design:b.design,
+    book_date:b.bookDate,
+    return_date:b.returnDate,
+    original_price:round2(Number(b.originalPrice||0)),
+    discount_type:b.discountType||'none',
+    discount_value:round2(Number(b.discountValue||0)),
+    add_gpay:round2(Number(b.gpayPaid||0)),
+    add_cash:round2(Number(b.cashPaid||0)),
+    deposit:round2(Number(b.deposit||0)),
+    deposit_method:b.depositMethod||'cash',
+    note:b.note||'',
+    payment_date:advancePayDate
+   };
+   const pending=readPendingRpc('create_booking','new');
+   let bookingId=b.id,key,storageKey;
+   if(pending&&JSON.stringify(pending.payload)===JSON.stringify(createPayload)&&pending.payload.__booking_id){
+    bookingId=pending.payload.__booking_id;key=pending.key;storageKey=pending.storageKey;
+   }else if(pending&&pending.bookingId&&JSON.stringify(pending.payload)===JSON.stringify(createPayload)){
+    bookingId=pending.bookingId;key=pending.key;storageKey=pending.storageKey;
+   }else{
+    bookingId=genId();
+    key=newIdempotencyKey();
+    storageKey=pendingRpcStorageKey('create_booking','new');
+    localStorage.setItem(storageKey,JSON.stringify({key,bookingId,payload:JSON.stringify(createPayload)}));
+   }
+   saveResult=await sb.rpc('safe_create_booking',{
+    p_booking_id:bookingId,
+    p_customer:createPayload.customer,
+    p_mobile:createPayload.mobile,
+    p_design:createPayload.design,
+    p_book_date:createPayload.book_date,
+    p_return_date:createPayload.return_date,
+    p_original_price:createPayload.original_price,
+    p_discount_type:createPayload.discount_type,
+    p_discount_value:createPayload.discount_value,
+    p_add_gpay:createPayload.add_gpay,
+    p_add_cash:createPayload.add_cash,
+    p_deposit:createPayload.deposit,
+    p_deposit_method:createPayload.deposit_method,
+    p_note:createPayload.note,
+    p_payment_date:createPayload.payment_date,
+    p_idempotency_key:key,
+    p_staff:staff
+   });
+   if(saveResult.error){
+    if(isDefinitiveRpcError(saveResult.error)||saveResult.error.code==='23P01')clearPendingRpc(storageKey,key);
+   }else{
+    clearPendingRpc(storageKey,key);
+   }
   }
   const {data,error}=saveResult;
   if(error){
@@ -1809,6 +1886,8 @@ function resetForm(){
  document.getElementById('editId').value='';
  setPickerDesign('booking','');
  document.getElementById('bookDate').value=today();
+ const advDateReset=document.getElementById('advanceDate');
+ if(advDateReset){advDateReset.value=today();advDateReset.disabled=false;}
  advanceInput.value='0';
  depositInput.value='0';
  gpayPaidInput.value='0';
@@ -1837,6 +1916,8 @@ function editBooking(id){
  discountValueInput.value=b.discountType==='none'?'0':String(b.discountValue||0);
  updateRentalPricingUI();
  advanceInput.value=b.advance;
+ const advDateEdit=document.getElementById('advanceDate');
+ if(advDateEdit){advDateEdit.value='';advDateEdit.disabled=true;}
  gpayPaidInput.value=b.gpayPaid||0;
  cashPaidInput.value=b.cashPaid||0;
  paymentMethodEl.value=(round2(b.gpayPaid)>0&&round2(b.cashPaid)>0)?'split':(b.paymentMethod||'gpay');
@@ -1876,6 +1957,41 @@ function staffMetaHTML(b){
  if(b.updatedBy&&b.updatedBy!==b.createdBy)parts.push(`Updated by <b>${esc(b.updatedBy)}</b>`);
  return parts.length?`<div class="booking-meta">${parts.map(p=>`<span>${p}</span>`).join('')}</div>`:'';
 }
+function formatServerTime(iso){
+ if(!iso)return '';
+ const d=new Date(iso);
+ if(Number.isNaN(d.getTime()))return '';
+ return d.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function paymentHistoryHTML(b){
+ const entries=Array.isArray(b.paymentLog)?b.paymentLog.filter(entry=>entry&&(entry.type==='advance'||entry.type==='balance')):[];
+ const totalReceived=round2(Number(b.advance||0));
+ const remaining=round2(Math.max(0,round2(b.price)-totalReceived));
+ const rows=entries.map((entry,idx)=>{
+  const isAdv=(entry.payment_type||entry.type)==='advance';
+  const rawDate=String(entry.payment_date||entry.at||'').slice(0,10);
+  const payDate=/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?prettyDate(rawDate):'Date not recorded';
+  const serverAt=formatServerTime(entry.at);
+  const amt=round2(Number(entry.amount||0));
+  const gp=round2(Number(entry.gpay||0));
+  const cp=round2(Number(entry.cash||0));
+  const method=String(entry.method||'').toUpperCase()||(gp>0&&cp>0?'SPLIT':gp>0?'GPAY':'CASH');
+  const breakdown=(gp>0&&cp>0)?` (GPay ${money(gp)} + Cash ${money(cp)})`:(gp>0?` (GPay ${money(gp)})`:` (Cash ${money(cp)})`);
+  const txId=entry.transaction_id?`<br><span class="muted" style="font-family:monospace;font-size:10px;word-break:break-all">Txn ID: ${esc(entry.transaction_id)}</span>`:'';
+  return `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #e5e5e5"><strong>#${idx+1} · ${money(amt)} · ${esc(method)}</strong> <span class="status ${isAdv?'pending':'available'}">${isAdv?'ADVANCE':'BALANCE'}</span><br><span>${esc(payDate)}${breakdown} · By ${esc(entry.by||'Staff')}</span>${serverAt?`<br><span class="muted" style="font-size:10px">Saved: ${esc(serverAt)}</span>`:''}${txId}</div>`;
+ }).join('');
+ return `<div class="booking-note"><b>Payment History (${entries.length})</b>${rows||'<div class="muted" style="margin-top:6px">No payments recorded yet.</div>'}<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e5e5e5;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Total Received: <b>${money(totalReceived)}</b></span><span>Remaining Balance: <b style="color:${remaining>0?'var(--red)':'var(--green)'}">${money(remaining)}</b></span></div></div>`;
+}
+function itemReturnHTML(b){
+ if(!b.returned)return '';
+ const rawDate=String(b.actualReturnDate||b.returnedAt||'').slice(0,10);
+ const displayDate=/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?prettyDate(rawDate):'Date not recorded';
+ const serverAt=formatServerTime(b.returnedAt);
+ const noRefundTag=round2(b.deposit)>0&&round2(b.depositRefunded)===0?' · Returned without deposit refund':'';
+ const retEntry=Array.isArray(b.paymentLog)?[...b.paymentLog].reverse().find(item=>item&&item.type==='item_returned'):null;
+ const retBy=retEntry&&retEntry.by?` · By ${esc(retEntry.by)}`:'';
+ return `<div class="booking-note"><b>Item Return</b><div style="margin-top:4px">Returned on <strong>${esc(displayDate)}</strong>${esc(noRefundTag)}${retBy}${serverAt?`<br><span class="muted" style="font-size:10px">Saved: ${esc(serverAt)}</span>`:''}</div></div>`;
+}
 function refundHistoryHTML(b){
  const entries=Array.isArray(b.paymentLog)?b.paymentLog.map((entry,index)=>({entry,index})).filter(item=>item.entry&&item.entry.type==='refund'):[];
  if(!entries.length)return '';
@@ -1883,6 +1999,7 @@ function refundHistoryHTML(b){
   const logIndex=index+1;
   const rawDate=String(entry.refund_date||entry.at||'').slice(0,10);
   const refundDate=/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?prettyDate(rawDate):'Date not recorded';
+  const refundServerAt=formatServerTime(entry.at);
   const originalAmount=round2(Number(entry.amount||0));
   const adjustments=b.paymentLog.filter(item=>item&&item.type==='refund_adjustment'&&Number(item.refund_log_index)===logIndex);
   const adjustedAmount=round2(adjustments.reduce((sum,item)=>sum+round2(Number(item.amount||0)),0));
@@ -1891,7 +2008,9 @@ function refundHistoryHTML(b){
    const isRecovery=item.operation_type==='refund_recovery';
    const adjustmentDate=String(item.recovery_date||item.at||'').slice(0,10);
    const displayDate=/^\d{4}-\d{2}-\d{2}$/.test(adjustmentDate)?prettyDate(adjustmentDate):'Date not recorded';
-   return `<div style="margin-top:6px"><strong>${isRecovery?'Recovered':'Reversed'} ${money(round2(Number(item.amount||0)))}</strong><br><span>${esc(displayDate)} · ${esc(item.by||'Staff')}${item.recovery_method?` · ${esc(String(item.recovery_method).toUpperCase())}`:''}</span>${item.recovery_reference?`<br><span>GPay UTR: ${esc(item.recovery_reference)}</span>`:''}<br><span>Reason: ${esc(item.reason||'Not recorded')}</span></div>`;
+   const adjServerAt=formatServerTime(item.at);
+   const adjTxn=item.idempotency_key?`<br><span class="muted" style="font-family:monospace;font-size:10px;word-break:break-all">Txn ID: ${esc(item.idempotency_key)}</span>`:'';
+   return `<div style="margin-top:6px;padding-left:8px;border-left:2px solid #ddd"><strong>${isRecovery?'Recovered':'Reversed'} ${money(round2(Number(item.amount||0)))}</strong><br><span>${esc(displayDate)} · ${esc(item.by||'Staff')}${item.recovery_method?` · ${esc(String(item.recovery_method).toUpperCase())}`:''}</span>${item.recovery_reference?`<br><span>GPay UTR: ${esc(item.recovery_reference)}</span>`:''}<br><span>Reason: ${esc(item.reason||'Not recorded')}</span>${adjServerAt?`<br><span class="muted" style="font-size:10px">Saved: ${esc(adjServerAt)}</span>`:''}${adjTxn}</div>`;
   }).join('');
   const wasUnpaidReversed=adjustments.some(item=>item&&item.operation_type==='refund_reversal');
   const statusBadge=wasUnpaidReversed
@@ -1900,7 +2019,8 @@ function refundHistoryHTML(b){
     ?'<span class="status paid">FULLY RECOVERED</span>'
     :(adjustedAmount>0?'<span class="status pending">PARTIALLY RECOVERED</span>':'<span class="status available">RECORDED</span>'));
   const adjustmentButton=activeAmount>0?`<button type="button" class="btn light small" data-refund-adjustment="${esc(b.id)}" data-refund-index="${logIndex}">Reverse / Recover</button>`:'<span class="muted">Fully adjusted</span>';
-  return `<div style="margin-top:8px"><strong>${money(originalAmount)} · ${esc(String(entry.method||'refund').toUpperCase())}</strong> ${statusBadge}<br><span>${esc(refundDate)} · Paid to ${esc(entry.paid_to||'Recipient not recorded')}${entry.by?` · By ${esc(entry.by)}`:''}</span>${entry.transaction_id?`<br><span>GPay UTR: ${esc(entry.transaction_id)}</span>`:''}${entry.note?`<br><span>Note: ${esc(entry.note)}</span>`:''}<br><span>Still recorded as refunded: ${money(activeAmount)}</span><div style="margin-top:6px">${adjustmentButton}</div>${adjustmentHistory}</div>`;
+  const refTxn=entry.refund_id?`<br><span class="muted" style="font-family:monospace;font-size:10px;word-break:break-all">Refund ID: ${esc(entry.refund_id)}</span>`:'';
+  return `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #e5e5e5"><strong>${money(originalAmount)} · ${esc(String(entry.method||'refund').toUpperCase())}</strong> ${statusBadge}<br><span>${esc(refundDate)} · Paid to ${esc(entry.paid_to||'Recipient not recorded')}${entry.by?` · By ${esc(entry.by)}`:''}</span>${entry.transaction_id?`<br><span>GPay UTR: ${esc(entry.transaction_id)}</span>`:''}${entry.note?`<br><span>Note: ${esc(entry.note)}</span>`:''}${refundServerAt?`<br><span class="muted" style="font-size:10px">Saved: ${esc(refundServerAt)}</span>`:''}${refTxn}<br><span>Still recorded as refunded: ${money(activeAmount)}</span><div style="margin-top:6px">${adjustmentButton}</div>${adjustmentHistory}</div>`;
  }).join('')}</div>`;
 }
 function normalizeIndianPhone(mobile){
@@ -2018,6 +2138,8 @@ function renderRecords(){
  ${rentalPricingHTML(b)}
  <div class="booking-field"><label>Paid So Far</label><strong>${money(b.advance)}${splitHint}</strong></div>
  <div class="booking-field"><label>Balance Due</label><strong>${money(bal)}</strong></div>${depHtml}</div>
+ ${paymentHistoryHTML(b)}
+ ${itemReturnHTML(b)}
  ${refundHistoryHTML(b)}
  ${b.note?`<div class="booking-note"><b>Note:</b> ${esc(b.note)}</div>`:''}
  ${staffMetaHTML(b)}
@@ -2122,9 +2244,13 @@ async function openRefundDetails(id,returnAfterRefund=false){
   const submit=document.getElementById('refundSubmitBtn');
   submit.disabled=Boolean(pending&&!hasDetailPayload);
   submit.textContent=pending?'Retry Refund':'Record Refund';
+  const returnDateWrap=document.getElementById('markReturnDateWrap');
+  const returnDateInput=document.getElementById('itemReturnDate');
+  if(returnDateWrap)returnDateWrap.style.display=returnAfterRefund?'flex':'none';
+  if(returnDateInput){returnDateInput.value=today();returnDateInput.required=returnAfterRefund;}
   const withoutRefund=document.getElementById('markReturnedWithoutRefundBtn');
   withoutRefund.style.display=returnAfterRefund&&!pending?'inline-flex':'none';
-  withoutRefund.onclick=()=>saveReturnedStatus(id);
+  withoutRefund.onclick=()=>saveReturnedStatus(id,returnDateInput?returnDateInput.value:today(),'Marked returned without deposit refund');
   document.getElementById('refundModal').classList.add('open');
   pushOverlayState('refund');
  }catch(err){
@@ -2351,12 +2477,21 @@ document.getElementById('refundForm').addEventListener('submit',async e=>{
   }
   const returnAfterRefund=!b.returned;
   if(returnAfterRefund){
-   const {error:returnError}=await sb.from('bookings').update({
-    returned:true,
-    returned_at:new Date().toISOString(),
-    updated_by:staff
-   }).eq('id',id);
-   if(returnError)throw new Error('Refund was saved, but the booking return status could not be saved. Retry this same form to safely finish: '+returnError.message);
+   const itemReturnDateEl=document.getElementById('itemReturnDate');
+   const retDate=(itemReturnDateEl&&itemReturnDateEl.value)||payload.refund_date||today();
+   const retPending=getPendingRpc('mark_returned',id,{actual_return_date:retDate,note:'Returned with deposit refund'});
+   const {error:returnError}=await sb.rpc('safe_mark_returned',{
+    p_booking_id:id,
+    p_actual_return_date:retDate,
+    p_note:'Returned with deposit refund',
+    p_idempotency_key:retPending.key,
+    p_staff:staff
+   });
+   if(returnError){
+    if(isDefinitiveRpcError(returnError))clearPendingRpc(retPending.storageKey,retPending.key);
+    throw new Error('Refund was saved, but the booking return status could not be saved. Retry this same form to safely finish: '+returnError.message);
+   }
+   clearPendingRpc(retPending.storageKey,retPending.key);
   }
   clearPendingRpc(storageKey,key);
   closeRefundModal();
@@ -2370,7 +2505,7 @@ document.getElementById('refundForm').addEventListener('submit',async e=>{
   btn.textContent=originalText;
  }
 });
-async function saveReturnedStatus(id){
+async function saveReturnedStatus(id,actualReturnDate,returnNote){
  if(!sb)return;
  const noRefundBtn=document.getElementById('markReturnedWithoutRefundBtn');
  if(noRefundBtn)noRefundBtn.disabled=true;
@@ -2380,12 +2515,21 @@ async function saveReturnedStatus(id){
   if(!b)throw new Error('This booking is no longer available.');
   if(!b.returned){
    const staff=requireStaffName();
-   const {error}=await sb.from('bookings').update({
-    returned:true,
-    returned_at:new Date().toISOString(),
-    updated_by:staff
-   }).eq('id',id);
-   if(error)throw error;
+   const retDate=actualReturnDate||today();
+   const noteVal=returnNote||'Marked returned without deposit refund';
+   const pending=getPendingRpc('mark_returned',id,{actual_return_date:retDate,note:noteVal});
+   const {error}=await sb.rpc('safe_mark_returned',{
+    p_booking_id:id,
+    p_actual_return_date:retDate,
+    p_note:noteVal,
+    p_idempotency_key:pending.key,
+    p_staff:staff
+   });
+   if(error){
+    if(isDefinitiveRpcError(error))clearPendingRpc(pending.storageKey,pending.key);
+    throw error;
+   }
+   clearPendingRpc(pending.storageKey,pending.key);
   }
   closeRefundModal();
   broadcastSync();
@@ -2755,6 +2899,7 @@ async function openCollectModal(id){
  if(pending){
   const addG=round2(Number(pending.payload.add_gpay||0));
   const addC=round2(Number(pending.payload.add_cash||0));
+  document.getElementById('collectDate').value=pending.payload.payment_date||today();
   if(addG>0&&addC>0){
    setCollectMode('split');
    document.getElementById('collectGpay').value=String(addG);
@@ -2767,6 +2912,7 @@ async function openCollectModal(id){
    document.getElementById('collectAmt').value=String(addC);
   }
  }else{
+  document.getElementById('collectDate').value=today();
   document.getElementById('collectAmt').value=String(bal);
   setCollectMode('gpay');
  }
@@ -2803,7 +2949,9 @@ document.getElementById('collectForm').addEventListener('submit',async e=>{
   addC=round2(addC);
   const addTotal=round2(addG+addC);
   if(addG<0||addC<0||addTotal<=0)throw new Error('Enter a valid payment amount.');
-  const payload={add_gpay:addG,add_cash:addC};
+  const payDate=document.getElementById('collectDate').value;
+  if(!payDate)throw new Error('Select the payment date.');
+  const payload={add_gpay:addG,add_cash:addC,payment_date:payDate};
   const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
   const pending=getPendingRpc('collect',id,payload,()=>{
    if(addTotal>bal)throw new Error(`Amount cannot exceed balance due (${money(bal)}).`);
@@ -2815,7 +2963,8 @@ document.getElementById('collectForm').addEventListener('submit',async e=>{
    p_add_gpay:addG,
    p_add_cash:addC,
    p_idempotency_key:key,
-   p_staff:staff
+   p_staff:staff,
+   p_payment_date:payDate
   });
   if(error){
    if(isDefinitiveRpcError(error))clearPendingRpc(storageKey,key);
