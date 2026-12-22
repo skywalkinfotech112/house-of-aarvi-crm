@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
+
+# Supabase local temp & scratch artifacts
+supabase/.temp/
+supabase/.branches/
+supabase/docker/
+
+# Local backups & database dumps
+*backup*
+*.bak
+*.dump
+*.sql.gz
+*.sqlite
+*.db
+
+# Temporary test files & logs
+*.log
+*.tmp
+test_*.mjs
+test_*.js
+tmp/
+scratch/
+
+# IDE, AI tooling & OS-generated files
+.claude/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
