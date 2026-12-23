@@ -1,0 +1,26 @@
+{
+  "description": "Deterministic fresh-database migration order for House of Aarvi CRM without rewriting deployed historical migrations (2024* timestamps intentionally follow 20261219110000).",
+  "fresh_install_order": [
+    "20261217075605_init_house_of_aarvi_crm.sql",
+    "20261217083017_add_split_payments_deposit_staff.sql",
+    "20261217090410_add_expenses_module.sql",
+    "20261219100000_add_design_numbers_table.sql",
+    "20261219110000_add_deposit_refunded_baseline.sql",
+    "20241221000000_payment_concurrency.sql",
+    "20241225000000_fix_payment_concurrency.sql",
+    "20261220130000_repair_payment_idempotency.sql",
+    "20261220140000_add_fixed_rental_discounts.sql",
+    "20261220150000_add_payment_rpc_repair.sql",
+    "20261221120000_enable_fixed_rental_discounts.sql",
+    "20261222075354_add_refund_details_to_safe_refund.sql",
+    "20261222075831_add_refund_reversal_recovery.sql",
+    "20261222090837_append_only_payment_and_return_history.sql",
+    "20261222105847_centralized_trash_recycle_bin.sql",
+    "20261222130258_allow_admin_permanent_delete_bookings.sql",
+    "20261222164500_add_design_prices_and_images.sql",
+    "20261223003000_add_work_reminders.sql",
+    "20261223020000_m2a_rpcs_guards_and_hardening.sql",
+    "20261223021000_m2b_revoke_direct_writes.sql"
+  ],
+  "production_note": "Existing production (sincdpbfmckrbsenezmh) already has 20261219100000 (design_numbers), 20261219110000 (deposit_refunded), and M0 (20261222164500 + 20261223003000). Apply only forward migrations in strict order: 20261223020000 (M2a) before frontend upload, and 20261223021000 (M2b) ONLY AFTER updated index.html is live on GitHub Pages."
+}
