@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thumbnail System Diagnostic | House of Aarvi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:system-ui,-apple-system,sans-serif;
+ background:#F5F3EF;
+ color:#1B1C1A;
+ padding:2rem;
+ line-height:1.6;
+}
+.container{
+ max-width:900px;
+ margin:0 auto;
+ background:#fff;
+ padding:2rem;
+ border-radius:12px;
+ box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+h1{font-size:1.75rem;margin-bottom:0.5rem;color:#1C1B1A}
+.subtitle{color:#7B766F;margin-bottom:2rem}
+.section{margin-bottom:2rem;padding:1rem;background:#F0EEEA;border-radius:8px}
+.section h2{font-size:1.25rem;margin-bottom:1rem;color:#1C1B1A}
+.form-group{margin-bottom:1rem}
+label{display:block;margin-bottom:0.5rem;font-weight:600;color:#1B1C1A}
+input{
+ width:100%;
+ padding:0.75rem;
+ border:1px solid #DDD7CE;
+ border-radius:6px;
+ font-size:1rem;
+}
+.btn{
+ padding:0.75rem 1.5rem;
+ border:none;
+ border-radius:6px;
+ font-size:1rem;
+ font-weight:600;
+ cursor:pointer;
+ background:#C5A15A;
+ color:#fff;
+}
+.btn:hover{background:#775A1A}
+.btn:disabled{background:#E4E2DE;color:#7B766F;cursor:not-allowed}
+.results{
+ background:#fff;
+ border:1px solid #DDD7CE;
+ border-radius:6px;
+ padding:1rem;
+ margin-top:1rem;
+ font-family:monospace;
+ font-size:0.875rem;
+ max-height:500px;
+ overflow-y:auto;
+}
+.stat{padding:0.5rem;margin:0.25rem 0;border-radius:4px}
+.stat-info{background:#E8F5ED;color:#145E3C}
+.stat-warn{background:#FFF4DB;color:#6E4900}
+.stat-error{background:#FFDAD6;color:#93000A}
+.table{width:100%;border-collapse:collapse;margin-top:1rem}
+.table th,.table td{padding:0.5rem;text-align:left;border-bottom:1px solid #DDD7CE}
+.table th{background:#F0EEEA;font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+ <h1>🔍 Thumbnail System Diagnostic</h1>
+ <p class="subtitle">Check production database and storage state</p>
+
+ <div class="section">
+  <h2>Configuration</h2>
+  <div class="form-group">
+   <label for="supabaseUrl">Supabase URL</label>
+   <input type="url" id="supabaseUrl" value="https://sincdpbfmckrbsenezmh.supabase.co">
+  </div>
+  <div class="form-group">
+   <label for="supabaseAnonKey">Supabase Anon Key</label>
+   <input type="text" id="supabaseAnonKey" placeholder="eyJhbGciOiJI...">
+  </div>
+  <div class="form-group">
+   <label for="crmPin">CRM PIN</label>
+   <input type="password" id="crmPin">
+  </div>
+  <button class="btn" id="diagnoseBtn" onclick="runDiagnostic()">Run Diagnostic</button>
+ </div>
+
+ <div id="resultsSection" style="display:none">
+  <div class="section">
+   <h2>📊 Database Statistics</h2>
+   <div id="stats" class="results"></div>
+  </div>
+  
+  <div class="section">
+   <h2>🔎 Sample Records</h2>
+   <div id="samples" class="results"></div>
+  </div>
+ </div>
+</div>
+
+<script type="module">
+let sb = null;
+
+function log(message, type = 'info') {
+ const statsEl = document.getElementById('stats');
+ const div = document.createElement('div');
+ div.className = `stat stat-${type}`;
+ div.textContent = message;
+ statsEl.appendChild(div);
+}
+
+window.runDiagnostic = async function() {
+ const url = document.getElementById('supabaseUrl').value.trim();
+ const key = document.getElementById('supabaseAnonKey').value.trim();
+ const pin = document.getElementById('crmPin').value.trim();
+ 
+ if (!url || !key || !pin) {
+  alert('Please fill in all fields');
+  return;
+ }
+ 
+ document.getElementById('diagnoseBtn').disabled = true;
+ document.getElementById('resultsSection').style.display = 'block';
+ document.getElementById('stats').innerHTML = '';
+ document.getElementById('samples').innerHTML = '';
+ 
+ try {
+  log('Connecting to Supabase...', 'info');
+  
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  sb = createClient(url, key, {
+   global: { headers: { 'x-crm-pin': pin } },
+   auth: { persistSession: false }
+  });
+  
+  // Query all design records
+  log('Querying design_numbers table...', 'info');
+  const { data: allDesigns, error: allError } = await sb
+   .from('design_numbers')
+   .select('id,category,design_number,image_path,thumbnail_path,deleted_at')
+   .order('category', { ascending: true })
+   .order('design_number', { ascending: true });
+  
+  if (allError) throw new Error(`Query failed: ${allError.message}`);
+  
+  // Calculate statistics
+  const total = allDesigns.length;
+  const active = allDesigns.filter(d => !d.deleted_at).length;
+  const deleted = allDesigns.filter(d => d.deleted_at).length;
+  const withImages = allDesigns.filter(d => !d.deleted_at && d.image_path).length;
+  const withoutImages = allDesigns.filter(d => !d.deleted_at && !d.image_path).length;
+  const withThumbnails = allDesigns.filter(d => !d.deleted_at && d.thumbnail_path).length;
+  const needThumbnails = allDesigns.filter(d => !d.deleted_at && d.image_path && !d.thumbnail_path).length;
+  
+  log(`📊 Total Records: ${total}`, 'info');
+  log(`✅ Active Records: ${active}`, 'info');
+  log(`🗑️ Deleted Records: ${deleted}`, 'warn');
+  log(`🖼️ Records with Original Images: ${withImages}`, 'info');
+  log(`⭕ Records without Original Images: ${withoutImages}`, 'info');
+  log(`🎯 Records with Thumbnails: ${withThumbnails}`, withThumbnails > 0 ? 'info' : 'warn');
+  log(`⚠️ Records NEEDING Thumbnails: ${needThumbnails}`, needThumbnails > 0 ? 'warn' : 'info');
+  
+  // Category breakdown
+  log('', 'info');
+  log('📂 Breakdown by Category:', 'info');
+  const categories = ['saree', 'choli', 'navratri', 'other'];
+  for (const cat of categories) {
+   const catRecords = allDesigns.filter(d => !d.deleted_at && d.category === cat);
+   const catWithImages = catRecords.filter(d => d.image_path).length;
+   const catWithThumbs = catRecords.filter(d => d.thumbnail_path).length;
+   const catNeedThumbs = catRecords.filter(d => d.image_path && !d.thumbnail_path).length;
+   log(`  ${cat}: ${catRecords.length} total, ${catWithImages} with images, ${catWithThumbs} with thumbnails, ${catNeedThumbs} need thumbnails`, 
+       catNeedThumbs > 0 ? 'warn' : 'info');
+  }
+  
+  // Sample records
+  const samplesEl = document.getElementById('samples');
+  
+  // Show records that need thumbnails
+  const needingThumbs = allDesigns.filter(d => !d.deleted_at && d.image_path && !d.thumbnail_path).slice(0, 10);
+  if (needingThumbs.length > 0) {
+   const table = document.createElement('table');
+   table.className = 'table';
+   table.innerHTML = `
+    <thead>
+     <tr>
+      <th>Category</th>
+      <th>Design Number</th>
+      <th>Image Path</th>
+      <th>Thumbnail Path</th>
+     </tr>
+    </thead>
+    <tbody>
+     ${needingThumbs.map(d => `
+      <tr>
+       <td>${d.category}</td>
+       <td>${d.design_number}</td>
+       <td>${d.image_path || '—'}</td>
+       <td style="color:#BA1A1A">${d.thumbnail_path || 'NULL'}</td>
+      </tr>
+     `).join('')}
+    </tbody>
+   `;
+   
+   const heading = document.createElement('h3');
+   heading.textContent = `Records Needing Thumbnails (showing ${needingThumbs.length} of ${needThumbnails}):`;
+   heading.style.marginBottom = '0.5rem';
+   samplesEl.appendChild(heading);
+   samplesEl.appendChild(table);
+  }
+  
+  // Show records with thumbnails
+  const withThumbsSample = allDesigns.filter(d => !d.deleted_at && d.thumbnail_path).slice(0, 5);
+  if (withThumbsSample.length > 0) {
+   const table = document.createElement('table');
+   table.className = 'table';
+   table.innerHTML = `
+    <thead>
+     <tr>
+      <th>Category</th>
+      <th>Design Number</th>
+      <th>Image Path</th>
+      <th>Thumbnail Path</th>
+     </tr>
+    </thead>
+    <tbody>
+     ${withThumbsSample.map(d => `
+      <tr>
+       <td>${d.category}</td>
+       <td>${d.design_number}</td>
+       <td>${d.image_path || '—'}</td>
+       <td style="color:#18794E">${d.thumbnail_path}</td>
+      </tr>
+     `).join('')}
+    </tbody>
+   `;
+   
+   const heading = document.createElement('h3');
+   heading.textContent = `Records WITH Thumbnails (sample of ${withThumbsSample.length}):`;
+   heading.style.marginTop = '1rem';
+   heading.style.marginBottom = '0.5rem';
+   samplesEl.appendChild(heading);
+   samplesEl.appendChild(table);
+  }
+  
+  log('', 'info');
+  log('✅ Diagnostic complete', 'info');
+  
+ } catch (err) {
+  log(`❌ Error: ${err.message}`, 'error');
+  console.error(err);
+ } finally {
+  document.getElementById('diagnoseBtn').disabled = false;
+ }
+};
+</script>
+</body>
+</html>
