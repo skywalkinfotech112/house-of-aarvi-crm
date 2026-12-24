@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thumbnail Backfill Utility | House of Aarvi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:system-ui,-apple-system,sans-serif;
+ background:#F5F3EF;
+ color:#1B1C1A;
+ padding:2rem;
+ line-height:1.6;
+}
+.container{
+ max-width:800px;
+ margin:0 auto;
+ background:#fff;
+ padding:2rem;
+ border-radius:12px;
+ box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+h1{font-size:1.75rem;margin-bottom:0.5rem;color:#1C1B1A}
+.subtitle{color:#7B766F;margin-bottom:2rem}
+.section{margin-bottom:2rem}
+.section h2{font-size:1.25rem;margin-bottom:1rem;color:#1C1B1A}
+.form-group{margin-bottom:1rem}
+label{display:block;margin-bottom:0.5rem;font-weight:600;color:#1B1C1A}
+input,select{
+ width:100%;
+ padding:0.75rem;
+ border:1px solid #DDD7CE;
+ border-radius:6px;
+ font-size:1rem;
+ font-family:inherit;
+}
+input:focus,select:focus{outline:2px solid #C5A15A;border-color:#C5A15A}
+.btn{
+ display:inline-flex;
+ align-items:center;
+ gap:0.5rem;
+ padding:0.75rem 1.5rem;
+ border:none;
+ border-radius:6px;
+ font-size:1rem;
+ font-weight:600;
+ cursor:pointer;
+ transition:all 0.2s;
+}
+.btn-primary{background:#C5A15A;color:#fff}
+.btn-primary:hover{background:#775A1A}
+.btn-primary:disabled{background:#E4E2DE;color:#7B766F;cursor:not-allowed}
+.progress-box{
+ background:#F0EEEA;
+ padding:1.5rem;
+ border-radius:8px;
+ margin-top:1rem;
+}
+.progress-bar-bg{
+ background:#DDD7CE;
+ height:24px;
+ border-radius:12px;
+ overflow:hidden;
+ margin-bottom:1rem;
+}
+.progress-bar{
+ background:linear-gradient(90deg,#C5A15A,#FDD588);
+ height:100%;
+ width:0%;
+ transition:width 0.3s;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#1C1B1A;
+ font-weight:600;
+ font-size:0.875rem;
+}
+.log{
+ background:#fff;
+ border:1px solid #DDD7CE;
+ border-radius:6px;
+ padding:1rem;
+ max-height:300px;
+ overflow-y:auto;
+ font-family:monospace;
+ font-size:0.875rem;
+ line-height:1.4;
+}
+.log-entry{margin-bottom:0.25rem}
+.log-info{color:#18794E}
+.log-warn{color:#946200}
+.log-error{color:#BA1A1A}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:1rem;
+ margin-bottom:1rem;
+}
+.stat-box{
+ background:#F0EEEA;
+ padding:1rem;
+ border-radius:6px;
+ text-align:center;
+}
+.stat-value{font-size:2rem;font-weight:700;color:#C5A15A}
+.stat-label{font-size:0.875rem;color:#7B766F;margin-top:0.25rem}
+.alert{
+ padding:1rem;
+ border-radius:6px;
+ margin-bottom:1rem;
+ display:none;
+}
+.alert.show{display:block}
+.alert-warning{background:#FFF4DB;border-left:4px solid #946200;color:#6E4900}
+.alert-success{background:#E8F5ED;border-left:4px solid #18794E;color:#145E3C}
+.alert-error{background:#FFDAD6;border-left:4px solid #BA1A1A;color:#93000A}
+</style>
+</head>
+<body>
+<div class="container">
+ <h1>Thumbnail Backfill Utility</h1>
+ <p class="subtitle">Generate missing thumbnails for existing design images</p>
+
+ <div class="alert alert-warning show" id="warningAlert">
+  <strong>⚠️ Important:</strong> This utility will generate thumbnails for all designs that have images but no thumbnails. It downloads originals, generates 400px WebP thumbnails, and uploads them to Supabase Storage. Run this once after deploying the thumbnail system.
+ </div>
+
+ <div class="section">
+  <h2>Configuration</h2>
+  <div class="form-group">
+   <label for="supabaseUrl">Supabase URL</label>
+   <input type="url" id="supabaseUrl" placeholder="https://your-project.supabase.co" value="https://sincdpbfmckrbsenezmh.supabase.co">
+  </div>
+  <div class="form-group">
+   <label for="supabaseAnonKey">Supabase Anon Key</label>
+   <input type="text" id="supabaseAnonKey" placeholder="eyJhbGciOiJI...">
+  </div>
+  <div class="form-group">
+   <label for="crmPin">CRM PIN</label>
+   <input type="password" id="crmPin" placeholder="Enter your CRM PIN">
+  </div>
+  <div class="form-group">
+   <label for="categoryFilter">Filter by Category (optional)</label>
+   <select id="categoryFilter">
+    <option value="">All Categories</option>
+    <option value="saree">Saree</option>
+    <option value="choli">Choli</option>
+    <option value="navratri">Navratri</option>
+    <option value="other">Other</option>
+   </select>
+  </div>
+  <button class="btn btn-primary" id="startBtn" onclick="startBackfill()">
+   <span>🚀</span> Start Backfill
+  </button>
+ </div>
+
+ <div class="section" id="progressSection" style="display:none">
+  <h2>Progress</h2>
+  <div class="stats">
+   <div class="stat-box">
+    <div class="stat-value" id="statTotal">0</div>
+    <div class="stat-label">Total Designs</div>
+   </div>
+   <div class="stat-box">
+    <div class="stat-value" id="statProcessed">0</div>
+    <div class="stat-label">Processed</div>
+   </div>
+   <div class="stat-box">
+    <div class="stat-value" id="statSuccess">0</div>
+    <div class="stat-label">Success</div>
+   </div>
+   <div class="stat-box">
+    <div class="stat-value" id="statFailed">0</div>
+    <div class="stat-label">Failed</div>
+   </div>
+   <div class="stat-box" id="statSkippedBox" style="display:none">
+    <div class="stat-value" id="statSkipped">0</div>
+    <div class="stat-label">Skipped</div>
+   </div>
+  </div>
+  <div class="progress-box">
+   <div class="progress-bar-bg">
+    <div class="progress-bar" id="progressBar">0%</div>
+   </div>
+   <div class="log" id="log"></div>
+  </div>
+ </div>
+
+ <div class="alert alert-success" id="successAlert">
+  <strong>✅ Backfill Complete!</strong> All thumbnails have been generated successfully.
+ </div>
+
+ <div class="alert alert-error" id="errorAlert"></div>
+</div>
+
+<script type="module">
+const THUMBNAIL_MAX_DIMENSION=400;
+const THUMBNAIL_QUALITY=0.85;
+const THUMBNAIL_FORMAT='image/webp';
+const DESIGN_IMAGE_BUCKET='design-images';
+
+let sb=null;
+let crmPin='';
+let totalDesigns=0;
+let processedCount=0;
+let successCount=0;
+let failedCount=0;
+let skippedCount=0;
+const CHECKPOINT_KEY='hoa_backfill_checkpoint';
+
+function saveCheckpoint(){
+ try{
+  localStorage.setItem(CHECKPOINT_KEY,JSON.stringify({
+   processedCount,
+   successCount,
+   failedCount,
+   skippedCount,
+   timestamp:new Date().toISOString()
+  }));
+ }catch(e){}
+}
+
+function loadCheckpoint(){
+ try{
+  const data=localStorage.getItem(CHECKPOINT_KEY);
+  return data?JSON.parse(data):null;
+ }catch(e){
+  return null;
+ }
+}
+
+function clearCheckpoint(){
+ try{
+  localStorage.removeItem(CHECKPOINT_KEY);
+ }catch(e){}
+}
+
+function log(message,type='info'){
+ const logEl=document.getElementById('log');
+ const entry=document.createElement('div');
+ entry.className=`log-entry log-${type}`;
+ entry.textContent=`[${new Date().toLocaleTimeString()}] ${message}`;
+ logEl.appendChild(entry);
+ logEl.scrollTop=logEl.scrollHeight;
+}
+
+function updateStats(){
+ document.getElementById('statTotal').textContent=totalDesigns;
+ document.getElementById('statProcessed').textContent=processedCount;
+ document.getElementById('statSuccess').textContent=successCount;
+ document.getElementById('statFailed').textContent=failedCount;
+ 
+ // Show skipped count if any
+ const skippedBox=document.getElementById('statSkippedBox');
+ if(skippedBox){
+  document.getElementById('statSkipped').textContent=skippedCount;
+  skippedBox.style.display=skippedCount>0?'block':'none';
+ }
+ 
+ const percent=totalDesigns>0?Math.round((processedCount/totalDesigns)*100):0;
+ const bar=document.getElementById('progressBar');
+ bar.style.width=`${percent}%`;
+ bar.textContent=`${percent}%`;
+ 
+ // Save checkpoint after every update
+ saveCheckpoint();
+}
+
+async function generateThumbnail(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  const objectUrl=URL.createObjectURL(file);
+  
+  img.onload=()=>{
+   try{
+    URL.revokeObjectURL(objectUrl);
+    
+    const {width:origWidth,height:origHeight}=img;
+    let targetWidth=origWidth;
+    let targetHeight=origHeight;
+    
+    if(origWidth>THUMBNAIL_MAX_DIMENSION||origHeight>THUMBNAIL_MAX_DIMENSION){
+     const ratio=Math.min(THUMBNAIL_MAX_DIMENSION/origWidth,THUMBNAIL_MAX_DIMENSION/origHeight);
+     targetWidth=Math.round(origWidth*ratio);
+     targetHeight=Math.round(origHeight*ratio);
+    }
+    
+    const canvas=document.createElement('canvas');
+    canvas.width=targetWidth;
+    canvas.height=targetHeight;
+    const ctx=canvas.getContext('2d');
+    
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+    
+    ctx.drawImage(img,0,0,targetWidth,targetHeight);
+    
+    canvas.toBlob(
+     blob=>{
+      if(!blob){
+       reject(new Error('Canvas toBlob failed'));
+       return;
+      }
+      resolve({blob,width:targetWidth,height:targetHeight});
+     },
+     THUMBNAIL_FORMAT,
+     THUMBNAIL_QUALITY
+    );
+   }catch(err){
+    URL.revokeObjectURL(objectUrl);
+    reject(err);
+   }
+  };
+  
+  img.onerror=()=>{
+   URL.revokeObjectURL(objectUrl);
+   reject(new Error('Failed to load image'));
+  };
+  
+  img.src=objectUrl;
+ });
+}
+
+function buildThumbnailPath(originalPath){
+ const parts=originalPath.split('/');
+ if(parts.length!==2)return null;
+ const [category,filename]=parts;
+ const nameWithoutExt=filename.replace(/\.[^.]+$/,'');
+ return `thumbnails/${category}/${nameWithoutExt}_thumb.webp`;
+}
+
+async function processDesign(design){
+ try{
+  log(`Processing ${design.category}/${design.design_number}...`,'info');
+  
+  // Check if thumbnail already exists (race condition protection)
+  const thumbPath=buildThumbnailPath(design.image_path);
+  const {data:existingFiles}=await sb.storage
+   .from(DESIGN_IMAGE_BUCKET)
+   .list(`thumbnails/${design.category}`,{
+    search:thumbPath.split('/').pop()
+   });
+  
+  if(existingFiles&&existingFiles.length>0){
+   log(`  ⊘ Skipped: Thumbnail already exists`,'warn');
+   skippedCount++;
+   processedCount++;
+   updateStats();
+   return;
+  }
+  
+  // Get signed URL for original
+  const {data:urlData,error:urlError}=await sb.storage
+   .from(DESIGN_IMAGE_BUCKET)
+   .createSignedUrl(design.image_path,3600);
+  
+  if(urlError)throw new Error(`Failed to get signed URL: ${urlError.message}`);
+  
+  // Download original
+  const response=await fetch(urlData.signedUrl);
+  if(!response.ok)throw new Error(`Failed to download: ${response.status}`);
+  
+  const blob=await response.blob();
+  const file=new File([blob],design.image_path.split('/').pop(),{type:blob.type});
+  
+  // Generate thumbnail
+  const {blob:thumbBlob,width,height}=await generateThumbnail(file);
+  log(`  Generated thumbnail: ${width}x${height}, ${Math.round(thumbBlob.size/1024)}KB`,'info');
+  
+  // Upload thumbnail
+  const thumbPath=buildThumbnailPath(design.image_path);
+  const {error:uploadError}=await sb.storage
+   .from(DESIGN_IMAGE_BUCKET)
+   .upload(thumbPath,thumbBlob,{contentType:THUMBNAIL_FORMAT,upsert:false});
+  
+  if(uploadError)throw new Error(`Upload failed: ${uploadError.message}`);
+  
+  // Update database using RPC (CRM PIN is set in Supabase client config)
+  const {data:updateData,error:updateError}=await sb.rpc('safe_update_design',{
+   p_design_id:design.id,
+   p_category:design.category,
+   p_design_number:design.design_number,
+   p_rent_price:design.rent_price,
+   p_buy_price:design.buy_price,
+   p_image_path:design.image_path,
+   p_thumbnail_path:thumbPath,
+   p_note:design.note,
+   p_staff:'Backfill Utility',
+   p_expected_updated_at:design.updated_at
+  });
+  
+  if(updateError)throw new Error(`DB update failed: ${updateError.message}`);
+  
+  log(`  ✓ Success: ${design.category}/${design.design_number}`,'info');
+  successCount++;
+  
+ }catch(err){
+  log(`  ✗ Failed: ${design.category}/${design.design_number} - ${err.message}`,'error');
+  failedCount++;
+ }finally{
+  processedCount++;
+  updateStats();
+ }
+}
+
+window.startBackfill=async function(){
+ const urlInput=document.getElementById('supabaseUrl');
+ const keyInput=document.getElementById('supabaseAnonKey');
+ const pinInput=document.getElementById('crmPin');
+ const categoryFilter=document.getElementById('categoryFilter').value;
+ 
+ const url=urlInput.value.trim();
+ const key=keyInput.value.trim();
+ crmPin=pinInput.value.trim();
+ 
+ if(!url||!key||!crmPin){
+  alert('Please fill in all required fields');
+  return;
+ }
+ 
+ document.getElementById('startBtn').disabled=true;
+ document.getElementById('warningAlert').style.display='none';
+ document.getElementById('progressSection').style.display='block';
+ document.getElementById('successAlert').classList.remove('show');
+ document.getElementById('errorAlert').classList.remove('show');
+ 
+ log('Initializing Supabase client...','info');
+ 
+ try{
+  // Import Supabase client
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  
+  // Create client with CRM PIN in headers (matches main app pattern)
+  sb=createClient(url,key,{
+   global:{headers:{'x-crm-pin':crmPin}},
+   auth:{persistSession:false,autoRefreshToken:false}
+  });
+  
+  log('Fetching designs without thumbnails...','info');
+  
+  // Query designs
+  let query=sb.from('design_numbers')
+   .select('id,category,design_number,rent_price,buy_price,image_path,note,updated_at')
+   .not('image_path','is',null)
+   .is('thumbnail_path',null)
+   .is('deleted_at',null);
+  
+  if(categoryFilter){
+   query=query.eq('category',categoryFilter);
+  }
+  
+  const {data:designs,error:fetchError}=await query;
+  
+  if(fetchError)throw new Error(`Failed to fetch designs: ${fetchError.message}`);
+  
+  if(!designs||designs.length===0){
+   log('No designs found that need thumbnails','warn');
+   document.getElementById('successAlert').innerHTML='<strong>ℹ️ Nothing to do.</strong> All designs already have thumbnails.';
+   document.getElementById('successAlert').classList.add('show');
+   return;
+  }
+  
+  totalDesigns=designs.length;
+  log(`Found ${totalDesigns} designs to process`,'info');
+  updateStats();
+  
+  // Process designs sequentially (to avoid rate limits)
+  for(const design of designs){
+   await processDesign(design);
+   // Small delay to avoid rate limiting
+   await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  
+  log('Backfill complete!','info');
+  
+  // Clear checkpoint on successful completion
+  if(failedCount===0&&skippedCount<totalDesigns){
+   clearCheckpoint();
+  }
+  
+  if(failedCount===0){
+   document.getElementById('successAlert').innerHTML=`<strong>✅ Backfill Complete!</strong> ${successCount} thumbnails generated successfully${skippedCount>0?`, ${skippedCount} already existed`:''}.`;
+   document.getElementById('successAlert').classList.add('show');
+  }else{
+   const errorAlert=document.getElementById('errorAlert');
+   errorAlert.innerHTML=`<strong>⚠️ Backfill completed with errors.</strong> ${successCount} succeeded, ${failedCount} failed${skippedCount>0?`, ${skippedCount} skipped`:' '}. Check log for details.`;
+   errorAlert.classList.add('show');
+  }
+  
+ }catch(err){
+  log(`Fatal error: ${err.message}`,'error');
+  const errorAlert=document.getElementById('errorAlert');
+  errorAlert.innerHTML=`<strong>❌ Fatal Error:</strong> ${err.message}`;
+  errorAlert.classList.add('show');
+ }finally{
+  document.getElementById('startBtn').disabled=false;
+ }
+};
+</script>
+</body>
+</html>

@@ -102,7 +102,7 @@ h1,h2,h3{hyphens:none;color:var(--ink)}
 .page.active>div:nth-child(2),.page.active>section:nth-child(2){animation-delay:45ms}
 .page.active>div:nth-child(3),.page.active>section:nth-child(3){animation-delay:90ms}
 .page.active>div:nth-child(4),.page.active>section:nth-child(4){animation-delay:135ms}
-.nav-dd.open>.nav-dd-panel,.nav-dd:hover>.nav-dd-panel,.nav-dd:focus-within>.nav-dd-panel{animation:megaMenuReveal 180ms cubic-bezier(.22,1,.36,1) both}
+.nav-dd.open>.nav-dd-panel,#topNav:not(:has(.nav-dd.open)) .nav-dd:hover>.nav-dd-panel{animation:megaMenuReveal 180ms cubic-bezier(.22,1,.36,1) both}
 .topbar .sync-pill:not(.syncing):not(.error) .sync-dot,.login-online i{animation:livePulse 2.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -111,7 +111,7 @@ h1,h2,h3{hyphens:none;color:var(--ink)}
 .app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;min-width:0;width:100%}
 .topbar{position:sticky;top:0;z-index:40;width:100%;background:var(--obsidian);color:#FFFFFF;border-bottom:1px solid rgba(197,161,90,.4);box-shadow:var(--shadow-header)}
 .topbar-inner{max-width:1400px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand-pill{display:inline-flex;align-items:center;flex-shrink:0;border-radius:var(--r-sm);background:var(--paper);padding:4px 10px;border:1px solid rgba(197,161,90,.6);box-shadow:inset 0 2px 4px rgba(0,0,0,.06);text-decoration:none}
+.brand-pill{display:inline-flex;align-items:center;flex-shrink:0;border-radius:var(--r-sm);background:transparent;padding:4px 10px;border:none;box-shadow:none;text-decoration:none}
 .brand-logo{display:block;height:40px;width:auto;aspect-ratio:8/3;object-fit:contain}
 .top-nav{display:flex;align-items:center;gap:4px;background:rgba(49,48,47,.8);padding:4px;border-radius:var(--r-md);border:1px solid rgba(123,118,111,.3)}
 .top-nav-item{border:0;background:transparent;color:var(--obsidian-on-container);padding:7px 14px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap;transition:background var(--t-state),color var(--t-state),box-shadow var(--t-state)}
@@ -120,11 +120,11 @@ h1,h2,h3{hyphens:none;color:var(--ink)}
 .top-nav-item .material-symbols-outlined{font-size:17px}
 .top-nav-item .nav-caret{font-size:16px;opacity:.85;transition:transform var(--t-state)}
 .nav-dd{position:relative}
-.nav-dd.open .nav-caret,.nav-dd:hover .nav-caret{transform:rotate(180deg)}
+.nav-dd.open .nav-caret,#topNav:not(:has(.nav-dd.open)) .nav-dd:hover .nav-caret{transform:rotate(180deg)}
 .nav-pill-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:18px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--obsidian);font-size:11px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .nav-dd-panel{display:none;position:absolute;top:100%;left:0;padding-top:10px;z-index:60}
 .nav-dd-panel.right{left:auto;right:0}
-.nav-dd.open>.nav-dd-panel,.nav-dd:hover>.nav-dd-panel,.nav-dd:focus-within>.nav-dd-panel{display:block}
+.nav-dd.open>.nav-dd-panel,#topNav:not(:has(.nav-dd.open)) .nav-dd:hover>.nav-dd-panel{display:block}
 .nav-dd-card{background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:20px;display:grid;gap:24px}
 .nav-dd-card.cols-3-bk{width:680px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .nav-dd-card.cols-3-ac{width:620px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -342,6 +342,53 @@ body.mobile-nav-open{overflow:hidden}
 .design-photo-preview.show{display:block}
 .design-photo-preview img{display:block;width:100%;height:156px;object-fit:cover;border-radius:8px;background:var(--soft)}
 .design-photo-preview-cap{margin-top:4px;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--gold-dark);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avail-preview-well{margin-top:14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--soft);border:1px solid var(--line-strong);box-shadow:var(--shadow-well);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.avail-preview-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 260px}
+.avail-preview-thumb{width:64px;height:80px;flex-shrink:0;border-radius:var(--r-sm);overflow:hidden;border:1px solid rgba(197,161,90,.6);background:var(--surface);padding:0;display:grid;place-items:center;cursor:pointer}
+.avail-preview-thumb:disabled{cursor:default;opacity:.75}
+.avail-preview-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.avail-preview-meta{min-width:0;flex:1}
+.avail-preview-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700;color:var(--ink)}
+.avail-preview-prices{margin-top:3px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+.avail-preview-note{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.design-dd-host{position:relative}
+.page.active>*:has(.design-dd-menu.open){position:relative;z-index:20}
+.design-dd-wrap{position:relative;display:flex;align-items:center;width:100%}
+.design-dd-wrap>input{width:100%;padding-right:34px!important}
+.design-dd-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;background:transparent;color:var(--muted);border-radius:6px;display:grid;place-items:center;padding:0;cursor:pointer;transition:color 150ms ease,background-color 150ms ease}
+.design-dd-toggle:hover:not(:disabled){color:var(--ink);background:rgba(27,28,26,.06)}
+.design-dd-toggle:disabled{opacity:.35;cursor:not-allowed}
+.design-dd-toggle .material-symbols-outlined{font-size:18px;pointer-events:none}
+.design-dd-wrap.has-clear>input{padding-right:60px!important}
+.design-dd-clear{position:absolute;right:32px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;background:transparent;color:var(--muted);border-radius:6px;display:none;place-items:center;padding:0;cursor:pointer;transition:color 150ms ease,background-color 150ms ease}
+.design-dd-wrap.has-clear.is-filled>.design-dd-clear{display:grid}
+.design-dd-clear:hover{color:var(--ink);background:rgba(27,28,26,.08)}
+.design-dd-clear .material-symbols-outlined{font-size:16px;pointer-events:none}
+.design-dd-menu{position:absolute;top:calc(100% + 4px);left:0;width:100%;max-height:280px;overflow-y:auto;overscroll-behavior:contain;z-index:120;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-sm);box-shadow:var(--shadow-lg);padding:4px;display:none;scrollbar-width:thin;scrollbar-color:rgba(123,118,111,.45) transparent}
+.design-dd-menu.open{display:block}
+.design-dd-menu::-webkit-scrollbar{width:6px}
+.design-dd-menu::-webkit-scrollbar-thumb{background:rgba(123,118,111,.4);border-radius:999px}
+.design-dd-opt{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:7px 10px;border-radius:4px;font-size:13.5px;line-height:1.35;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.design-dd-opt:hover,.design-dd-opt.active{background:var(--surface);color:var(--ink)}
+.design-dd-opt.selected{background:var(--obsidian);color:#FFFFFF;font-weight:700}
+.design-dd-empty{padding:8px 10px;font-size:12.5px;color:var(--muted)}
+@media(max-width:760px){.design-dd-menu{max-height:220px}}
+#availability .avail-filter-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+#availability #checkPickerMount{flex:2.2 1 420px;min-width:0}
+#availability #checkPickerMount .picker-grid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+#availability #checkPickerMount .picker-grid>.field:first-child{flex:1.45 1 280px;min-width:0}
+#availability #checkPickerMount .picker-grid>.field:last-child{flex:1 1 170px;min-width:155px}
+#availability #checkPickerMount .cat-tabs{display:flex;flex-wrap:wrap;gap:6px}
+#availability #checkPickerMount .cat-tab{flex:1 1 auto;padding:8px 10px;min-height:38px;line-height:1.2;font-size:12px;white-space:nowrap}
+#availability .avail-date-field{flex:0 1 148px;min-width:136px}
+#availability .avail-check-btn,#availability .avail-reset-btn{min-height:38px;height:38px;padding:0 16px;white-space:nowrap;flex:0 0 auto}
+#availability .avail-filter-bar .field input,#availability .avail-filter-bar .field select{min-height:38px;height:38px;padding:6px 10px;font-size:13.5px;white-space:nowrap}
+#availability #availMatrixBody td{white-space:nowrap}
+#availability #availMatrixBody td:nth-child(4),#availability #availMatrixBody td:nth-child(7){white-space:normal}
+@media(max-width:760px){
+ #availability #checkPickerMount,#availability .avail-date-field{flex:1 1 100%;min-width:0}
+ #availability .avail-check-btn,#availability .avail-reset-btn{width:100%}
+}
 .reminder-tabs-wrap{margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .reminder-tabs-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border-radius:var(--r);background:var(--surface-container, #F0EEEA);border:1px solid var(--line-strong);box-shadow:var(--shadow-well)}
 .reminder-tab-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--r-sm);border:1px solid transparent;background:transparent;color:var(--muted);font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;transition:background-color 140ms ease,color 140ms ease,box-shadow 140ms ease}
@@ -390,6 +437,21 @@ body.mobile-nav-open{overflow:hidden}
 .field input,.field select,.toolbar input,.toolbar select{min-height:40px}
 .field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{background:#FFFFFF;border-color:var(--gold-dark);box-shadow:var(--shadow-input-focus)}
 .field textarea{min-height:76px;resize:vertical}
+input[type="number"]#price::-webkit-inner-spin-button,input[type="number"]#price::-webkit-outer-spin-button,
+input[type="number"]#discountValue::-webkit-inner-spin-button,input[type="number"]#discountValue::-webkit-outer-spin-button,
+input[type="number"]#advance::-webkit-inner-spin-button,input[type="number"]#advance::-webkit-outer-spin-button,
+input[type="number"]#gpayPaidInput::-webkit-inner-spin-button,input[type="number"]#gpayPaidInput::-webkit-outer-spin-button,
+input[type="number"]#cashPaidInput::-webkit-inner-spin-button,input[type="number"]#cashPaidInput::-webkit-outer-spin-button,
+input[type="number"]#deposit::-webkit-inner-spin-button,input[type="number"]#deposit::-webkit-outer-spin-button,
+input[type="number"]#expAmount::-webkit-inner-spin-button,input[type="number"]#expAmount::-webkit-outer-spin-button,
+input[type="number"]#designRent::-webkit-inner-spin-button,input[type="number"]#designRent::-webkit-outer-spin-button,
+input[type="number"]#designBuy::-webkit-inner-spin-button,input[type="number"]#designBuy::-webkit-outer-spin-button,
+input[type="number"]#refundAmount::-webkit-inner-spin-button,input[type="number"]#refundAmount::-webkit-outer-spin-button,
+input[type="number"]#refundAdjustmentAmount::-webkit-inner-spin-button,input[type="number"]#refundAdjustmentAmount::-webkit-outer-spin-button,
+input[type="number"]#collectAmt::-webkit-inner-spin-button,input[type="number"]#collectAmt::-webkit-outer-spin-button,
+input[type="number"]#collectGpay::-webkit-inner-spin-button,input[type="number"]#collectGpay::-webkit-outer-spin-button,
+input[type="number"]#collectCash::-webkit-inner-spin-button,input[type="number"]#collectCash::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type="number"]#price,input[type="number"]#discountValue,input[type="number"]#advance,input[type="number"]#gpayPaidInput,input[type="number"]#cashPaidInput,input[type="number"]#deposit,input[type="number"]#expAmount,input[type="number"]#designRent,input[type="number"]#designBuy,input[type="number"]#refundAmount,input[type="number"]#refundAdjustmentAmount,input[type="number"]#collectAmt,input[type="number"]#collectGpay,input[type="number"]#collectCash{-moz-appearance:textfield;appearance:textfield}
 .form-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid rgba(204,197,189,.45);flex-wrap:wrap}
 .pricing-well{background:var(--soft);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-well);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .pricing-well input,.pricing-well select{background:var(--paper)}
@@ -442,6 +504,7 @@ tr:last-child td{border-bottom:0}
 
 /* Stitch Collapsible Booking Records Grid (preserves #recordsCards > * per record) */
 .records-grid-head{display:grid;grid-template-columns:36px minmax(170px,1.5fr) minmax(150px,1.1fr) 96px 96px 104px minmax(140px,1fr);gap:12px;align-items:center;padding:11px 16px;background:var(--surface);border-bottom:1px solid rgba(204,197,189,.75);color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+#records .exp-filter-row input,#records .exp-filter-row select,#records .exp-filter-row .btn{min-height:38px;height:38px;padding-top:6px;padding-bottom:6px}
 .records-accordion{display:flex;flex-direction:column}
 .record-item{border-bottom:1px solid rgba(204,197,189,.45);background:var(--paper)}
 .record-item:last-child{border-bottom:0}
@@ -454,12 +517,20 @@ tr:last-child td{border-bottom:0}
 .record-sum-cell.paid{color:var(--green);font-weight:700}
 .record-sum-cell.due{color:var(--red);font-weight:700}
 .record-sum-cell.due.zero{color:var(--green)}
-.record-detail{padding:0 16px 16px;background:rgba(251,249,245,.75)}
+.record-detail{padding:10px 16px 12px;background:rgba(251,249,245,.75)}
 .record-detail[hidden]{display:none!important}
-.record-well{background:var(--paper);border:1px solid rgba(204,197,189,.65);border-radius:var(--r);padding:15px;box-shadow:var(--shadow-well)}
-.record-meta-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.record-well{background:var(--paper);border:1px solid rgba(204,197,189,.65);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow-well)}
+.record-meta-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:0}
 .record-meta-strip .rm-lbl{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:2px}
 .record-meta-strip .rm-val{font-size:12.5px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.record-well .booking-note{margin-top:8px;padding:7px 10px;font-size:11.5px;line-height:1.4}
+.record-well .booking-fields{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
+.record-well .booking-field{padding:5px 8px}
+.record-well .booking-field label{font-size:9.5px;margin-bottom:1px}
+.record-well .booking-field strong{font-size:11.5px}
+.record-well .staff-meta{margin-top:6px;font-size:11px}
+@media(max-width:960px){.record-well .booking-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.record-well .booking-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Stitch Expense Ledger List (preserves #expensesCards > * per expense) */
 .ledger-head{display:grid;grid-template-columns:116px 175px minmax(190px,1.5fr) 92px 100px 104px 128px;gap:12px;align-items:center;padding:11px 18px;background:var(--surface);border-bottom:1px solid rgba(204,197,189,.75);color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
@@ -487,7 +558,7 @@ tr:last-child td{border-bottom:0}
 .result-title{font-size:16px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
 .result-detail{margin-top:6px;font-size:12.5px;line-height:1.65}
 .quick-grid{grid-template-columns:1.4fr 1fr;align-items:start}
-.dash-top-bar{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+.dash-top-bar{position:relative;z-index:10;display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .dash-quick-card{flex:1 1 auto;min-width:0;background:var(--paper);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;justify-content:center}
 .dash-quick-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
 .dash-quick-row .field{gap:4px}
@@ -505,7 +576,7 @@ tr:last-child td{border-bottom:0}
 .dq-thumb-ico{font-size:19px}
 .dq-result{margin-top:10px;padding:10px 12px}
 .dash-top-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.dq-action-btn{min-height:84px;padding:0 16px;white-space:nowrap}
+.dq-action-btn{min-height:42px;padding:0 16px;white-space:nowrap}
 .mini-list{display:flex;flex-direction:column}
 .mini-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(204,197,189,.45)}
 .mini-row:last-child{border:0;padding-bottom:2px}
@@ -528,7 +599,12 @@ tr:last-child td{border-bottom:0}
 .booking-meta,.staff-meta{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
 .booking-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(204,197,189,.45)}
 .booking-card-actions .btn{flex:1;min-width:96px}
-.record-actions-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid rgba(204,197,189,.45)}
+.record-actions-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(204,197,189,.45)}
+.record-extra-details{margin-top:8px}
+.record-extra-details>summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--muted);list-style:none;user-select:none}
+.record-extra-details>summary::-webkit-details-marker{display:none}
+.record-extra-details>summary:hover{color:var(--ink)}
+.record-extra-details[open]>summary{margin-bottom:6px;color:var(--ink)}
 
 /* Banners, Notices, Pagination, Toast */
 .notice{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
@@ -571,7 +647,7 @@ body.locked .login-screen{display:flex}
 .login-topbar-inner{max-width:1400px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .login-topbar-brand{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;font-weight:700}
 .login-topbar-brand span{color:var(--gold);font-size:12px;letter-spacing:.12em}
-.login-logo-pill{display:inline-flex;align-items:center;background:var(--paper);border:1px solid rgba(197,161,90,.65);border-radius:var(--r-sm);padding:4px 10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.06)}
+.login-logo-pill{display:inline-flex;align-items:center;background:transparent;border:none;border-radius:var(--r-sm);padding:4px 10px;box-shadow:none}
 .login-logo-pill.lg{padding:6px 14px;margin:0 auto 10px}
 .login-logo-pill img{display:block;height:40px;width:auto;aspect-ratio:8/3;object-fit:contain}
 .login-logo-pill.lg img{height:48px}
@@ -599,6 +675,51 @@ body.locked .login-screen{display:flex}
 .login-foot .ver{font-family:var(--font-mono);font-size:11.5px}
 @keyframes loginShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .login-card.shake{animation:loginShake .32s ease}
+
+/* Design Gallery */
+.gallery-search-bar{margin-bottom:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gallery-search-bar .ico-field{flex:1 1 300px;max-width:420px}
+.gallery-tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+.gallery-tab{border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);padding:8px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:background var(--t-state),border-color var(--t-state),box-shadow var(--t-state);box-shadow:var(--shadow-btn-s)}
+.gallery-tab:hover{background:var(--surface);border-color:var(--gold-border)}
+.gallery-tab.active{background:var(--obsidian);color:#FFFFFF;border-color:var(--obsidian);box-shadow:var(--shadow-nav-active)}
+.gallery-tab .material-symbols-outlined{font-size:17px}
+.gallery-tab.active .material-symbols-outlined{color:var(--gold)}
+.gallery-tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:rgba(27,28,26,.12);color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.gallery-tab.active .gallery-tab-badge{background:var(--gold);color:var(--obsidian)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:18px;margin-bottom:24px}
+.gallery-card{background:var(--paper);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-card);transition:transform 200ms cubic-bezier(.22,1,.36,1),box-shadow 200ms ease,border-color var(--t-state);display:flex;flex-direction:column}
+.gallery-card:hover{border-color:var(--gold-border);transform:translateY(-2px);box-shadow:0 12px 28px rgba(27,28,26,.12),0 4px 10px rgba(27,28,26,.08)}
+.gallery-img-wrap{position:relative;width:100%;aspect-ratio:9/16;background:var(--soft);overflow:hidden;cursor:pointer}
+.gallery-img-wrap img{width:100%;height:100%;object-fit:contain;display:block;background:var(--surface)}
+.gallery-img-wrap img.loading{opacity:.6}
+.gallery-img-placeholder,.gallery-img-loading,.gallery-img-error{display:grid;place-items:center;width:100%;height:100%;color:var(--muted);text-align:center;padding:20px;font-size:14px}
+.gallery-img-placeholder .material-symbols-outlined,.gallery-img-error .material-symbols-outlined{font-size:48px;margin-bottom:8px;opacity:.5}
+.gallery-img-loading{font-size:13px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+.gallery-img-error{color:var(--red-ink);background:rgba(255,218,214,.2)}
+.gallery-img-error .material-symbols-outlined{color:var(--red)}
+.gallery-card-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.gallery-design-num{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--gold-dark);overflow-wrap:anywhere}
+.gallery-prices{display:flex;flex-direction:column;gap:3px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.gallery-prices>div{display:flex;justify-content:space-between;gap:6px}
+.gallery-prices span:first-child{color:var(--muted);font-weight:600}
+.gallery-prices strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.gallery-empty{text-align:center;padding:60px 20px;color:var(--muted);font-size:14px;border:1px dashed var(--line-strong);border-radius:var(--r-md);background:var(--soft)}
+.gallery-empty .material-symbols-outlined{font-size:48px;color:var(--gold-dark);margin-bottom:12px;opacity:.5}
+.lightbox-backdrop{position:fixed;inset:0;background:rgba(20,19,18,.92);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);z-index:1150;overflow:hidden}
+.lightbox-backdrop.open{display:flex}
+.lightbox-container{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+.lightbox-img-wrap{position:relative;max-width:min(90vw,600px);max-height:min(90vh,1000px);width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.lightbox-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:var(--r);box-shadow:0 20px 60px rgba(0,0,0,.7);touch-action:pan-x pan-y pinch-zoom}
+.lightbox-close{position:fixed;top:max(16px,env(safe-area-inset-top,0));right:max(16px,env(safe-area-inset-right,0));width:44px;height:44px;border:1px solid rgba(197,161,90,.6);background:rgba(28,27,26,.85);backdrop-filter:blur(8px);color:#FFFFFF;border-radius:50%;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:background var(--t-state),border-color var(--t-state);z-index:1}
+.lightbox-close:hover{background:var(--obsidian-container);border-color:var(--gold)}
+.lightbox-loading,.lightbox-error{display:grid;place-items:center;text-align:center;color:#FFFFFF;padding:40px}
+.lightbox-loading .material-symbols-outlined,.lightbox-error .material-symbols-outlined{font-size:64px;margin-bottom:16px;opacity:.7}
+.lightbox-loading{animation:pulse 1.5s ease-in-out infinite}
+.lightbox-error{color:#FFDAD6}
+.lightbox-error .material-symbols-outlined{color:#FFB4AB}
+.lightbox-error .btn{margin-top:16px}
 
 /* Responsive Breakpoints */
 @media(max-width:1180px){
@@ -709,6 +830,12 @@ body.locked .login-screen{display:flex}
   .modal-card{padding:18px 16px}
   .staff-pill span#staffLabel{display:none}
   .staff-pill{padding:3px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gallery-search-bar{flex-direction:column;align-items:stretch}
+  .gallery-search-bar .ico-field{max-width:100%;flex:1 1 auto}
+  .gallery-tabs{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gallery-tabs::-webkit-scrollbar{display:none}
+  .gallery-tab{flex:0 0 auto;white-space:nowrap}
   .toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center}
   .login-topbar{padding:0 14px}
   .login-topbar-brand span{display:none}
@@ -731,6 +858,15 @@ body.locked .login-screen{display:flex}
   body.printing-slip #slipModal{position:static!important;background:#fff!important;padding:0!important;display:block!important}
   body.printing-slip #slipModal .modal-card{box-shadow:none!important;border:0!important;max-width:420px!important;margin:0 auto!important;padding:0!important}
 }
+/* Thumbnail System Placeholders */
+.gallery-img-pending{background:var(--amber-bg)!important;border:1px solid var(--amber-border)}
+.gallery-img-pending .material-symbols-outlined{color:var(--amber-ink)!important}
+.gallery-img-pending-text{color:var(--amber-ink);font-size:0.75rem;margin-top:0.25rem}
+.thumb-loading,.thumb-pending,.thumb-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:1rem;background:var(--surface);border-radius:6px;color:var(--muted);min-height:120px;text-align:center}
+.thumb-pending{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-border)}
+.thumb-loading .material-symbols-outlined,.thumb-pending .material-symbols-outlined,.thumb-none .material-symbols-outlined{font-size:2rem;opacity:0.5}
+.link-btn{background:none;border:none;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.link-btn:hover{color:var(--gold-dark)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 </head>
@@ -738,13 +874,13 @@ body.locked .login-screen{display:flex}
 <div class="login-screen" id="loginScreen" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-topbar" aria-hidden="true">
     <div class="login-topbar-inner">
-      <div class="login-topbar-brand"><div class="login-logo-pill"><img src="assets/house-of-aarvi-logo.png" alt="House of Aarvi"></div><span>RENTAL CRM PORTAL</span></div>
+      <div class="login-topbar-brand"><div class="login-logo-pill"><img src="https://raw.githubusercontent.com/skywalkinfotech112/house-of-aarvi-crm/64f6ef3aea81382c31b3f75e0c02f2fab3c24823/assets/house-of-aarvi-logo.png" alt="House of Aarvi"></div><span>RENTAL CRM PORTAL</span></div>
       <div class="login-online"><i></i>Showroom Online</div>
     </div>
   </div>
   <div class="login-card" id="loginCard">
     <div class="login-brand">
-      <div class="login-logo-pill lg"><img class="login-logo" id="loginLogo" src="assets/house-of-aarvi-logo.png" alt="House of Aarvi logo"></div>
+      <div class="login-logo-pill lg"><img class="login-logo" id="loginLogo" src="https://raw.githubusercontent.com/skywalkinfotech112/house-of-aarvi-crm/64f6ef3aea81382c31b3f75e0c02f2fab3c24823/assets/house-of-aarvi-logo.png" alt="House of Aarvi"></div>
       <h1 id="loginTitle">Staff Sign In</h1>
       <p>Access bookings, availability, and daily accounts</p>
     </div>
@@ -776,7 +912,7 @@ body.locked .login-screen{display:flex}
 <header class="topbar skeuo-header" id="topHeader">
   <div class="topbar-inner">
     <a href="#dashboard" class="brand-pill" onclick="event.preventDefault();showPage('dashboard')" aria-label="House of Aarvi Dashboard">
-      <img class="brand-logo" src="assets/house-of-aarvi-logo.png" alt="House of Aarvi">
+      <img class="brand-logo" crossorigin="anonymous" src="https://raw.githubusercontent.com/skywalkinfotech112/house-of-aarvi-crm/64f6ef3aea81382c31b3f75e0c02f2fab3c24823/assets/house-of-aarvi-logo.png" alt="House of Aarvi">
     </a>
     <span id="topTitle" class="sr-only">Dashboard</span>
     <nav class="top-nav" id="topNav" aria-label="Primary navigation">
@@ -802,8 +938,7 @@ body.locked .login-screen{display:flex}
             </div>
             <div class="nav-dd-col">
               <div class="nav-dd-head">Returns &amp; Alerts</div>
-              <button type="button" class="nav-dd-link" data-page="reminders"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Return Reminders</span><span class="nav-dd-badge warn" id="reminderCount">0</span></button>
-              <button type="button" class="nav-dd-link sub err" onclick="closeAllMegaMenus();jumpToReminders('overdue')"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">warning</span>Overdue Follow-Ups</span></button>
+              <button type="button" class="nav-dd-link" data-page="reminders"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Reminder</span><span class="nav-dd-badge warn" id="reminderCount">0</span></button>
               <button type="button" class="nav-dd-link sub ok" id="exportBtn"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">download</span>Export Bookings CSV</span></button>
             </div>
             <div class="nav-dd-desk">
@@ -829,7 +964,6 @@ body.locked .login-screen{display:flex}
             <div class="nav-dd-col">
               <div class="nav-dd-head">Collections</div>
               <button type="button" class="nav-dd-link" data-page="payments"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>Payment Summary</span></button>
-              <button type="button" class="nav-dd-link sub" onclick="showPage('payments')"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">pending_actions</span>Pending Balances</span></button>
             </div>
             <div class="nav-dd-col">
               <div class="nav-dd-head">UPI &amp; Cash</div>
@@ -856,7 +990,7 @@ body.locked .login-screen{display:flex}
             <div class="nav-dd-col">
               <div class="nav-dd-head">Catalog</div>
               <button type="button" class="nav-dd-link" data-page="designs"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">styler</span>Design Management</span></button>
-              <button type="button" class="nav-dd-link sub" onclick="showPage('availability')"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>Check Availability</span></button>
+              <button type="button" class="nav-dd-link" data-page="design-gallery"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>Design Gallery</span></button>
             </div>
             <div class="nav-dd-col">
               <div class="nav-dd-head">System &amp; Archive</div>
@@ -880,11 +1014,12 @@ body.locked .login-screen{display:flex}
     <button type="button" class="mstrip-pill" data-page="records">Bookings</button>
     <button type="button" class="mstrip-pill" data-page="booking">+ New</button>
     <button type="button" class="mstrip-pill" data-page="availability">Availability</button>
-    <button type="button" class="mstrip-pill" data-page="reminders">Reminders</button>
+    <button type="button" class="mstrip-pill" data-page="reminders">Reminder</button>
     <button type="button" class="mstrip-pill" data-page="payments">Payments</button>
     <button type="button" class="mstrip-pill" data-page="methods">GPay/Cash</button>
     <button type="button" class="mstrip-pill" data-page="expenses">Expenses</button>
     <button type="button" class="mstrip-pill" data-page="designs">Designs</button>
+    <button type="button" class="mstrip-pill" data-page="design-gallery">Gallery</button>
     <button type="button" class="mstrip-pill" data-page="trash">Trash</button>
   </nav>
 </header>
@@ -899,7 +1034,7 @@ body.locked .login-screen{display:flex}
     <button type="button" class="mobile-nav-item" data-page="booking"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span>New Booking Entry</span></button>
     <button type="button" class="mobile-nav-item" data-page="records"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">list_alt</span>Booking Records</span></button>
     <button type="button" class="mobile-nav-item" data-page="availability"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">event_available</span>Check Availability</span></button>
-    <button type="button" class="mobile-nav-item" data-page="reminders"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Return Reminders</span><span class="nav-dd-badge warn" id="mobileReminderCount">0</span></button>
+    <button type="button" class="mobile-nav-item" data-page="reminders"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Reminder</span><span class="nav-dd-badge warn" id="mobileReminderCount">0</span></button>
   </div>
   <div class="mobile-nav-group">
     <div class="mobile-nav-label">Accounts</div>
@@ -910,13 +1045,14 @@ body.locked .login-screen{display:flex}
   <div class="mobile-nav-group">
     <div class="mobile-nav-label">Catalog &amp; Archive</div>
     <button type="button" class="mobile-nav-item" data-page="designs"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">styler</span>Design Management</span></button>
+    <button type="button" class="mobile-nav-item" data-page="design-gallery"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>Design Gallery</span></button>
     <button type="button" class="mobile-nav-item" data-page="trash"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>Trash / Recycle Bin</span><span class="nav-dd-badge dark" id="mobileTrashCount">0</span></button>
   </div>
   <div class="mobile-nav-group">
     <div class="mobile-nav-label">Tools</div>
-    <button type="button" class="mobile-nav-item" onclick="closeMobileNav(true);exportCSV()"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">download</span>Export CSV</span></button>
-    <button type="button" class="mobile-nav-item" onclick="closeMobileNav(true);showPage('records');setTimeout(()=>window.print(),150)"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">print</span>Print Records</span></button>
-    <button type="button" class="mobile-nav-item" onclick="closeMobileNav(true);lockCRM()"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">lock</span>Lock CRM</span></button>
+    <button type="button" class="mobile-nav-item" onclick="closeDrawer(true);exportCSV()"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">download</span>Export CSV</span></button>
+    <button type="button" class="mobile-nav-item" onclick="showPage('records');setTimeout(()=>window.print(),150)"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">print</span>Print Records</span></button>
+    <button type="button" class="mobile-nav-item" onclick="closeDrawer(true);lockCRM()"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">lock</span>Lock CRM</span></button>
   </div>
 </nav>
 <main class="main">
@@ -942,7 +1078,7 @@ body.locked .login-screen{display:flex}
      <label class="caps" for="quickDate">Pickup Date</label>
      <input id="quickDate" type="date">
     </div>
-    <button type="button" class="btn dq-btn" onclick="quickCheck()">Check Now</button>
+    <button type="button" class="btn dq-btn" data-enter-submit onclick="quickCheck()">Check Now</button>
     <button type="button" id="quickImgBtn" class="dq-thumb-btn" disabled title="Outfit preview" aria-label="View outfit photo">
      <span class="material-symbols-outlined dq-thumb-ico" id="quickImgFallback" aria-hidden="true">image</span>
      <img id="quickImg" src="" alt="Outfit preview" style="display:none">
@@ -1043,18 +1179,21 @@ body.locked .login-screen{display:flex}
 </section>
 <section class="page" id="availability">
  <div class="page-head"><div><div class="eyebrow">Bookings &amp; Calendar</div><h1>Check Availability</h1><p>Find out whether a saree, choli, navratri, or other design is free or already booked.</p></div><button type="button" class="btn no-print" onclick="showPage('booking')"><span class="material-symbols-outlined ico-gold" aria-hidden="true">add_circle</span>New Booking Entry</button></div>
- <div class="panel panel-compact"><div class="form-grid">
-  <div class="field full" id="checkPickerMount"></div>
-  <div class="field"><label class="caps">From Date *</label><input id="checkFrom" type="date"></div>
-  <div class="field"><label class="caps">To Date</label><input id="checkTo" type="date"></div>
- </div><div style="margin-top:14px"><button class="btn" onclick="checkAvailability()"><span class="material-symbols-outlined" aria-hidden="true">search</span>Check Availability</button></div><div id="availabilityResult" class="check-result"></div></div>
+ <div class="panel panel-compact"><div class="avail-filter-bar">
+  <div class="field" id="checkPickerMount"></div>
+  <div class="field avail-date-field"><label class="caps" for="checkFrom">Pickup Date *</label><input id="checkFrom" type="date"></div>
+  <div class="field avail-date-field"><label class="caps" for="checkTo">Return Date</label><input id="checkTo" type="date"></div>
+  <button type="button" class="btn avail-check-btn" data-enter-submit onclick="checkAvailability()"><span class="material-symbols-outlined" aria-hidden="true">search</span>Check Slots</button>
+  <span id="availStatusPill" class="dq-status-pill" aria-live="polite"></span>
+  <button type="button" id="availResetBtn" class="btn light avail-reset-btn" onclick="resetAvailabilityCheck()"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>Reset</button>
+ </div><div id="availabilityResult" class="check-result"></div><div id="checkSelectedPreview" class="avail-preview-well" style="display:none"></div></div>
  <div class="grid stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
   <div class="stat"><div class="stat-top">Available for Selected Dates <span class="material-symbols-outlined ico-ok" aria-hidden="true">check_circle</span></div><div class="num pos" id="availFreeCount">0 Designs</div><div class="hint">From saved catalog designs</div></div>
   <div class="stat"><div class="stat-top">Booked / Reserved <span class="material-symbols-outlined ico-err" aria-hidden="true">event_busy</span></div><div class="num neg" id="availBookedCount">0 Designs</div><div class="hint">Overlapping active bookings</div></div>
  </div>
  <div class="panel panel-flush">
-  <div class="panel-title"><h3 id="availMatrixTitle">Design Slot Matrix</h3><span class="mono" id="availMatrixDates">Selected range</span></div>
-  <div class="table-wrap"><table><thead><tr><th>Category</th><th>Design Number</th><th>Slot Status</th><th>Next Free / Conflict</th><th class="num-col no-print">Action</th></tr></thead><tbody id="availMatrixBody"><tr><td colspan="5" class="empty">Loading designs...</td></tr></tbody></table></div>
+  <div class="panel-title"><h3 id="availMatrixTitle">Garment Slot Matrix</h3><span class="mono" id="availMatrixDates">Selected range</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Category</th><th>Design No</th><th class="num-col">Rent</th><th>Note</th><th>Photo</th><th>Slot Status</th><th>Next Free / Conflict</th><th class="num-col no-print">Action</th></tr></thead><tbody id="availMatrixBody"><tr><td colspan="8" class="empty">Loading designs...</td></tr></tbody></table></div>
   <div class="notice panel-notice">A design is marked <b>BOOKED</b> if any active booking overlaps your selected date range (return date inclusive). Bookings moved to Trash release those dates automatically.</div>
  </div>
 </section>
@@ -1392,7 +1531,55 @@ body.locked .login-screen{display:flex}
   <div class="notice panel-notice">Restoring a booking enforces overlap protection. Permanent deletion requires server-verified Admin PIN authorization and a mandatory reason; a private audit snapshot is recorded before deleting from Supabase.</div>
  </div>
 </section>
+
+<section class="page" id="design-gallery">
+ <div class="page-head">
+  <div><div class="eyebrow">Catalog &amp; Browse</div><h1>Design Gallery</h1><p>Browse all designs by category.</p></div>
+ </div>
+ <div class="gallery-search-bar">
+  <div class="ico-field"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="gallerySearch" placeholder="Search Design Number..." autocomplete="off"></div>
+  <div class="gallery-tabs" id="galleryTabs">
+   <button type="button" class="gallery-tab active" data-category="saree">
+    <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+    <span>Saree</span>
+    <span class="gallery-tab-badge" id="gallerySareeBadge">0</span>
+   </button>
+   <button type="button" class="gallery-tab" data-category="choli">
+    <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+    <span>Choli</span>
+    <span class="gallery-tab-badge" id="galleryCholiBadge">0</span>
+   </button>
+   <button type="button" class="gallery-tab" data-category="navratri">
+    <span class="material-symbols-outlined" aria-hidden="true">celebration</span>
+    <span>Navratri</span>
+    <span class="gallery-tab-badge" id="galleryNavratriBadge">0</span>
+   </button>
+   <button type="button" class="gallery-tab" data-category="other">
+    <span class="material-symbols-outlined" aria-hidden="true">apps</span>
+    <span>Other</span>
+    <span class="gallery-tab-badge" id="galleryOtherBadge">0</span>
+   </button>
+  </div>
+ </div>
+ <div class="gallery-grid" id="galleryGrid">
+  <div class="gallery-empty" style="grid-column:1/-1">
+   <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
+   <div>Loading designs...</div>
+  </div>
+ </div>
+</section>
+
 </div></main></div>
+
+<div class="lightbox-backdrop" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Full-screen design photo">
+  <div class="lightbox-container" id="lightboxContainer">
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="Design photo" class="lightbox-img">
+    </div>
+  </div>
+  <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close full-screen view"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+</div>
+
 <div class="modal-backdrop" id="designPhotoModal" role="dialog" aria-modal="true" aria-labelledby="designPhotoModalTitle">
   <div class="modal-card design-photo-modal-card">
     <div class="photo-modal-head">
@@ -1670,6 +1857,70 @@ document.addEventListener('wheel',e=>{
  const target=e.target&&e.target.closest?e.target.closest('input[type="number"]'):null;
  if(target&&document.activeElement===target)e.preventDefault();
 },{passive:false});
+(function initEnterFormNavigation(){
+ const PIN_SUBMIT_IDS=new Set(['loginPassword','adminPinInput','refundAdjustmentPin']);
+ const NON_TEXT_INPUT_TYPES=new Set(['hidden','file','submit','button','reset','checkbox','radio','image','range','color']);
+ function isVisibleFocusable(el){
+  if(!el||el.disabled)return false;
+  if((el.tagName==='INPUT'||el.tagName==='TEXTAREA')&&el.readOnly)return false;
+  if(el.tabIndex<0)return false;
+  if(el.classList&&el.classList.contains('sr-only'))return false;
+  if(el.closest&&el.closest('[hidden],.sr-only,[aria-hidden="true"],[inert]'))return false;
+  if(el.tagName==='INPUT'&&NON_TEXT_INPUT_TYPES.has((el.type||'text').toLowerCase()))return false;
+  if(el.offsetWidth<=0||el.offsetHeight<=0)return false;
+  const st=window.getComputedStyle?window.getComputedStyle(el):null;
+  if(st&&(st.display==='none'||st.visibility==='hidden'||st.pointerEvents==='none'))return false;
+  return true;
+ }
+ function getEnterContainer(el){
+  if(!el||!el.closest)return null;
+  const container=el.closest('form')||el.closest('.dash-quick-card')||el.closest('#availability .panel-compact');
+  if(!container)return null;
+  const openModal=document.querySelector('.modal-backdrop.open');
+  if(openModal&&!openModal.contains(container))return null;
+  const page=container.closest('.page');
+  if(page&&!page.classList.contains('active'))return null;
+  return container;
+ }
+ function ensureFieldVisible(el){
+  if(!el||typeof el.getBoundingClientRect!=='function')return;
+  const r=el.getBoundingClientRect();
+  const topPad=80,botPad=16;
+  if(r.top<topPad||r.bottom>window.innerHeight-botPad){
+   el.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+ }
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const target=e.target;
+  if(!target||target.nodeType!==1)return;
+  const tag=target.tagName;
+  if(tag==='TEXTAREA'||tag==='SELECT'||tag==='BUTTON'||tag==='A'||target.isContentEditable)return;
+  if(target.closest('[data-enter-ignore]'))return;
+  if(target.id==='quickDesignInput'||PIN_SUBMIT_IDS.has(target.id))return;
+  if(tag==='INPUT'){
+   const type=(target.type||'text').toLowerCase();
+   if(NON_TEXT_INPUT_TYPES.has(type)||type==='search')return;
+   if(target.id&&/Search$/i.test(target.id))return;
+  }else{
+   return;
+  }
+  const container=getEnterContainer(target);
+  if(!container)return;
+  const candidates=[...container.querySelectorAll('input,select,textarea,button[type="submit"],[data-enter-submit]')].filter(isVisibleFocusable);
+  const idx=candidates.indexOf(target);
+  if(idx===-1)return;
+  const next=candidates[idx+1];
+  if(!next)return;
+  e.preventDefault();
+  next.focus();
+  ensureFieldVisible(next);
+  if(next.tagName==='INPUT'&&typeof next.select==='function'){
+   const nt=(next.type||'text').toLowerCase();
+   if(nt==='text'||nt==='tel')try{next.select()}catch(_){}
+  }
+ });
+})();
 let designsUnavailable=false;
 let designsStatusMsg='';
 let designsLoaded=false;
@@ -2037,6 +2288,7 @@ function rowToDesign(r){
   rentPrice:Number.isFinite(rentVal)?rentVal:null,
   buyPrice:Number.isFinite(buyVal)?buyVal:null,
   imagePath:r.image_path?String(r.image_path).trim():null,
+  thumbnailPath:r.thumbnail_path?String(r.thumbnail_path).trim():null,
   note:r.note?String(r.note).trim():'',
   createdBy:r.created_by||'',
   updatedBy:r.updated_by||'',
@@ -2584,17 +2836,18 @@ function showToast(msg,duration=2600){let t=document.getElementById('toast');t.t
 let currentPage='dashboard';
 let allowBrowserExit=false;
 let historyArmBound=false;
-const PAGE_TITLES={dashboard:'Dashboard',booking:'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',designs:'Design Management',reminders:'Return Reminders',trash:'Trash'};
+const PAGE_TITLES={dashboard:'Dashboard',booking:'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',designs:'Design Management','design-gallery':'Design Gallery',reminders:'Return Reminders',trash:'Trash'};
 function isModalOpen(id){const el=document.getElementById(id);return Boolean(el&&el.classList.contains('open'))}
 function closeExitModalUI(){const el=document.getElementById('exitModal');if(el)el.classList.remove('open')}
-const PAGE_NAV_GROUP={dashboard:'dashboard',booking:'bookings',records:'bookings',availability:'bookings',reminders:'bookings',payments:'accounts',methods:'accounts',expenses:'accounts',designs:'more',trash:'more'};
-function closeAllMegaMenus(){
+const PAGE_NAV_GROUP={dashboard:'dashboard',booking:'bookings',records:'bookings',availability:'bookings',reminders:'bookings',payments:'accounts',methods:'accounts',expenses:'accounts',designs:'more','design-gallery':'more',trash:'more'};
+function closeAllMegaMenus(exceptDd=null){
  document.querySelectorAll('#topNav .nav-dd.open').forEach(dd=>{
+  if(exceptDd&&dd===exceptDd)return;
   dd.classList.remove('open');
   const btn=dd.querySelector('[data-dd-toggle]');
   if(btn)btn.setAttribute('aria-expanded','false');
  });
- if(document.activeElement&&document.activeElement.closest('#topNav'))document.activeElement.blur();
+ if(!exceptDd&&document.activeElement&&document.activeElement.closest('#topNav'))document.activeElement.blur();
 }
 function applyPageUI(id){
  if(!PAGE_TITLES[id])id='dashboard';
@@ -2685,7 +2938,8 @@ function showPage(id){
  const drawerOpen=mobileNavEl.classList.contains('open');
  if(id===currentPage){
   if(drawerOpen)closeDrawer(true);
-  applyPageUI(id);
+  if(id==='records'&&typeof expandedRecordIds!=='undefined'){expandedRecordIds.clear();if(typeof renderRecords==='function')renderRecords();}
+ applyPageUI(id);
   return;
  }
  if(!document.body.classList.contains('locked')){
@@ -2700,22 +2954,30 @@ function showPage(id){
  }else if(drawerOpen){
   closeDrawer(false);
  }
+ if(id==='records'&&typeof expandedRecordIds!=='undefined'){expandedRecordIds.clear();if(typeof renderRecords==='function')renderRecords();}
  applyPageUI(id);
 }
-document.querySelectorAll('#topNav [data-page], #mobileNav [data-page], #mobileNavStrip [data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('#topNav [data-dd-toggle]').forEach(btn=>{
- btn.addEventListener('click',e=>{
+function handleNavClick(e){
+ const ddBtn=e.target.closest('#topNav [data-dd-toggle]');
+ if(ddBtn){
   e.stopPropagation();
-  const dd=btn.closest('.nav-dd');
+  const dd=ddBtn.closest('.nav-dd');
   if(!dd)return;
   const opening=!dd.classList.contains('open');
-  document.querySelectorAll('#topNav .nav-dd.open').forEach(other=>{
-   if(other!==dd){other.classList.remove('open');const ob=other.querySelector('[data-dd-toggle]');if(ob)ob.setAttribute('aria-expanded','false');}
-  });
-  dd.classList.toggle('open',opening);
-  btn.setAttribute('aria-expanded',opening?'true':'false');
- });
-});
+  if(opening){
+   closeAllMegaMenus(dd);
+   dd.classList.add('open');
+   ddBtn.setAttribute('aria-expanded','true');
+  }else{
+   closeAllMegaMenus();
+  }
+  return;
+ }
+ const pageBtn=e.target.closest('#topNav [data-page], #mobileNav [data-page], #mobileNavStrip [data-page]');
+ if(pageBtn){showPage(pageBtn.dataset.page);}
+}
+document.getElementById('topHeader')?.addEventListener('click',handleNavClick);
+document.getElementById('mobileNav')?.addEventListener('click',handleNavClick);
 document.addEventListener('click',e=>{
  if(!e.target.closest('#topNav .nav-dd'))closeAllMegaMenus();
 });
@@ -2735,7 +2997,6 @@ function closeDrawer(syncHistory=true){
  syncMenuBtnIcon(false);
  if(syncHistory&&wasOpen)popOverlayState('drawer');
 }
-function closeMobileNav(syncHistory=true){closeDrawer(syncHistory)}
 function syncMobileNavOffset(){
  const hdr=document.getElementById('topHeader');
  if(!hdr)return;
@@ -2784,6 +3045,8 @@ window.addEventListener('popstate',e=>{
  const st=e.state;
  const stOverlay=(st&&st.aarviCrm)?(st.overlay||null):null;
  let closedAnyOverlay=false;
+ const galleryLightbox=document.getElementById('galleryLightbox');
+ if(galleryLightbox&&galleryLightbox.classList.contains('open')&&stOverlay!=='gallery-lightbox'){closeGalleryLightbox(false);closedAnyOverlay=true}
  if(isModalOpen('auditLogModal')&&stOverlay!=='audit-log'){closeAuditLogModal(false);closedAnyOverlay=true}
  if(isModalOpen('designPhotoModal')&&stOverlay!=='design-photo'){closeDesignPhotoModal(false);closedAnyOverlay=true}
  if(isModalOpen('reminderModal')&&stOverlay!=='reminder-modal'){closeReminderModal(false);closedAnyOverlay=true}
@@ -2830,6 +3093,8 @@ menuBtn.onclick=()=>mobileNavEl.classList.contains('open')?closeDrawer(true):ope
 drawerBackdrop.addEventListener('click',()=>closeDrawer(true));
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
+ const galleryLightbox=document.getElementById('galleryLightbox');
+ if(galleryLightbox&&galleryLightbox.classList.contains('open')){closeGalleryLightbox(true);return}
  if(document.querySelector('#topNav .nav-dd.open')){closeAllMegaMenus();return}
  if(isModalOpen('exitModal')){cancelExitModal();return}
  if(isModalOpen('auditLogModal')){closeAuditLogModal(true);return}
@@ -2951,8 +3216,9 @@ function mountDesignPicker(mountId,prefix,required){
  mount.innerHTML=`<div class="picker-grid">
   <div class="field"><label>Category${star}</label><div class="cat-tabs" role="group" aria-label="Item category"${tabsStyle}>${tabs}</div></div>
   <div class="field"><label for="${prefix}DesignSelect">Design Number${star}</label>
-   <select id="${prefix}DesignSelect" disabled><option value="">Select Saree, Choli, Navratri, or Other first</option></select>
-   <input id="${prefix}DesignOther" type="text" maxlength="24" list="${prefix}DesignOtherList" placeholder="Enter design number manually" style="display:none">
+   <input id="${prefix}DesignSelect" type="text" maxlength="24" list="${prefix}DesignSelectList" autocomplete="off" disabled placeholder="Select Saree, Choli, Navratri, or Other first">
+   <datalist id="${prefix}DesignSelectList"></datalist>
+   <input id="${prefix}DesignOther" type="text" maxlength="24" list="${prefix}DesignOtherList" autocomplete="off" placeholder="Enter design number manually" style="display:none">
    <datalist id="${prefix}DesignOtherList"></datalist>
   </div>
  </div>`;
@@ -2974,10 +3240,24 @@ function selectPickerCategory(prefix,cat,focusField=false){
  const sel=document.getElementById(prefix+'DesignSelect');
  const inp=document.getElementById(prefix+'DesignOther');
  const lbl=mount.querySelector('label[for]');
+ const setVis=(node,show)=>{
+  if(!node)return;
+  const wrap=node.closest('.design-dd-wrap');
+  if(wrap)wrap.style.display=show?'flex':'none';
+  node.style.display=show?'block':'none';
+ };
+ const syncToggle=node=>{
+  const wrap=node?.closest('.design-dd-wrap');
+  const btn=wrap?.querySelector('.design-dd-toggle');
+  if(btn)btn.disabled=!!node.disabled;
+ };
  if(cat==='other' || cat==='all'){
-  sel.style.display='none';
+  setVis(sel,false);
   sel.disabled=true;
-  inp.style.display='block';
+  syncToggle(sel);
+  setVis(inp,true);
+  inp.disabled=false;
+  syncToggle(inp);
   inp.placeholder=cat==='all'?'Enter design number (works across all categories)':'Enter design number manually';
   const list=document.getElementById(prefix+'DesignOtherList');
   if(list){
@@ -2985,34 +3265,35 @@ function selectPickerCategory(prefix,cat,focusField=false){
     ?designNumbers.filter(d=>d.category==='other').map(d=>d.designNumber)
     :[];
    list.innerHTML=otherNums.map(n=>`<option value="${esc(n)}"></option>`).join('');
-   inp.setAttribute('list',cat==='other'?prefix+'DesignOtherList':'');
+   if(!inp.dataset.ddBound)inp.setAttribute('list',cat==='other'?prefix+'DesignOtherList':'');
   }
   lbl.setAttribute('for',prefix+'DesignOther');
   if(focusField)inp.focus();
   return;
  }
- inp.style.display='none';
- sel.style.display='block';
+ setVis(inp,false);
+ setVis(sel,true);
  lbl.setAttribute('for',prefix+'DesignSelect');
  const catLabel=DESIGN_CATEGORY_LABELS[cat];
+ const selList=document.getElementById(prefix+'DesignSelectList');
  if(!catLabel){
-  sel.innerHTML='<option value="">Select Saree, Choli, Navratri, or Other first</option>';
+  if(selList)selList.innerHTML='';
+  sel.value='';
+  sel.placeholder='Select Saree, Choli, Navratri, or Other first';
   sel.disabled=true;
+  syncToggle(sel);
   return;
  }
  const numbers=designNumbers
   .filter(d=>d.category===cat)
   .map(d=>d.designNumber)
   .sort((a,b)=>{const an=Number(a),bn=Number(b);if(Number.isFinite(an)&&Number.isFinite(bn)&&an!==bn)return an-bn;return String(a).localeCompare(String(b))});
- if(!numbers.length){
-  sel.innerHTML=`<option value="">No ${esc(catLabel)} designs saved yet${designsUnavailable?' (design table not migrated)':''}</option>`;
-  sel.disabled=true;
-  return;
- }
+ if(selList)selList.innerHTML=numbers.map(n=>`<option value="${esc(n)}"></option>`).join('');
  sel.disabled=false;
- const opts=[`<option value="">Select ${esc(catLabel)} design (${numbers.length} available)</option>`];
- numbers.forEach(n=>opts.push(`<option value="${esc(n)}">${esc(n)}</option>`));
- sel.innerHTML=opts.join('');
+ syncToggle(sel);
+ sel.placeholder=numbers.length
+  ?`Select or type ${catLabel} design (${numbers.length} available)`
+  :`Type ${catLabel} design number`;
  if(focusField)sel.focus();
 }
 function refreshDesignPickers(){
@@ -3047,9 +3328,9 @@ function getPickerDesign(prefix){
   return {ok:true,value:val};
  }
  const sel=document.getElementById(prefix+'DesignSelect');
- const num=sel?sel.value:'';
+ const num=normDesign(sel?sel.value:'');
  const catLabel=DESIGN_CATEGORY_LABELS[cat]||cat;
- if(!num){if(sel)sel.focus();return {ok:false,error:`Please select a ${catLabel} design number.`,value:''}}
+ if(!num){if(sel)sel.focus();return {ok:false,error:`Please enter or select a ${catLabel} design number.`,value:''}}
  return {ok:true,value:`${catLabel} ${num}`};
 }
 function setPickerDesign(prefix,rawDesign){
@@ -3079,15 +3360,7 @@ function setPickerDesign(prefix,rawDesign){
  }else if(cat){
   selectPickerCategory(prefix,cat,false);
   const sel=document.getElementById(prefix+'DesignSelect');
-  if(sel){
-   if(!designNumbers.some(d=>d.category===cat&&d.designNumber===num)){
-    const opt=document.createElement('option');
-    opt.value=num;
-    opt.textContent=num+' (saved design)';
-    sel.appendChild(opt);
-   }
-   sel.value=num;
-  }
+  if(sel)sel.value=num;
  }else{
   selectPickerCategory(prefix,'other',false);
   document.getElementById(prefix+'DesignOther').value=val;
@@ -3140,6 +3413,12 @@ function updateQuickPrices(){
  const pill=document.getElementById('quickStatusPill');
  if(pill){pill.className='dq-status-pill';pill.innerHTML='';}
  if(!inp||!rentEl||!buyEl||!btn||!img||!fallback)return;
+ const wrap=inp.closest('.design-dd-wrap');
+ if(wrap)wrap.classList.toggle('is-filled',String(inp.value||'').trim().length>0);
+ if(!String(inp.value||'').trim()){
+  const qRes=document.getElementById('quickResult');
+  if(qRes){qRes.className='check-result dq-result';qRes.innerHTML='';}
+ }
  const match=findQuickDesignMatch(inp.value);
  const d=match.design;
  rentEl.textContent=d?designPriceCell(d.rentPrice):'—';
@@ -3148,16 +3427,26 @@ function updateQuickPrices(){
   btn.disabled=false;
   btn.dataset.designId=d.id;
   btn.title=`View photo for ${DESIGN_CATEGORY_LABELS[d.category]||d.category} ${d.designNumber}`;
-  const cached=getCachedDesignSignedUrl(d.imagePath);
-  if(cached){
-   if(img.getAttribute('src')!==cached)img.src=cached;
-   img.style.display='block';
-   fallback.style.display='none';
+  // THUMBNAIL SYSTEM: Use thumbnail for preview, NEVER original
+  if(d.thumbnailPath){
+   const cached=getCachedThumbnailSignedUrl(d.thumbnailPath);
+   if(cached){
+    if(img.getAttribute('src')!==cached)img.src=cached;
+    img.style.display='block';
+    fallback.style.display='none';
+   }else{
+    img.removeAttribute('src');
+    img.style.display='none';
+    fallback.style.display='';
+    if(sb)ensureThumbnailSignedUrls([d.thumbnailPath]);
+   }
   }else{
+   // Has image but no thumbnail - show placeholder
    img.removeAttribute('src');
    img.style.display='none';
    fallback.style.display='';
-   if(sb)ensureDesignSignedUrls([d.imagePath]);
+   fallback.innerHTML='<span class="material-symbols-outlined" aria-hidden="true" style="font-size:1.5rem;color:var(--amber)">schedule</span>';
+   fallback.title='Thumbnail pending - run backfill utility';
   }
  }else{
   btn.disabled=true;
@@ -3746,8 +4035,31 @@ function contactActionsHTML(b,mode,stateLabel=''){
  if(!phone)return `<button type="button" class="btn light small" disabled title="No valid mobile number">${callIco}Call</button><button type="button" class="btn wa small" disabled title="No valid mobile number">${waIco}WhatsApp</button>`;
  const telHref='tel:+'+phone;
  const waHref='https://wa.me/'+phone+'?text='+encodeURIComponent(buildWhatsAppMessage(b,mode,stateLabel));
- return `<a class="btn light small" href="${telHref}">${callIco}Call</a><a class="btn wa small" href="${waHref}" target="_blank" rel="noopener noreferrer">${waIco}WhatsApp</a>`;
+ return `<a class="btn light small" href="${telHref}">${callIco}Call</a><a class="btn wa small" href="${waHref}" target="house_of_aarvi_whatsapp">${waIco}WhatsApp</a>`;
 }
+let crmWhatsAppWin=null;
+function openWhatsAppChat(url){
+ if(!url)return false;
+ try{
+  if(crmWhatsAppWin&&!crmWhatsAppWin.closed){
+   crmWhatsAppWin.location.href=url;
+   crmWhatsAppWin.focus();
+   return true;
+  }
+  const win=window.open(url,'house_of_aarvi_whatsapp');
+  if(win){
+   crmWhatsAppWin=win;
+   try{win.focus();}catch(_){}
+   return true;
+  }
+ }catch(_){}
+ return false;
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a.btn.wa[href^="https://wa.me/"]');
+ if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ if(openWhatsAppChat(link.href))e.preventDefault();
+});
 function jumpToReminders(filter){
  showPage('reminders');
  switchReminderTab('return');
@@ -3970,7 +4282,7 @@ function applyRecordFilters(){
  appliedRecordFilters.status=st;
  renderRecords();
 }
-const collapsedRecordIds=new Set();
+const expandedRecordIds=new Set();
 function renderRecords(){
  const q=recordSearch.value.trim().toLowerCase();
  const {fromDate,toDate,status:st}=appliedRecordFilters;
@@ -3994,10 +4306,13 @@ function renderRecords(){
   const refundableDeposit=remainingRefundableDeposit(b);
   const splitHint=(round2(b.gpayPaid)>0&&round2(b.cashPaid)>0)?` (G ${money(b.gpayPaid)} / C ${money(b.cashPaid)})`:'';
   const refundAction=b.returned&&refundableDeposit>0?`<button class="btn small" type="button" data-refund-booking="${esc(b.id)}">Refund Deposit</button>`:'';
-  const isCollapsed=collapsedRecordIds.has(b.id);
+  const markReturnAction=!b.returned?`<button class="btn light small" type="button" data-mark-return="${esc(b.id)}">Mark Returned</button>`:'';
+  const isExpanded=expandedRecordIds.has(b.id);
+  const isCollapsed=!isExpanded;
   const discSummary=rentalDiscountDescription(b)?`${rentalDiscountDescription(b)} (Original ${money(b.originalPrice)})`:'No Discount';
   const depSummary=round2(b.deposit)>0?`${money(b.deposit)} (${String(b.depositMethod||'cash').toUpperCase()} · ${depositRefundStatusLabel(b)})`:'None';
   const addedBySummary=b.createdBy?`${b.createdBy}${b.createdAt?' · '+prettyDate(createdDateKeyLocal(b.createdAt)):''}`:'—';
+  const payCount=Array.isArray(b.paymentLog)?b.paymentLog.filter(e=>e&&(e.type==='advance'||e.type==='balance')).length:0;
   return `<article class="record-item">
  <div class="record-summary">
   <button type="button" class="record-chevron no-print" data-record-toggle="${esc(b.id)}" aria-expanded="${isCollapsed?'false':'true'}" aria-label="Toggle ${esc(b.customer)} details"><span class="material-symbols-outlined" aria-hidden="true">${isCollapsed?'expand_more':'expand_less'}</span></button>
@@ -4016,12 +4331,15 @@ function renderRecords(){
     <div><span class="rm-lbl">Added By</span><span class="rm-val">${esc(addedBySummary)}</span></div>
     <div><span class="rm-lbl">Note</span><span class="rm-val">${esc(b.note||'—')}</span></div>
    </div>
-   ${splitHint?`<div class="notice" style="margin:0 0 8px"><b>Payment Split:</b>${esc(splitHint)}</div>`:''}
-   ${paymentHistoryHTML(b)}
-   ${depositAndReturnHTML(b)}
-   ${refundHistoryHTML(b)}
-   ${staffMetaHTML(b)}
-   <div class="record-actions-bar no-print">${bal>0?`<button class="btn small" onclick="openCollectModal('${b.id}')">Collect Balance</button>`:''}${refundAction}<button class="btn light small" onclick="openSlipModal('${b.id}')">Slip / Bill</button>${contactActionsHTML(b,'booking')}<button class="btn light small" onclick="editBooking('${b.id}')">Edit</button><button class="btn danger small" onclick="deleteBooking('${b.id}')">Trash</button></div>
+   <div class="record-actions-bar no-print">${bal>0?`<button class="btn small" onclick="openCollectModal('${b.id}')">Collect Balance</button>`:''}${markReturnAction}${refundAction}<button class="btn light small" onclick="openSlipModal('${b.id}')">Slip / Bill</button>${contactActionsHTML(b,'booking')}<button class="btn light small" onclick="editBooking('${b.id}')">Edit</button><button class="btn danger small" onclick="deleteBooking('${b.id}')">Move to Trash</button></div>
+   <details class="record-extra-details no-print">
+    <summary><span class="material-symbols-outlined" aria-hidden="true" style="font-size:15px">receipt_long</span>Payment &amp; Return Log (${payCount})</summary>
+    ${splitHint?`<div class="notice" style="margin:0 0 8px"><b>Payment Split:</b>${esc(splitHint)}</div>`:''}
+    ${paymentHistoryHTML(b)}
+    ${depositAndReturnHTML(b)}
+    ${refundHistoryHTML(b)}
+    ${staffMetaHTML(b)}
+   </details>
   </div>
  </div>
  </article>`;
@@ -4035,9 +4353,9 @@ document.getElementById('recordsCards').addEventListener('click',e=>{
   const item=togBtn.closest('.record-item');
   const detail=item?item.querySelector('.record-detail'):null;
   const ico=togBtn.querySelector('.material-symbols-outlined');
-  const opening=collapsedRecordIds.has(rid);
-  if(opening){collapsedRecordIds.delete(rid);if(detail)detail.removeAttribute('hidden');togBtn.setAttribute('aria-expanded','true');if(ico)ico.textContent='expand_less';}
-  else{collapsedRecordIds.add(rid);if(detail)detail.setAttribute('hidden','');togBtn.setAttribute('aria-expanded','false');if(ico)ico.textContent='expand_more';}
+  const opening=!expandedRecordIds.has(rid);
+  if(opening){expandedRecordIds.add(rid);if(detail)detail.removeAttribute('hidden');togBtn.setAttribute('aria-expanded','true');if(ico)ico.textContent='expand_less';}
+  else{expandedRecordIds.delete(rid);if(detail)detail.setAttribute('hidden','');togBtn.setAttribute('aria-expanded','false');if(ico)ico.textContent='expand_more';}
   return;
  }
  const returnBtn=e.target.closest('button[data-mark-return]');
@@ -4050,14 +4368,14 @@ document.getElementById('recordsCards').addEventListener('click',e=>{
 document.getElementById('toggleAllRecordsBtn').addEventListener('click',()=>{
  const toggles=[...document.querySelectorAll('#recordsCards button[data-record-toggle]')];
  if(!toggles.length)return;
- const anyClosed=toggles.some(btn=>collapsedRecordIds.has(btn.dataset.recordToggle));
+ const anyClosed=toggles.some(btn=>!expandedRecordIds.has(btn.dataset.recordToggle));
  toggles.forEach(btn=>{
   const rid=btn.dataset.recordToggle;
   const item=btn.closest('.record-item');
   const detail=item?item.querySelector('.record-detail'):null;
   const ico=btn.querySelector('.material-symbols-outlined');
-  if(anyClosed){collapsedRecordIds.delete(rid);if(detail)detail.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');if(ico)ico.textContent='expand_less';}
-  else{collapsedRecordIds.add(rid);if(detail)detail.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');if(ico)ico.textContent='expand_more';}
+  if(anyClosed){expandedRecordIds.add(rid);if(detail)detail.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');if(ico)ico.textContent='expand_less';}
+  else{expandedRecordIds.delete(rid);if(detail)detail.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');if(ico)ico.textContent='expand_more';}
  });
 });
 document.getElementById('recordSearch').addEventListener('input',renderRecords);
@@ -4075,6 +4393,49 @@ function clearFilters(){
  renderRecords();
 }
 function resultHTML(matches,designNo,from,to){if(matches.length){let b=matches[0];return `<div class="result-title"><span class="material-symbols-outlined" aria-hidden="true">event_busy</span>BOOKED</div><div>This design is not available for the selected date range.</div><div class="result-detail"><b>Design:</b> ${esc(designNo)}<br><b>Conflicting booking:</b> ${esc(b.customer)}<br><b>Booked from:</b> ${esc(b.bookDate)} <b>to</b> ${esc(b.returnDate||b.bookDate)}<br><b>Mobile:</b> ${esc(b.mobile||'—')}</div>`}return `<div class="result-title"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>AVAILABLE</div><div>This design is free for the selected date range.</div><div class="result-detail"><b>Design:</b> ${esc(designNo)}<br><b>Checked dates:</b> ${esc(from)} to ${esc(to)}</div>`}
+function renderCheckSelectedPreview(){
+ const box=document.getElementById('checkSelectedPreview');
+ if(!box)return;
+ const picked=getPickerDesign('check');
+ if(!picked.ok){box.style.display='none';box.innerHTML='';return}
+ const found=findQuickDesignMatch(picked.value);
+ const match=found&&found.status==='matched'?found.design:null;
+ if(!match){box.style.display='none';box.innerHTML='';return}
+ const catLabel=DESIGN_CATEGORY_LABELS[match.category]||match.category;
+ const fullLabel=match.category==='other'?match.designNumber:`${catLabel} ${match.designNumber}`;
+ const f=checkFrom.value||today();
+ const t=checkTo.value||f;
+ const isBooked=conflicts(fullLabel,f,t).length>0;
+ const statusPill=isBooked?'<span class="status booked">Booked</span>':'<span class="status available">Available</span>';
+ // THUMBNAIL SYSTEM: Use thumbnail for preview, NEVER original
+ let imgUrl='';
+ if(match.thumbnailPath){
+  imgUrl=getCachedThumbnailSignedUrl(match.thumbnailPath);
+  if(!imgUrl){
+   ensureThumbnailSignedUrls([match.thumbnailPath]).then(()=>{if(document.getElementById('availability')?.classList.contains('active'))renderCheckSelectedPreview();}).catch(()=>{});
+  }
+ }
+ const thumbInner=imgUrl
+  ?`<img src="${esc(imgUrl)}" alt="${esc(fullLabel)}">`
+  :match.thumbnailPath
+   ?`<span class="material-symbols-outlined" aria-hidden="true" style="color:var(--muted)">image</span>`
+   :match.imagePath
+    ?`<span class="material-symbols-outlined" aria-hidden="true" style="color:var(--amber)">schedule</span>`
+    :`<span class="material-symbols-outlined" aria-hidden="true" style="color:var(--muted)">image_not_supported</span>`;
+ const noteText=match.note?esc(match.note):'<span class="muted">No note added</span>';
+ box.style.display='flex';
+ box.innerHTML=`
+  <div class="avail-preview-left">
+   <button type="button" class="avail-preview-thumb" ${match.imagePath?`onclick="openDesignPhotoModal('${esc(match.id)}')"`:'disabled'} aria-label="Zoom outfit photo">${thumbInner}</button>
+   <div class="avail-preview-meta">
+    <div class="avail-preview-title"><span class="mono" style="color:var(--gold-dark)">${esc(match.designNumber)}</span><span>&middot;</span><span>${esc(catLabel)}</span>${statusPill}</div>
+    <div class="avail-preview-prices">Rent ${esc(designPriceCell(match.rentPrice))} &middot; Buy ${esc(designPriceCell(match.buyPrice))}</div>
+    <div class="avail-preview-note"><b>NOTE:</b> ${noteText}</div>
+   </div>
+  </div>
+  <button type="button" class="btn light small no-print" ${match.imagePath?`onclick="openDesignPhotoModal('${esc(match.id)}')"`:'disabled'}><span class="material-symbols-outlined" aria-hidden="true">zoom_in</span>View Photo</button>
+ `;
+}
 function renderAvailabilityMatrix(){
  const body=document.getElementById('availMatrixBody');
  const freeEl=document.getElementById('availFreeCount');
@@ -4087,10 +4448,12 @@ function renderAvailabilityMatrix(){
  if(!designNumbers.length){
   if(freeEl)freeEl.textContent='0 Designs';
   if(bookedEl)bookedEl.textContent='0 Designs';
-  body.innerHTML=`<tr><td colspan="5" class="empty">${designsUnavailable?'Design table not migrated yet.':'No saved designs in catalog yet. Add designs in Design Management.'}</td></tr>`;
+  body.innerHTML=`<tr><td colspan="8" class="empty">${designsUnavailable?'Design table not migrated yet.':'No saved designs in catalog yet. Add designs in Design Management.'}</td></tr>`;
+  renderCheckSelectedPreview();
   return;
  }
  let freeCnt=0,bookedCnt=0;
+ const missingPaths=[];
  body.innerHTML=designNumbers.map(d=>{
   const catLabel=DESIGN_CATEGORY_LABELS[d.category]||d.category;
   const fullLabel=d.category==='other'?d.designNumber:`${catLabel} ${d.designNumber}`;
@@ -4099,14 +4462,28 @@ function renderAvailabilityMatrix(){
   if(isBooked)bookedCnt++;else freeCnt++;
   const statusPill=isBooked?'<span class="status booked">Booked</span>':'<span class="status available">Available</span>';
   const info=isBooked?`${esc(m[0].customer)} (${esc(prettyDate(m[0].bookDate))} – ${esc(prettyDate(m[0].returnDate||m[0].bookDate))})`:'Ready for pickup';
+  const noteHTML=d.note
+   ?`<span tabindex="0" class="design-note-trigger" data-full-note="${esc(d.note)}" onmouseenter="showDesignNotePopover(this)" onmouseleave="hideDesignNotePopover()" onfocus="showDesignNotePopover(this)" onblur="hideDesignNotePopover()" onclick="event.stopPropagation();showDesignNotePopover(this)">${esc(d.note)}</span>`
+   :'<span class="muted">—</span>';
+  let photoHTML='<span class="muted">—</span>';
+  if(d.imagePath){
+   // THUMBNAIL SYSTEM: Check thumbnail availability, not original
+   if(d.thumbnailPath&&!getCachedThumbnailSignedUrl(d.thumbnailPath))missingPaths.push(d.thumbnailPath);
+   photoHTML=`<button type="button" class="btn light small design-photo-btn" onclick="openDesignPhotoModal('${esc(d.id)}')" onmouseenter="showDesignPhotoPreview(this,'${esc(d.id)}')" onmouseleave="hideDesignPhotoPreview()" onfocus="showDesignPhotoPreview(this,'${esc(d.id)}')" onblur="hideDesignPhotoPreview()"><span class="material-symbols-outlined" aria-hidden="true">image</span>Photo</button>`;
+  }
   const action=isBooked
    ?`<button type="button" class="btn light small" onclick="editBooking('${esc(m[0].id)}')">View Booking</button>`
    :`<button type="button" class="btn small" data-book-slot="${esc(fullLabel)}">Book Slot</button>`;
-  return `<tr><td>${esc(catLabel)}</td><td class="mono" style="color:var(--gold-dark);font-weight:600">${esc(d.designNumber)}</td><td>${statusPill}</td><td class="muted">${info}</td><td class="num-col no-print">${action}</td></tr>`;
+  return `<tr><td>${esc(catLabel)}</td><td class="mono" style="color:var(--gold-dark);font-weight:600">${esc(d.designNumber)}</td><td class="num-col mono">${esc(designPriceCell(d.rentPrice))}</td><td>${noteHTML}</td><td>${photoHTML}</td><td>${statusPill}</td><td class="muted">${info}</td><td class="num-col no-print">${action}</td></tr>`;
  }).join('');
  if(freeEl)freeEl.textContent=`${freeCnt} Design${freeCnt===1?'':'s'}`;
  if(bookedEl)bookedEl.textContent=`${bookedCnt} Design${bookedCnt===1?'':'s'}`;
+ if(missingPaths.length)ensureThumbnailSignedUrls(missingPaths).catch(()=>{});
+ renderCheckSelectedPreview();
 }
+document.getElementById('checkPickerMount')?.addEventListener('change',()=>{clearAvailStatus();renderCheckSelectedPreview();});
+document.getElementById('checkPickerMount')?.addEventListener('input',()=>{clearAvailStatus();renderCheckSelectedPreview();});
+document.getElementById('checkPickerMount')?.addEventListener('click',e=>{if(e.target.closest('.cat-tab'))setTimeout(()=>{clearAvailStatus();renderCheckSelectedPreview();},0);});
 document.getElementById('availMatrixBody').addEventListener('click',e=>{
  const btn=e.target.closest('button[data-book-slot]');
  if(!btn)return;
@@ -4116,9 +4493,83 @@ document.getElementById('availMatrixBody').addEventListener('click',e=>{
  if(checkFrom.value)document.getElementById('bookDate').value=checkFrom.value;
  if(checkTo.value)document.getElementById('returnDate').value=checkTo.value;
 });
-['checkFrom','checkTo'].forEach(id=>document.getElementById(id).addEventListener('change',renderAvailabilityMatrix));
-async function checkAvailability(){const picked=getPickerDesign('check');if(!picked.ok){showToast(picked.error);return}let d=picked.value,f=checkFrom.value,t=checkTo.value||f;if(!f){showToast('Enter from date.');return}if(t<f){showToast('To date cannot be before from date.');return}await syncFromCloud(true);let m=conflicts(d,f,t);availabilityResult.className='check-result '+(m.length?'booked':'available');availabilityResult.innerHTML=resultHTML(m,d,f,t);renderAvailabilityMatrix()}
+['checkFrom','checkTo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{clearAvailStatus();renderAvailabilityMatrix();}));
+let availCheckSeq=0;
+function clearAvailStatus(){
+ availCheckSeq++;
+ const pill=document.getElementById('availStatusPill');
+ if(pill){pill.className='dq-status-pill';pill.innerHTML='';}
+ if(typeof availabilityResult!=='undefined'&&availabilityResult){
+  availabilityResult.className='check-result';
+  availabilityResult.innerHTML='';
+ }
+}
+function resetAvailabilityCheck(){
+ clearAvailStatus();
+ selectPickerCategory('check','saree',false);
+ const sel=document.getElementById('checkDesignSelect');
+ if(sel){
+  sel.value='';
+  sel.dispatchEvent(new Event('input',{bubbles:true}));
+  sel.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ const oth=document.getElementById('checkDesignOther');
+ if(oth){
+  oth.value='';
+  oth.dispatchEvent(new Event('input',{bubbles:true}));
+  oth.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ document.getElementById('checkFrom').value=today();
+ document.getElementById('checkTo').value=today();
+ renderAvailabilityMatrix();
+}
+async function checkAvailability(){
+ const reqSeq=++availCheckSeq;
+ const picked=getPickerDesign('check');
+ if(!picked.ok){showToast(picked.error);return}
+ let d=picked.value,f=checkFrom.value,t=checkTo.value||f;
+ if(!f){showToast('Enter from date.');return}
+ if(t<f){showToast('To date cannot be before from date.');return}
+ await syncFromCloud(true);
+ if(reqSeq!==availCheckSeq)return;
+ let m=conflicts(d,f,t);
+ const pill=document.getElementById('availStatusPill');
+ if(pill){
+  pill.className='dq-status-pill '+(m.length?'booked':'available');
+  pill.innerHTML=m.length
+   ?'<span class="material-symbols-outlined" aria-hidden="true">event_busy</span>BOOKED'
+   :'<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>AVAILABLE';
+ }
+ if(m.length){
+  availabilityResult.className='check-result booked';
+  availabilityResult.innerHTML=resultHTML(m,d,f,t);
+ }else{
+  availabilityResult.className='check-result';
+  availabilityResult.innerHTML='';
+ }
+ renderAvailabilityMatrix();
+}
+let quickCheckSeq=0;
+function resetQuickAvailabilityCheck(){
+ quickCheckSeq++;
+ const inp=document.getElementById('quickDesignInput');
+ const qDate=document.getElementById('quickDate');
+ const qRes=document.getElementById('quickResult');
+ if(inp){
+  inp.value='';
+  const wrap=inp.closest('.design-dd-wrap');
+  if(wrap){
+   wrap.classList.remove('is-filled');
+   const menu=wrap.querySelector('.design-dd-menu');
+   if(menu)menu.classList.remove('open');
+  }
+ }
+ if(qDate)qDate.value=today();
+ if(qRes){qRes.className='check-result dq-result';qRes.innerHTML='';}
+ updateQuickPrices();
+}
 async function quickCheck(){
+ const reqSeq=++quickCheckSeq;
  const inp=document.getElementById('quickDesignInput');
  const pill=document.getElementById('quickStatusPill');
  const match=findQuickDesignMatch(inp?inp.value:'');
@@ -4133,6 +4584,7 @@ async function quickCheck(){
  const f=quickDate.value;
  if(!f){showToast('Enter date.');quickDate.focus();return}
  await syncFromCloud(true);
+ if(reqSeq!==quickCheckSeq)return;
  const m=conflicts(match.query,f,f);
  if(pill){
   pill.className='dq-status-pill '+(m.length?'booked':'available');
@@ -4140,8 +4592,13 @@ async function quickCheck(){
    ?'<span class="material-symbols-outlined" aria-hidden="true">event_busy</span>BOOKED'
    :'<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>AVAILABLE';
  }
- quickResult.className='check-result '+(m.length?'booked':'available');
- quickResult.innerHTML=resultHTML(m,match.query,f,f);
+ if(m.length){
+  quickResult.className='check-result dq-result booked';
+  quickResult.innerHTML=resultHTML(m,match.query,f,f);
+ }else{
+  quickResult.className='check-result dq-result';
+  quickResult.innerHTML='';
+ }
 }
 
 function dateKeyLocal(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -4215,7 +4672,7 @@ function renderOnlyRemindersTab(todayKey,tomorrowKey){
     :`<div><span class="status" style="font-size:10px;padding:2px 7px;margin-right:6px">Booking</span><span class="mono muted">#${esc(String(r.bookingId).slice(-6))}</span></div>`)
    :`<div><span class="status pending" style="font-size:10px;padding:2px 7px;margin-right:6px">Standalone</span><strong>Dashboard Reminder</strong></div><div class="muted" style="font-size:12px;margin-top:2px">Created by ${esc(r.createdBy||'Staff')}</div>`;
   const waBtn=(bk&&normalizeIndianPhone(bk.mobile))
-   ?`<a class="btn wa small" href="https://wa.me/${normalizeIndianPhone(bk.mobile)}?text=${encodeURIComponent(`Hello ${bk.customer}, reminder from House of Aarvi: ${r.note}`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
+   ?`<a class="btn wa small" href="https://wa.me/${normalizeIndianPhone(bk.mobile)}?text=${encodeURIComponent(`Hello ${bk.customer}, reminder from House of Aarvi: ${r.note}`)}" target="house_of_aarvi_whatsapp">WhatsApp</a>`
    :'';
   const actionsHTML=isPending
    ?`${waBtn}<button type="button" class="btn light small" data-only-rem-edit="${esc(r.id)}" ${busy?'disabled':''}>Edit</button><button type="button" class="btn small" data-only-rem-complete="${esc(r.id)}" ${busy?'disabled':''}>Mark Done</button><button type="button" class="btn danger small" data-only-rem-cancel="${esc(r.id)}" ${busy?'disabled':''}>Cancel</button>${bk?`<button type="button" class="btn light small" data-only-rem-open-bk="${esc(bk.id)}">Open Booking</button>`:''}`
@@ -4339,6 +4796,9 @@ function renderReminders(){
  }).join('')||'<tr><td colspan="7" class="empty">No return reminders match your filters.</td></tr>';
 }
 function clearReminderFilters(){reminderSearch.value='';reminderFilter.value='all';reminderDate.value='';renderReminders()}
+reminderSearch.addEventListener('input',renderReminders);
+reminderFilter.addEventListener('change',renderReminders);
+reminderDate.addEventListener('change',renderReminders);
 async function markReturned(id){
  return openItemReturnModal(id);
 }
@@ -5461,7 +5921,7 @@ document.getElementById('expClearFiltersBtn').addEventListener('click',()=>{
   el.addEventListener('change',onFilter);
  }
 });
-function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderExpenses();renderTrash();renderReminders();renderDesigns();refreshDesignPickers();renderAvailabilityMatrix();renderPendingReminderAlerts();const activeEditId=(document.getElementById('editId')?.value||'').trim();if(activeEditId)renderEditBookingReminderPanel(activeEditId)}
+function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderExpenses();renderTrash();renderReminders();renderDesigns();renderDesignGallery();refreshDesignPickers();renderAvailabilityMatrix();renderPendingReminderAlerts();const activeEditId=(document.getElementById('editId')?.value||'').trim();if(activeEditId)renderEditBookingReminderPanel(activeEditId)}
 function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Pickup Date','Return Date','Mobile','Original Rental Price','Discount Type','Discount Value','Discount Amount','Net Rental Price','GPay Paid','Cash Paid','Total Paid','Balance','Method','Deposit','Deposit Refunded','Deposit Remaining','Deposit Status','Item Returned','Actual Return Date','Added By','Updated By','Note'];let rows=bookings.map(b=>[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.originalPrice,b.discountType,b.discountValue,b.discountAmount,b.price,b.gpayPaid,b.cashPaid,b.advance,round2(Math.max(0,round2(b.price)-round2(b.advance))),methodLabel(b),b.deposit,round2(b.depositRefunded),remainingRefundableDeposit(b),round2(b.deposit)>0?(remainingRefundableDeposit(b)<=0?'Returned':(round2(b.depositRefunded)>0?'Partially Refunded':'Held')):'None',b.returned?'Yes':'No',b.actualReturnDate||'',b.createdBy,b.updatedBy,b.note]);let csv=[cols,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
 document.getElementById('exportBtn').onclick=exportCSV;document.getElementById('printBtn').onclick=()=>{showPage('records');setTimeout(()=>window.print(),100)};
 
@@ -5926,7 +6386,220 @@ let designPendingFile=null;
 let designPendingObjectUrl='';
 let designClearImage=false;
 let designEditingPrevImage=null;
-let designSignInFlight=false;
+const designSigningQueue=new Set();
+let designSigningInProgress=false;
+
+// ==================== THUMBNAIL SYSTEM ====================
+// Thumbnails: 400px max dimension, WebP format, stored in thumbnails/{category}/
+const THUMBNAIL_MAX_DIMENSION=400;
+const THUMBNAIL_QUALITY=0.85;
+const THUMBNAIL_FORMAT='image/webp';
+const thumbnailSignedUrlCache=new Map();
+const originalSignedUrlCache=new Map();
+
+/**
+ * Generate a thumbnail from an image file using Canvas API.
+ * @param {File} file - Original image file
+ * @returns {Promise<{blob: Blob, width: number, height: number}>}
+ */
+async function generateThumbnail(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  const objectUrl=URL.createObjectURL(file);
+  
+  img.onload=()=>{
+   try{
+    URL.revokeObjectURL(objectUrl);
+    
+    const {width:origWidth,height:origHeight}=img;
+    let targetWidth=origWidth;
+    let targetHeight=origHeight;
+    
+    // Scale down if either dimension exceeds THUMBNAIL_MAX_DIMENSION
+    if(origWidth>THUMBNAIL_MAX_DIMENSION||origHeight>THUMBNAIL_MAX_DIMENSION){
+     const ratio=Math.min(THUMBNAIL_MAX_DIMENSION/origWidth,THUMBNAIL_MAX_DIMENSION/origHeight);
+     targetWidth=Math.round(origWidth*ratio);
+     targetHeight=Math.round(origHeight*ratio);
+    }
+    
+    const canvas=document.createElement('canvas');
+    canvas.width=targetWidth;
+    canvas.height=targetHeight;
+    const ctx=canvas.getContext('2d');
+    
+    // Use high-quality image scaling
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+    
+    ctx.drawImage(img,0,0,targetWidth,targetHeight);
+    
+    canvas.toBlob(
+     blob=>{
+      if(!blob){
+       reject(new Error('Canvas toBlob failed'));
+       return;
+      }
+      resolve({blob,width:targetWidth,height:targetHeight});
+     },
+     THUMBNAIL_FORMAT,
+     THUMBNAIL_QUALITY
+    );
+   }catch(err){
+    URL.revokeObjectURL(objectUrl);
+    reject(err);
+   }
+  };
+  
+  img.onerror=()=>{
+   URL.revokeObjectURL(objectUrl);
+   reject(new Error('Failed to load image for thumbnail generation'));
+  };
+  
+  img.src=objectUrl;
+ });
+}
+
+/**
+ * Build thumbnail storage path from original path.
+ * @param {string} originalPath - Original image path like "saree/uuid.jpg"
+ * @returns {string} Thumbnail path like "thumbnails/saree/uuid_thumb.webp"
+ */
+function buildThumbnailPath(originalPath){
+ const parts=originalPath.split('/');
+ if(parts.length!==2)return null;
+ const [category,filename]=parts;
+ const nameWithoutExt=filename.replace(/\.[^.]+$/,'');
+ return `thumbnails/${category}/${nameWithoutExt}_thumb.webp`;
+}
+
+/**
+ * Get cached signed URL for a thumbnail.
+ * @param {string} thumbnailPath
+ * @returns {string|null}
+ */
+function getCachedThumbnailSignedUrl(thumbnailPath){
+ if(!thumbnailPath)return null;
+ const cached=thumbnailSignedUrlCache.get(thumbnailPath);
+ if(!cached)return null;
+ if(Date.now()>=cached.expiresAt){
+  thumbnailSignedUrlCache.delete(thumbnailPath);
+  return null;
+ }
+ return cached.url;
+}
+
+/**
+ * Get cached signed URL for an original image.
+ * @param {string} imagePath
+ * @returns {string|null}
+ */
+function getCachedOriginalSignedUrl(imagePath){
+ if(!imagePath)return null;
+ const cached=originalSignedUrlCache.get(imagePath);
+ if(!cached)return null;
+ if(Date.now()>=cached.expiresAt){
+  originalSignedUrlCache.delete(imagePath);
+  return null;
+ }
+ return cached.url;
+}
+
+/**
+ * Ensure signed URLs for thumbnails (batch generation, queue-based).
+ * @param {string[]} thumbnailPaths
+ * @returns {Promise<void>}
+ */
+async function ensureThumbnailSignedUrls(thumbnailPaths){
+ if(!sb)return;
+ const validPaths=thumbnailPaths.filter(p=>p&&typeof p==='string'&&p.startsWith('thumbnails/'));
+ const toSign=validPaths.filter(p=>!getCachedThumbnailSignedUrl(p)&&!designSigningQueue.has(p));
+ if(!toSign.length)return;
+ 
+ toSign.forEach(p=>designSigningQueue.add(p));
+ 
+ if(designSigningInProgress){
+  return;
+ }
+ 
+ designSigningInProgress=true;
+ 
+ try{
+  while(designSigningQueue.size>0){
+   const batch=[...designSigningQueue].slice(0,50);
+   batch.forEach(p=>designSigningQueue.delete(p));
+   
+   const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrls(batch,3000);
+   
+   if(error){
+    console.warn('Thumbnail signed URL batch failed:',error);
+    continue;
+   }
+   
+   if(data){
+    const expiresAt=Date.now()+(50*60*1000);
+    data.forEach(item=>{
+     if(item&&item.path&&item.signedUrl){
+      thumbnailSignedUrlCache.set(item.path,{url:item.signedUrl,expiresAt});
+     }
+    });
+   }
+  }
+ }finally{
+  designSigningInProgress=false;
+ }
+ 
+ // Auto re-render gallery if on design-gallery page
+ if(currentPage==='design-gallery'&&typeof renderDesignGallery==='function'){
+  renderDesignGallery();
+ }
+}
+
+/**
+ * Ensure signed URLs for original images (batch generation, queue-based).
+ * @param {string[]} imagePaths
+ * @returns {Promise<void>}
+ */
+async function ensureOriginalSignedUrls(imagePaths){
+ if(!sb)return;
+ const validPaths=imagePaths.filter(p=>p&&typeof p==='string'&&isValidDesignImagePath(p));
+ const toSign=validPaths.filter(p=>!getCachedOriginalSignedUrl(p)&&!designSigningQueue.has(p));
+ if(!toSign.length)return;
+ 
+ toSign.forEach(p=>designSigningQueue.add(p));
+ 
+ if(designSigningInProgress){
+  return;
+ }
+ 
+ designSigningInProgress=true;
+ 
+ try{
+  while(designSigningQueue.size>0){
+   const batch=[...designSigningQueue].slice(0,50);
+   batch.forEach(p=>designSigningQueue.delete(p));
+   
+   const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrls(batch,3000);
+   
+   if(error){
+    console.warn('Original signed URL batch failed:',error);
+    continue;
+   }
+   
+   if(data){
+    const expiresAt=Date.now()+(50*60*1000);
+    data.forEach(item=>{
+     if(item&&item.path&&item.signedUrl){
+      originalSignedUrlCache.set(item.path,{url:item.signedUrl,expiresAt});
+     }
+    });
+   }
+  }
+ }finally{
+  designSigningInProgress=false;
+ }
+}
+
+// ==================== END THUMBNAIL SYSTEM ====================
 
 function isValidDesignImagePath(p){
  const s=String(p||'').trim();
@@ -6120,16 +6793,22 @@ async function showDesignPhotoPreview(el,designId){
  const design=designNumbers.find(d=>d.id===String(designId));
  if(!design||!design.imagePath)return;
  designPhotoPreviewTargetId=String(designId);
- let url=getCachedDesignSignedUrl(design.imagePath);
- if(!url&&sb){
-  try{
-   const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrl(design.imagePath,3600);
-   if(!error&&data&&data.signedUrl){
-    url=data.signedUrl;
-    designSignedUrlCache.set(design.imagePath,{url,exp:Date.now()+50*60*1000});
-   }
-  }catch(err){}
+ 
+ // THUMBNAIL SYSTEM: Use thumbnail ONLY for hover preview, never fall back to original
+ let url='';
+ if(design.thumbnailPath){
+  url=getCachedThumbnailSignedUrl(design.thumbnailPath);
+  if(!url&&sb){
+   try{
+    const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrl(design.thumbnailPath,3600);
+    if(!error&&data&&data.signedUrl){
+     url=data.signedUrl;
+     thumbnailSignedUrlCache.set(design.thumbnailPath,{url,expiresAt:Date.now()+50*60*1000});
+    }
+   }catch(err){}
+  }
  }
+ 
  if(!url||designPhotoPreviewTargetId!==String(designId))return;
  img.src=url;
  cap.textContent=design.designNumber||'';
@@ -6187,18 +6866,20 @@ async function openDesignPhotoModal(designId){
  designPhotoZoom=1;
  applyDesignPhotoZoom();
  img.style.display='none';
- statusEl.textContent='Loading photo…';
+ statusEl.textContent='Loading full-resolution photo…';
  statusEl.style.display='block';
  modal.classList.add('open');
  pushOverlayState('design-photo');
  document.body.style.overflow='hidden';
- let url=getCachedDesignSignedUrl(design.imagePath);
+ 
+ // THUMBNAIL SYSTEM: Request ORIGINAL image URL for modal (not thumbnail)
+ let url=getCachedOriginalSignedUrl(design.imagePath);
  if(!url&&sb){
   try{
    const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrl(design.imagePath,3600);
    if(!error&&data&&data.signedUrl){
     url=data.signedUrl;
-    designSignedUrlCache.set(design.imagePath,{url,exp:Date.now()+50*60*1000});
+    originalSignedUrlCache.set(design.imagePath,{url,expiresAt:Date.now()+50*60*1000});
    }
   }catch(err){console.warn('Sign design photo failed:',err)}
  }
@@ -6248,38 +6929,14 @@ function designPriceCell(v){
  return (v===null||v===undefined||!Number.isFinite(Number(v)))?'—':money(Number(v));
 }
 function getCachedDesignSignedUrl(imagePath){
- if(!imagePath)return null;
- const hit=designSignedUrlCache.get(imagePath);
- if(hit&&hit.exp>Date.now())return hit.url;
- return null;
+ // DEPRECATED: Use getCachedThumbnailSignedUrl or getCachedOriginalSignedUrl instead
+ // This function is kept for backward compatibility and delegates to getCachedOriginalSignedUrl
+ return getCachedOriginalSignedUrl(imagePath);
 }
 async function ensureDesignSignedUrls(paths){
- if(!sb||designSignInFlight)return;
- const unique=[...new Set((paths||[]).filter(p=>p&&!getCachedDesignSignedUrl(p)))];
- if(!unique.length)return;
- designSignInFlight=true;
- try{
-  const client=sb;
-  const {data,error}=await client.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrls(unique,3600);
-  if(!error&&Array.isArray(data)){
-   const exp=Date.now()+50*60*1000;
-   data.forEach(item=>{
-    if(item&&item.path&&item.signedUrl&&!item.error){
-     designSignedUrlCache.set(item.path,{url:item.signedUrl,exp});
-    }
-   });
-   if(sb===client&&currentPage==='designs')renderDesigns();
-   if(sb===client&&currentPage==='dashboard')updateQuickPrices();
-   const editId=document.getElementById('designEditId')?.value||'';
-   if(sb===client&&editId&&designEditingPrevImage&&!designPendingFile&&!designClearImage){
-    updateDesignImagePreviewUI();
-   }
-  }
- }catch(err){
-  console.warn('Design image signing failed:',err);
- }finally{
-  designSignInFlight=false;
- }
+ // DEPRECATED: Use ensureThumbnailSignedUrls or ensureOriginalSignedUrls instead
+ // This function is kept for backward compatibility and delegates to ensureOriginalSignedUrls
+ return ensureOriginalSignedUrls(paths);
 }
 function updateDesignImagePreviewUI(){
  const wrap=document.getElementById('designImagePreviewWrap');
@@ -6303,15 +6960,23 @@ function updateDesignImagePreviewUI(){
   lblEl.textContent='Replace Image';
   const baseName=designEditingPrevImage.split('/').pop()||'Saved photo';
   nameEl.textContent=baseName;
-  const cached=getCachedDesignSignedUrl(designEditingPrevImage);
-  if(cached){
-   img.src=cached;
-   img.style.display='block';
-   hintEl.textContent='Current saved outfit image';
+  // THUMBNAIL SYSTEM: Try to find thumbnail path for preview
+  const design=designNumbers.find(d=>d.id===editId);
+  if(design&&design.thumbnailPath){
+   const cached=getCachedThumbnailSignedUrl(design.thumbnailPath);
+   if(cached){
+    img.src=cached;
+    img.style.display='block';
+    hintEl.textContent='Current saved outfit thumbnail';
+   }else{
+    img.style.display='none';
+    hintEl.textContent='Loading thumbnail…';
+    ensureThumbnailSignedUrls([design.thumbnailPath]);
+   }
   }else{
+   // No thumbnail available - show placeholder
    img.style.display='none';
-   hintEl.textContent='Loading current saved image…';
-   ensureDesignSignedUrls([designEditingPrevImage]);
+   hintEl.innerHTML='<span class="material-symbols-outlined" style="color:var(--amber)">schedule</span> Thumbnail pending';
   }
   wrap.classList.add('show');
   return;
@@ -6384,12 +7049,13 @@ function renderDesigns(){
    :'<span class="muted">—</span>';
   let photoHTML='<span class="muted">—</span>';
   if(d.imagePath){
-   if(!getCachedDesignSignedUrl(d.imagePath))missingPaths.push(d.imagePath);
+   // THUMBNAIL SYSTEM: Check thumbnail availability for hover preview
+   if(d.thumbnailPath&&!getCachedThumbnailSignedUrl(d.thumbnailPath))missingPaths.push(d.thumbnailPath);
    photoHTML=`<button type="button" class="btn light small design-photo-btn" onclick="openDesignPhotoModal('${esc(d.id)}')" onmouseenter="showDesignPhotoPreview(this,'${esc(d.id)}')" onmouseleave="hideDesignPhotoPreview()" onfocus="showDesignPhotoPreview(this,'${esc(d.id)}')" onblur="hideDesignPhotoPreview()"><span class="material-symbols-outlined" aria-hidden="true">image</span>Photo</button>`;
   }
   return `<tr><td>${esc(catLabel)}</td><td class="mono" style="color:var(--gold-dark);font-weight:600">${esc(d.designNumber)}</td><td class="num-col mono">${esc(designPriceCell(d.rentPrice))}</td><td class="num-col mono">${esc(designPriceCell(d.buyPrice))}</td><td>${noteHTML}</td><td>${photoHTML}</td><td>${esc(d.createdBy||'—')}</td><td class="mono muted">${esc(created)}</td><td class="num-col design-row-actions no-print"><button type="button" class="btn light small" onclick="editDesignNumber('${esc(d.id)}')">Edit</button><button type="button" class="btn danger small" onclick="deleteDesignNumber('${esc(d.id)}')">Delete</button></td></tr>`;
  }).join('');
- if(missingPaths.length)ensureDesignSignedUrls(missingPaths);
+ if(missingPaths.length)ensureThumbnailSignedUrls(missingPaths);
 }
 function editDesignNumber(id){
  const design=designNumbers.find(d=>d.id===String(id));
@@ -6480,19 +7146,52 @@ async function submitDesignNumber(e){
  const origHTML=btn?btn.innerHTML:'';
  if(btn){btn.disabled=true;btn.textContent=isEdit?'Saving…':'Adding…'}
  let uploadedPath=null;
+ let uploadedThumbPath=null;
  let succeeded=false;
  try{
   if(designPendingFile){
+   // Generate unique paths for original and thumbnail
    const ext=DESIGN_IMAGE_MIME_EXT[designPendingFile.type];
    const uniqueId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('d-'+Date.now()+'-'+Math.random().toString(36).slice(2,10));
    uploadedPath=`${cat}/${uniqueId.toLowerCase()}.${ext}`;
+   uploadedThumbPath=`thumbnails/${cat}/${uniqueId.toLowerCase()}_thumb.webp`;
+   
+   // Update button text to show thumbnail generation
+   if(btn)btn.textContent=isEdit?'Generating thumbnail…':'Generating thumbnail…';
+   
+   // Generate thumbnail
+   let thumbnailBlob=null;
+   try{
+    const thumbResult=await generateThumbnail(designPendingFile);
+    thumbnailBlob=thumbResult.blob;
+    console.log(`Thumbnail generated: ${thumbResult.width}x${thumbResult.height}, ${Math.round(thumbResult.blob.size/1024)}KB`);
+   }catch(thumbErr){
+    console.warn('Thumbnail generation failed, uploading original only:',thumbErr);
+    uploadedThumbPath=null;
+   }
+   
+   // Upload original image
+   if(btn)btn.textContent=isEdit?'Uploading image…':'Uploading image…';
    const {error:upErr}=await sb.storage.from(DESIGN_IMAGE_BUCKET).upload(uploadedPath,designPendingFile,{contentType:designPendingFile.type,upsert:false});
    if(upErr){
     console.error('Design image upload failed:',upErr);
     showToast('Image upload failed: '+(upErr.message||'storage error'));
     return;
    }
+   
+   // Upload thumbnail (if generated)
+   if(thumbnailBlob&&uploadedThumbPath){
+    if(btn)btn.textContent=isEdit?'Uploading thumbnail…':'Uploading thumbnail…';
+    const {error:thumbUpErr}=await sb.storage.from(DESIGN_IMAGE_BUCKET).upload(uploadedThumbPath,thumbnailBlob,{contentType:THUMBNAIL_FORMAT,upsert:false});
+    if(thumbUpErr){
+     console.warn('Thumbnail upload failed, continuing with original only:',thumbUpErr);
+     uploadedThumbPath=null;
+    }
+   }
   }
+  
+  // Save to database
+  if(btn)btn.textContent=isEdit?'Saving…':'Saving…';
   const res=isEdit
    ?await rpcWithCrmPin(sb,crmPin,'safe_update_design',{
      p_design_id:editId,
@@ -6501,6 +7200,7 @@ async function submitDesignNumber(e){
      p_rent_price:rentParsed.value,
      p_buy_price:buyParsed.value,
      p_image_path:uploadedPath,
+     p_thumbnail_path:uploadedThumbPath,
      p_clear_image:Boolean(designClearImage&&!uploadedPath),
      p_note:noteVal||null,
      p_staff:staff,
@@ -6512,20 +7212,29 @@ async function submitDesignNumber(e){
      p_rent_price:rentParsed.value,
      p_buy_price:buyParsed.value,
      p_image_path:uploadedPath,
+     p_thumbnail_path:uploadedThumbPath,
      p_note:noteVal||null,
      p_staff:staff
     });
   if(res.error){
+   // Clean up uploaded files on error
    if(uploadedPath){
     const rb=await deleteDesignStorageImage(uploadedPath);
     if(!rb.ok)console.warn('Orphan image cleanup failed:',uploadedPath,rb.error);
+   }
+   if(uploadedThumbPath){
+    const rbThumb=await deleteDesignStorageImage(uploadedThumbPath);
+    if(!rbThumb.ok)console.warn('Orphan thumbnail cleanup failed:',uploadedThumbPath,rbThumb.error);
    }
    const msg=res.error.message||'cloud error';
    if(res.error.code==='23505'){showToast('This design number already exists in this category.')}
    else{console.error('Save design failed:',res.error);showToast('Failed to save design: '+msg)}
    return;
   }
+  
+  // Clean up old files if editing
   const prevPath=isEdit&&res.data&&res.data.previous_image_path?String(res.data.previous_image_path):'';
+  const prevThumbPath=isEdit&&res.data&&res.data.previous_thumbnail_path?String(res.data.previous_thumbnail_path):'';
   let oldCleanupWarn=null;
   if(prevPath&&prevPath!==uploadedPath){
    const rmOld=await deleteDesignStorageImage(prevPath);
@@ -6537,6 +7246,16 @@ async function submitDesignNumber(e){
     recordFailedDesignImageCleanup(prevPath,`${DESIGN_CATEGORY_LABELS[cat]||cat} ${num} (previous image)`,rmOld.error);
    }
   }
+  if(prevThumbPath&&prevThumbPath!==uploadedThumbPath){
+   const rmOldThumb=await deleteDesignStorageImage(prevThumbPath);
+   if(!rmOldThumb.ok){
+    console.warn('Old thumbnail cleanup warning:',prevThumbPath,rmOldThumb.error);
+    recordFailedDesignImageCleanup(prevThumbPath,`${DESIGN_CATEGORY_LABELS[cat]||cat} ${num} (previous thumbnail)`,rmOldThumb.error);
+   }else{
+    clearFailedDesignImageCleanup(prevThumbPath);
+   }
+  }
+  
   succeeded=true;
   resetDesignForm();
   await syncFromCloud(true,true);
@@ -6548,9 +7267,14 @@ async function submitDesignNumber(e){
    showToast(isEdit?'Design updated.':'Design added.');
   }
  }catch(err){
+  // Clean up uploaded files on error
   if(uploadedPath){
    const rb=await deleteDesignStorageImage(uploadedPath);
    if(!rb.ok)console.warn('Orphan image cleanup failed:',uploadedPath,rb.error);
+  }
+  if(uploadedThumbPath){
+   const rbThumb=await deleteDesignStorageImage(uploadedThumbPath);
+   if(!rbThumb.ok)console.warn('Orphan thumbnail cleanup failed:',uploadedThumbPath,rbThumb.error);
   }
   console.error('Save design failed:',err);
   showToast('Failed to save design.');
@@ -6584,10 +7308,184 @@ const designSearchEl=document.getElementById('designSearch');
 if(designSearchEl)designSearchEl.addEventListener('input',renderDesigns);
 const quickDesignInputEl=document.getElementById('quickDesignInput');
 if(quickDesignInputEl){
- quickDesignInputEl.addEventListener('input',updateQuickPrices);
+  quickDesignInputEl.addEventListener('input',updateQuickPrices);
  quickDesignInputEl.addEventListener('change',updateQuickPrices);
- quickDesignInputEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();quickCheck()}});
+ quickDesignInputEl.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+   const m=quickDesignInputEl.parentElement?.querySelector('.design-dd-menu.open .design-dd-opt.active');
+   if(m){e.preventDefault();m.click();return;}
+   e.preventDefault();quickCheck();
+  }
+ });
 }
+(function initBoundedDesignDropdowns(){
+ let activeMenu=null;
+ function closeActiveMenu(){
+  if(!activeMenu)return;
+  activeMenu.classList.remove('open');
+  activeMenu=null;
+ }
+ function attachMenu(el,getItems,onPick,opts={}){
+  if(!el||el.dataset.ddBound)return;
+  el.dataset.ddBound='1';
+  const host=el.closest('.field')||el.parentElement;
+  if(!host)return;
+  host.classList.add('design-dd-host');
+  if(opts.stripList)el.removeAttribute('list');
+  const wrap=document.createElement('div');
+  wrap.className='design-dd-wrap';
+  if(el.style.display==='none')wrap.style.display='none';
+  el.parentNode.insertBefore(wrap,el);
+  wrap.appendChild(el);
+  const toggleBtn=document.createElement('button');
+  toggleBtn.type='button';
+  toggleBtn.tabIndex=-1;
+  toggleBtn.className='design-dd-toggle';
+  toggleBtn.setAttribute('aria-label','Show design list');
+  toggleBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>';
+  toggleBtn.disabled=!!el.disabled;
+  let syncClear=()=>{};
+  if(opts.clearId){
+   wrap.classList.add('has-clear');
+   const clearBtn=document.createElement('button');
+   clearBtn.type='button';
+   clearBtn.id=opts.clearId;
+   clearBtn.tabIndex=-1;
+   clearBtn.className='design-dd-clear';
+   clearBtn.setAttribute('aria-label','Clear design number');
+   clearBtn.title='Clear';
+   clearBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">close</span>';
+   wrap.appendChild(clearBtn);
+   syncClear=()=>wrap.classList.toggle('is-filled',String(el.value||'').trim().length>0);
+   syncClear();
+   clearBtn.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation();});
+   clearBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    closeActiveMenu();
+    if(typeof opts.onClear==='function')opts.onClear();
+    else{el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));}
+    syncClear();
+   });
+  }
+  wrap.appendChild(toggleBtn);
+  const menu=document.createElement('div');
+  menu.className='design-dd-menu';
+  menu.setAttribute('role','listbox');
+  wrap.appendChild(menu);
+  let activeIdx=-1;
+  function renderMenu(filterText){
+   const items=getItems(filterText||'');
+   activeIdx=-1;
+   if(!items.length){
+    menu.innerHTML='<div class="design-dd-empty">No matching designs</div>';
+    return [];
+   }
+   const curVal=String(el.value||'');
+   menu.innerHTML=items.map((it,i)=>{
+    const sel=curVal&&it.value===curVal?' selected':'';
+    return `<button type="button" class="design-dd-opt${sel}" role="option" data-idx="${i}" data-val="${esc(it.value)}">${esc(it.label)}</button>`;
+   }).join('');
+   return items;
+  }
+  function openMenu(filterText){
+   if(el.disabled)return;
+   if(activeMenu&&activeMenu!==menu)closeActiveMenu();
+   renderMenu(filterText);
+   menu.classList.add('open');
+   activeMenu=menu;
+   const selOpt=menu.querySelector('.design-dd-opt.selected');
+   if(selOpt)try{selOpt.scrollIntoView({block:'nearest'})}catch(_){}
+  }
+  function setActive(idx){
+   const btns=[...menu.querySelectorAll('.design-dd-opt')];
+   if(!btns.length)return;
+   activeIdx=((idx%btns.length)+btns.length)%btns.length;
+   btns.forEach((b,i)=>b.classList.toggle('active',i===activeIdx));
+   try{btns[activeIdx].scrollIntoView({block:'nearest'})}catch(_){}
+  }
+  menu.addEventListener('mousedown',e=>{
+   e.preventDefault();
+   const btn=e.target.closest('.design-dd-opt');
+   if(!btn)return;
+   onPick(btn.dataset.val);
+   closeActiveMenu();
+  });
+  menu.addEventListener('click',e=>{
+   const btn=e.target.closest('.design-dd-opt');
+   if(!btn)return;
+   onPick(btn.dataset.val);
+   closeActiveMenu();
+  });
+  let skipFocusOpen=false;
+  toggleBtn.addEventListener('mousedown',e=>e.preventDefault());
+  toggleBtn.addEventListener('click',()=>{
+   if(el.disabled)return;
+   if(menu.classList.contains('open')){closeActiveMenu();return;}
+   skipFocusOpen=true;
+   el.focus();
+   skipFocusOpen=false;
+   openMenu('');
+  });
+  el.addEventListener('focus',()=>{if(!skipFocusOpen)openMenu(opts.filterOnInput?el.value:'');});
+  el.addEventListener('input',()=>{syncClear();openMenu(el.value);});
+  el.addEventListener('change',syncClear);
+  el.addEventListener('keydown',e=>{
+   if(!menu.classList.contains('open')){
+    if(e.key==='ArrowDown'){e.preventDefault();openMenu(el.value);setActive(0);}
+    return;
+   }
+   if(e.key==='ArrowDown'){e.preventDefault();setActive(activeIdx+1);}
+   else if(e.key==='ArrowUp'){e.preventDefault();setActive(activeIdx-1);}
+   else if(e.key==='Escape'){e.stopPropagation();closeActiveMenu();}
+   else if(e.key==='Enter'&&activeIdx>=0){
+    const act=menu.querySelector('.design-dd-opt.active');
+    if(act){e.preventDefault();e.stopImmediatePropagation();onPick(act.dataset.val);closeActiveMenu();}
+   }
+  });
+  el.addEventListener('blur',()=>setTimeout(()=>{if(activeMenu===menu&&document.activeElement!==el)closeActiveMenu();},120));
+ }
+ function bindAllDesignDropdowns(){
+  const qInp=document.getElementById('quickDesignInput');
+  attachMenu(qInp,q=>{
+   const list=document.getElementById('quickDesignList');
+   const opts=list?[...list.querySelectorAll('option')].map(o=>o.value):[];
+   const clean=String(q||'').trim().toLowerCase();
+   return opts.filter(v=>!clean||v.toLowerCase().includes(clean)).map(v=>({value:v,label:v}));
+  },val=>{
+   qInp.value=val;
+   qInp.dispatchEvent(new Event('input',{bubbles:true}));
+   qInp.dispatchEvent(new Event('change',{bubbles:true}));
+  },{stripList:true,filterOnInput:true,clearId:'quickDesignClear',onClear:resetQuickAvailabilityCheck});
+  ['check','booking'].forEach(prefix=>{
+   const sel=document.getElementById(prefix+'DesignSelect');
+   attachMenu(sel,q=>{
+    const list=document.getElementById(prefix+'DesignSelectList');
+    const opts=list?[...list.querySelectorAll('option')].map(o=>o.value):[];
+    const clean=String(q||'').trim().toLowerCase();
+    return opts.filter(v=>!clean||v.toLowerCase().includes(clean)).map(v=>({value:v,label:v}));
+   },val=>{
+    sel.value=val;
+    sel.dispatchEvent(new Event('input',{bubbles:true}));
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+   },{stripList:true,filterOnInput:true,clearId:prefix==='check'?'checkDesignClear':undefined,onClear:prefix==='check'?()=>{sel.value='';sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));}:undefined});
+   const oth=document.getElementById(prefix+'DesignOther');
+   attachMenu(oth,q=>{
+    const list=document.getElementById(prefix+'DesignOtherList');
+    const opts=list?[...list.querySelectorAll('option')].map(o=>o.value):[];
+    const clean=String(q||'').trim().toLowerCase();
+    return opts.filter(v=>!clean||v.toLowerCase().includes(clean)).map(v=>({value:v,label:v}));
+   },val=>{
+    oth.value=val;
+    oth.dispatchEvent(new Event('input',{bubbles:true}));
+    oth.dispatchEvent(new Event('change',{bubbles:true}));
+   },{stripList:true,filterOnInput:true,clearId:prefix==='check'?'checkDesignOtherClear':undefined,onClear:prefix==='check'?()=>{oth.value='';oth.dispatchEvent(new Event('input',{bubbles:true}));oth.dispatchEvent(new Event('change',{bubbles:true}));}:undefined});
+  });
+ }
+ document.addEventListener('click',e=>{
+  if(activeMenu&&!e.target.closest('.design-dd-host'))closeActiveMenu();
+ });
+ bindAllDesignDropdowns();
+})();
 const quickImgBtnEl=document.getElementById('quickImgBtn');
 if(quickImgBtnEl)quickImgBtnEl.addEventListener('click',()=>{const did=quickImgBtnEl.dataset.designId;if(did)openDesignPhotoModal(did)});
 const trashStorageAlertEl=document.getElementById('trashStorageAlert');
@@ -6602,6 +7500,251 @@ if(designPhotoModalEl)designPhotoModalEl.addEventListener('click',e=>{if(e.targe
 document.addEventListener('click',e=>{if(!e.target.closest('.design-note-trigger'))hideDesignNotePopover()});
 window.addEventListener('scroll',hideDesignNotePopover,{passive:true,capture:true});
 window.addEventListener('scroll',hideDesignPhotoPreview,{passive:true,capture:true});
+// === Design Gallery ===
+let currentGalleryCategory='saree';
+let gallerySearchQuery='';
+
+function renderDesignGallery(){
+ const cat=currentGalleryCategory;
+ const q=gallerySearchQuery.toLowerCase();
+ 
+ // Filter designs by category and search
+ const filtered=designNumbers.filter(d=>{
+  if(d.category!==cat)return false;
+  if(q&&!d.designNumber.toLowerCase().includes(q))return false;
+  return true;
+ });
+ 
+ const grid=document.getElementById('galleryGrid');
+ if(!grid)return;
+ 
+ // Update category counts
+ updateGalleryCategoryCounts();
+ 
+ if(!designsLoaded){
+  grid.innerHTML='<div class="gallery-empty" style="grid-column:1/-1"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span><div>Loading designs...</div></div>';
+  return;
+ }
+ 
+ if(designsStatusMsg){
+  grid.innerHTML=`<div class="gallery-empty" style="grid-column:1/-1"><span class="material-symbols-outlined" aria-hidden="true">warning</span><div>${esc(designsStatusMsg)}</div></div>`;
+  return;
+ }
+ 
+ if(!filtered.length){
+  const msg=q?`No designs match "${esc(q)}" in ${esc(DESIGN_CATEGORY_LABELS[cat]||cat)}.`:`No designs in ${esc(DESIGN_CATEGORY_LABELS[cat]||cat)} yet.`;
+  grid.innerHTML=`<div class="gallery-empty" style="grid-column:1/-1"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span><div>${msg}</div></div>`;
+  return;
+ }
+ 
+ const missingThumbPaths=[];
+ const firstRowLimit=5; // Prioritize first row (desktop has 5 columns)
+ 
+ grid.innerHTML=filtered.map((d,idx)=>{
+  const rentStr=d.rentPrice!==null&&d.rentPrice!==undefined?`₹${Number(d.rentPrice).toLocaleString('en-IN')}`:'-';
+  const buyStr=d.buyPrice!==null&&d.buyPrice!==undefined?`₹${Number(d.buyPrice).toLocaleString('en-IN')}`:'-';
+  
+  let imgHtml='';
+  // THUMBNAIL SYSTEM: ONLY use thumbnails for preview, NEVER fall back to original
+  if(d.thumbnailPath){
+   const url=getCachedThumbnailSignedUrl(d.thumbnailPath);
+   if(url){
+    // Thumbnail URL available - display it
+    const loadingAttr=idx<firstRowLimit?'eager':'lazy';
+    imgHtml=`<img src="${esc(url)}" alt="Design ${esc(d.designNumber)}" loading="${loadingAttr}" decoding="async" onerror="this.parentElement.innerHTML='<div class=\\'gallery-img-error\\'><span class=\\'material-symbols-outlined\\' aria-hidden=\\'true\\'>broken_image</span><div>Failed to load</div></div>'" onload="this.style.opacity='1'" style="opacity:0;transition:opacity 0.3s">`;
+   }else{
+    // Thumbnail not signed yet - show loading placeholder
+    missingThumbPaths.push(d.thumbnailPath);
+    imgHtml=`<div class="gallery-img-placeholder" data-design-id="${esc(d.id)}"><span class="material-symbols-outlined" aria-hidden="true">image</span><div class="gallery-img-loading">Loading...</div></div>`;
+   }
+  }else if(d.imagePath){
+   // Design has image but no thumbnail - show backfill required
+   imgHtml=`<div class="gallery-img-placeholder gallery-img-pending" data-design-id="${esc(d.id)}"><span class="material-symbols-outlined" aria-hidden="true">schedule</span><div class="gallery-img-pending-text">Thumbnail pending</div></div>`;
+  }else{
+   // No image at all
+   imgHtml='<div class="gallery-img-placeholder"><span class="material-symbols-outlined" aria-hidden="true">image_not_supported</span><div>No image</div></div>';
+  }
+  
+  return `<div class="gallery-card" data-design-id="${esc(d.id)}">
+   <div class="gallery-img-wrap" onclick="openGalleryLightbox('${esc(d.id)}')">${imgHtml}</div>
+   <div class="gallery-card-body">
+    <div class="gallery-design-num">${esc(d.designNumber)}</div>
+    <div class="gallery-prices">
+     <div><span>Rent:</span><strong>${esc(rentStr)}</strong></div>
+     <div><span>Buy:</span><strong>${esc(buyStr)}</strong></div>
+    </div>
+   </div>
+  </div>`;
+ }).join('');
+ 
+ // Request missing thumbnail signed URLs
+ if(missingThumbPaths.length){
+  ensureThumbnailSignedUrls(missingThumbPaths);
+ }
+}
+
+function updateGalleryCategoryCounts(){
+ const counts={saree:0,choli:0,navratri:0,other:0};
+ designNumbers.forEach(d=>{
+  if(counts.hasOwnProperty(d.category))counts[d.category]++;
+ });
+ 
+ const badges={
+  saree:document.getElementById('gallerySareeBadge'),
+  choli:document.getElementById('galleryCholiBadge'),
+  navratri:document.getElementById('galleryNavratriBadge'),
+  other:document.getElementById('galleryOtherBadge')
+ };
+ 
+ Object.keys(badges).forEach(cat=>{
+  if(badges[cat])badges[cat].textContent=String(counts[cat]||0);
+ });
+}
+
+function selectGalleryCategory(category){
+ currentGalleryCategory=category;
+ 
+ // Update active tab
+ document.querySelectorAll('#galleryTabs .gallery-tab').forEach(tab=>{
+  if(tab.dataset.category===category){
+   tab.classList.add('active');
+  }else{
+   tab.classList.remove('active');
+  }
+ });
+ 
+ renderDesignGallery();
+}
+
+let currentLightboxDesignId=null;
+
+async function openGalleryLightbox(designId){
+ const design=designNumbers.find(d=>d.id===String(designId));
+ if(!design||!design.imagePath)return;
+ 
+ const lightbox=document.getElementById('galleryLightbox');
+ const img=document.getElementById('lightboxImg');
+ const container=document.getElementById('lightboxContainer');
+ if(!lightbox||!img||!container)return;
+ 
+ currentLightboxDesignId=designId;
+ 
+ // Open lightbox immediately with loading state
+ lightbox.classList.add('open');
+ document.body.style.overflow='hidden';
+ pushOverlayState('gallery-lightbox');
+ 
+ // THUMBNAIL SYSTEM: Request ORIGINAL image URL (not thumbnail) for lightbox
+ let url=getCachedOriginalSignedUrl(design.imagePath);
+ 
+ if(!url){
+  // Show loading state
+  img.style.display='none';
+  container.innerHTML='<div class="lightbox-loading"><span class="material-symbols-outlined" aria-hidden="true">image</span><div>Loading full-resolution image...</div></div>';
+  
+  // Request signed URL for ORIGINAL image
+  await ensureOriginalSignedUrls([design.imagePath]);
+  
+  // Check if lightbox is still open and showing the same design
+  if(currentLightboxDesignId!==designId||!lightbox.classList.contains('open')){
+   return; // User closed lightbox or selected different design
+  }
+  
+  // Get URL again after signing
+  url=getCachedOriginalSignedUrl(design.imagePath);
+  
+  if(!url){
+   // Failed to get URL
+   container.innerHTML='<div class="lightbox-error"><span class="material-symbols-outlined" aria-hidden="true">broken_image</span><div>Failed to load image</div><button type="button" class="btn light" onclick="closeGalleryLightbox(true)">Close</button></div>';
+   return;
+  }
+ }
+ 
+ // Remove loading state if present
+ const loadingEl=container.querySelector('.lightbox-loading, .lightbox-error');
+ if(loadingEl){
+  loadingEl.remove();
+ }
+ 
+ // Set image
+ img.src=url;
+ img.alt=`Design ${design.designNumber} - ${DESIGN_CATEGORY_LABELS[design.category]||design.category}`;
+ img.style.display='block';
+ 
+ // Handle image load errors
+ img.onerror=()=>{
+  if(currentLightboxDesignId===designId){
+   img.style.display='none';
+   container.innerHTML='<div class="lightbox-error"><span class="material-symbols-outlined" aria-hidden="true">broken_image</span><div>Failed to load image</div><button type="button" class="btn light" onclick="closeGalleryLightbox(true)">Close</button></div>';
+  }
+ };
+}
+
+function closeGalleryLightbox(syncHistory=true){
+ const lightbox=document.getElementById('galleryLightbox');
+ if(!lightbox)return;
+ 
+ const wasOpen=lightbox.classList.contains('open');
+ lightbox.classList.remove('open');
+ document.body.style.overflow='';
+ 
+ currentLightboxDesignId=null;
+ 
+ const img=document.getElementById('lightboxImg');
+ const container=document.getElementById('lightboxContainer');
+ 
+ if(img){
+  setTimeout(()=>{
+   img.src='';
+   img.alt='';
+   img.onerror=null;
+   img.style.display='block';
+  },300);
+ }
+ 
+ // Clean up loading/error states
+ if(container){
+  setTimeout(()=>{
+   const tempEl=container.querySelector('.lightbox-loading, .lightbox-error');
+   if(tempEl)tempEl.remove();
+  },300);
+ }
+ 
+ if(syncHistory&&wasOpen)popOverlayState('gallery-lightbox');
+}
+
+// Gallery tab click handlers
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('#galleryTabs .gallery-tab');
+ if(tab&&tab.dataset.category){
+  selectGalleryCategory(tab.dataset.category);
+ }
+});
+
+// Gallery search
+const gallerySearchInput=document.getElementById('gallerySearch');
+if(gallerySearchInput){
+ gallerySearchInput.addEventListener('input',e=>{
+  gallerySearchQuery=(e.target.value||'').trim();
+  renderDesignGallery();
+ });
+}
+
+// Lightbox close handlers
+const lightboxCloseBtn=document.getElementById('lightboxCloseBtn');
+if(lightboxCloseBtn){
+ lightboxCloseBtn.addEventListener('click',()=>closeGalleryLightbox(true));
+}
+
+const galleryLightbox=document.getElementById('galleryLightbox');
+if(galleryLightbox){
+ galleryLightbox.addEventListener('click',e=>{
+  if(e.target===galleryLightbox||e.target.id==='lightboxContainer'){
+   closeGalleryLightbox(true);
+  }
+ });
+}
+
 // === End Design Management ===
 
 // === Work Reminders (Shared Supabase source for Dashboard Today's Work & Booking Entry) ===
