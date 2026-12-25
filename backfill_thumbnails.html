@@ -133,8 +133,8 @@ input:focus,select:focus{outline:2px solid #C5A15A;border-color:#C5A15A}
    <input type="url" id="supabaseUrl" placeholder="https://your-project.supabase.co" value="https://sincdpbfmckrbsenezmh.supabase.co">
   </div>
   <div class="form-group">
-   <label for="supabaseAnonKey">Supabase Anon Key</label>
-   <input type="text" id="supabaseAnonKey" placeholder="eyJhbGciOiJI...">
+   <label for="supabaseAnonKey">Supabase Publishable Key</label>
+   <input type="text" id="supabaseAnonKey" placeholder="sb_publishable_... or eyJhbGciOiJI...">
   </div>
   <div class="form-group">
    <label for="crmPin">CRM PIN</label>
@@ -436,6 +436,29 @@ window.startBackfill=async function(){
    global:{headers:{'x-crm-pin':crmPin}},
    auth:{persistSession:false,autoRefreshToken:false}
   });
+  
+  // Test connection first
+  log('Testing connection...','info');
+  const {count:testCount,error:testError}=await sb
+   .from('design_numbers')
+   .select('*',{count:'exact',head:true});
+  
+  if(testError){
+   // Distinguish error types
+   if(testError.message.includes('Invalid API key')||testError.message.includes('invalid claim')){
+    throw new Error(`Invalid API Key: The provided key is not valid. Please check your Supabase Dashboard → Settings → API.`);
+   }else if(testError.message.includes('JWT')||testError.message.includes('token')){
+    throw new Error(`Authentication Error: ${testError.message}. Verify your API key format.`);
+   }else if(testError.message.includes('policy')||testError.message.includes('permission')||testError.code==='PGRST301'){
+    throw new Error(`RLS Permission Denied: ${testError.message}. The CRM PIN may be incorrect.`);
+   }else if(testError.message.includes('network')||testError.message.includes('fetch')){
+    throw new Error(`Network Error: Cannot reach Supabase. Check connection and project URL.`);
+   }else{
+    throw new Error(`Query Error: ${testError.message} (Code: ${testError.code||'unknown'})`);
+   }
+  }
+  
+  log(`✓ Connected successfully (${testCount||0} total records)`,'info');
   
   log('Fetching designs without thumbnails...','info');
   
