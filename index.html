@@ -2225,7 +2225,7 @@ let remHistoryFilter='pending';
 let auditLogState={rows:[],total:0,offset:0,limit:25,module:'',loading:false};
 const BOOKING_SELECT_COLS='id,customer,mobile,design,book_date,return_date,price,original_price,discount_type,discount_value,discount_amount,advance,gpay_paid,cash_paid,payment_method,payment_log,deposit,deposit_refunded,deposit_method,deposit_returned,deposit_returned_at,created_by,updated_by,note,returned,returned_at,actual_return_date,deleted_at,deleted_by,deletion_reason,created_at,updated_at';
 const EXPENSE_SELECT_COLS='id,title,category,amount,payment_method,exp_date,note,created_by,updated_by,deleted_at,deleted_by,deletion_reason,created_at,updated_at';
-const DESIGN_SELECT_COLS='id,category,design_number,rent_price,buy_price,image_path,note,created_by,updated_by,updated_at,deleted_at,deleted_by,deletion_reason,created_at';
+const DESIGN_SELECT_COLS='id,category,design_number,rent_price,buy_price,image_path,thumbnail_path,note,created_by,updated_by,updated_at,deleted_at,deleted_by,deletion_reason,created_at';
 const REMINDER_SELECT_COLS='id,booking_id,reminder_date,note,status,created_by,updated_by,completed_by,completed_at,created_at,updated_at';
 const APP_SETTINGS_SELECT_COLS='key,value_json,updated_by,updated_at';
 function applyAppSettings(){

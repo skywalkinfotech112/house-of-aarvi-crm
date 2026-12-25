@@ -162,11 +162,11 @@ window.runDiagnostic = async function() {
   
   log(`✓ Connected successfully (${testCount || 0} total records)`, 'info');
   
-  // Query all design records
+  // Query all design records (match CRM's column list for compatibility)
   log('Querying design_numbers table...', 'info');
   const { data: allDesigns, error: allError } = await sb
    .from('design_numbers')
-   .select('id,category,design_number,image_path,thumbnail_path,deleted_at')
+   .select('id,category,design_number,rent_price,buy_price,image_path,thumbnail_path,note,created_by,updated_by,updated_at,deleted_at,deleted_by,deletion_reason,created_at')
    .order('category', { ascending: true })
    .order('design_number', { ascending: true });
   
