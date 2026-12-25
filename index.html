@@ -162,7 +162,7 @@ h1,h2,h3{hyphens:none;color:var(--ink)}
 .avatar{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--obsidian);display:grid;place-items:center;font-weight:700;font-size:13px}
 
 /* Mobile Horizontal Pill Navigation Strip (from updated Stitch code.html) */
-.mobile-nav-strip{display:none;border-top:1px solid rgba(197,161,90,.25);background:rgba(49,48,47,.9);padding:6px 12px;scroll-padding-inline:12px;align-items:center;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mobile-nav-strip{display:none;border-top:1px solid rgba(197,161,90,.25);background:rgba(49,48,47,.9);padding:6px 12px;scroll-padding-inline:12px;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .mobile-nav-strip::-webkit-scrollbar{display:none}
 .mstrip-pill{border:0;background:transparent;color:var(--obsidian-on-container);padding:5px 10px;border-radius:var(--r-sm);font-size:12px;font-weight:700;letter-spacing:.3px;white-space:nowrap;flex:0 0 auto;transition:background var(--t-state),color var(--t-state),box-shadow var(--t-state)}
 .mstrip-pill:hover{background:var(--obsidian);color:#FFFFFF}
@@ -1011,15 +1011,15 @@ body.locked .login-screen{display:flex}
   </div>
   <nav class="mobile-nav-strip" id="mobileNavStrip" aria-label="Quick mobile navigation">
     <button type="button" class="mstrip-pill active" data-page="dashboard" aria-current="page">Dashboard</button>
-    <button type="button" class="mstrip-pill" data-page="records">Bookings</button>
-    <button type="button" class="mstrip-pill" data-page="booking">+ New</button>
+    <button type="button" class="mstrip-pill" data-page="design-gallery">Gallery</button>
     <button type="button" class="mstrip-pill" data-page="availability">Availability</button>
+    <button type="button" class="mstrip-pill" data-page="booking">+ New</button>
     <button type="button" class="mstrip-pill" data-page="reminders">Reminder</button>
+    <button type="button" class="mstrip-pill" data-page="records">Bookings</button>
     <button type="button" class="mstrip-pill" data-page="payments">Payments</button>
     <button type="button" class="mstrip-pill" data-page="methods">GPay/Cash</button>
     <button type="button" class="mstrip-pill" data-page="expenses">Expenses</button>
     <button type="button" class="mstrip-pill" data-page="designs">Designs</button>
-    <button type="button" class="mstrip-pill" data-page="design-gallery">Gallery</button>
     <button type="button" class="mstrip-pill" data-page="trash">Trash</button>
   </nav>
 </header>
