@@ -2836,6 +2836,7 @@ function applyPageUI(id){
  if(id==='methods')renderMethods();
  if(id==='expenses'){const dEl=document.getElementById('expDate');if(dEl&&!dEl.value&&!document.getElementById('expEditId').value)dEl.value=today();renderExpenses()}
  if(id==='designs')renderDesigns();
+ if(id==='design-gallery')renderDesignGallery();
  if(id==='reminders')renderReminders();
  if(id==='trash')renderTrash();
  if(id==='dashboard')renderDashboard();
