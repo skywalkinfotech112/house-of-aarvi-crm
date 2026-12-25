@@ -17,7 +17,6 @@
   --soft:#FBF9F5;
   --surface:#F0EEEA;
   --surface-hi:#EAE8E4;
-  --surface-dim:#E4E2DE;
   --line:#DDD7CE;
   --line-strong:#CCC5BD;
   --ink:#1B1C1A;
@@ -26,12 +25,8 @@
   --obsidian:#1C1B1A;
   --obsidian-container:#31302F;
   --obsidian-on-container:#F4F0EE;
-  --obsidian-deep:#141312;
-  --obsidian-hover:#2C2A27;
   --gold:#C5A15A;
   --gold-dark:#775A1A;
-  --gold-soft:#FDD588;
-  --gold-on-soft:#5C4201;
   --gold-border:rgba(197,161,90,.45);
   --green:#18794E;
   --green-bg:#E8F5ED;
@@ -54,12 +49,6 @@
   --r:10px;
   --r-md:14px;
   --r-lg:18px;
-  --r-xl:24px;
-  --gutter-xs:4px;
-  --gutter-sm:8px;
-  --gutter-md:16px;
-  --gutter-lg:24px;
-  --gutter-xl:32px;
   --t-state:120ms ease-out;
   --shadow-header:inset 0 -1px 0 rgba(197,161,90,.35),0 6px 18px rgba(27,28,26,.14);
   --shadow-nav-active:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.25);
@@ -75,13 +64,7 @@
 /* Stitch Material Symbols & Tactile Depth Utilities (from Stitch code.html) */
 .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:18px;display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;font-variation-settings:'FILL' 0,'wght' 450,'GRAD' 0,'opsz' 20;flex-shrink:0}
 .skeuo-header{box-shadow:var(--shadow-header)}
-.skeuo-nav-active{box-shadow:var(--shadow-nav-active)}
-.skeuo-card{box-shadow:var(--shadow-card)}
-.skeuo-well{box-shadow:var(--shadow-well)}
-.skeuo-btn-primary{box-shadow:var(--shadow-btn-p)}
-.skeuo-btn-secondary{box-shadow:var(--shadow-btn-s)}
-.skeuo-input{box-shadow:var(--shadow-input)}
-.skeuo-input:focus{box-shadow:var(--shadow-input-focus)}
+
 .ico-field{position:relative;display:flex;align-items:center}
 .ico-field>.material-symbols-outlined{position:absolute;left:10px;color:var(--muted);pointer-events:none;font-size:18px}
 .ico-field>input{padding-left:36px!important}
@@ -209,7 +192,7 @@ body.mobile-nav-open{overflow:hidden}
 .grid{display:grid;gap:16px}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px;align-items:stretch}
 .stats.stats-5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.stats.stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
 .stat,.panel{background:var(--paper);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);box-shadow:var(--shadow-card);min-width:0;max-width:100%}
 .stat{padding:20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform 200ms cubic-bezier(.22,1,.36,1),box-shadow 200ms ease,border-color var(--t-state)}
 .stat:hover{border-color:var(--gold-border)}
@@ -311,7 +294,7 @@ body.mobile-nav-open{overflow:hidden}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .form-row-3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
 .form-row-3.end{align-items:end}
-.form-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
 .inline-bar-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
 .inline-bar-form .field{flex:1 1 150px;min-width:130px}
 .inline-bar-form .field.w-wide{flex:2 1 240px}
@@ -414,10 +397,7 @@ body.mobile-nav-open{overflow:hidden}
 .design-preview-meta strong{display:block;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .design-preview-meta small{display:block;font-size:11.5px;color:var(--muted)}
 .design-preview-actions{display:flex;gap:6px;flex-shrink:0}
-.design-thumb-cell{width:56px}
-.design-thumb{width:40px;height:40px;border-radius:var(--r-sm);object-fit:cover;border:1px solid rgba(204,197,189,.8);background:var(--soft);display:block}
-.design-thumb-empty{width:40px;height:40px;border-radius:var(--r-sm);border:1px dashed var(--line-strong);background:var(--soft);color:var(--ink-soft);display:grid;place-items:center}
-.design-thumb-empty .material-symbols-outlined{font-size:18px}
+
 .design-row-actions{white-space:nowrap}
 .design-row-actions .btn+.btn{margin-left:6px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -519,7 +499,7 @@ tr:last-child td{border-bottom:0}
 .record-well .booking-field{padding:5px 8px}
 .record-well .booking-field label{font-size:9.5px;margin-bottom:1px}
 .record-well .booking-field strong{font-size:11.5px}
-.record-well .staff-meta{margin-top:6px;font-size:11px}
+
 @media(max-width:960px){.record-well .booking-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.record-well .booking-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -548,7 +528,7 @@ tr:last-child td{border-bottom:0}
 .check-result.booked{display:block;background:rgba(255,218,214,.55);border:1px solid var(--red-border);color:var(--red-ink)}
 .result-title{font-size:16px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
 .result-detail{margin-top:6px;font-size:12.5px;line-height:1.65}
-.quick-grid{grid-template-columns:1.4fr 1fr;align-items:start}
+
 .dash-top-bar{position:relative;z-index:10;display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .dash-quick-card{flex:1 1 auto;min-width:0;background:var(--paper);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;justify-content:center}
 .dash-quick-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
@@ -587,7 +567,7 @@ tr:last-child td{border-bottom:0}
 .booking-field label{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
 .booking-field strong{display:block;font-size:12.5px;overflow-wrap:anywhere;word-break:break-word;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
 .booking-note{margin-top:10px;padding:9px 12px;border-radius:var(--r-sm);background:var(--soft);border:1px solid rgba(204,197,189,.5);color:var(--muted);font-size:12px;overflow-wrap:anywhere;white-space:normal;line-height:1.5}
-.booking-meta,.staff-meta{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.booking-meta{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
 .booking-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(204,197,189,.45)}
 .booking-card-actions .btn{flex:1;min-width:96px}
 .record-actions-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(204,197,189,.45)}
@@ -718,7 +698,7 @@ body.locked .login-screen{display:flex}
   .records-grid-head,.record-summary{grid-template-columns:32px minmax(150px,1.4fr) minmax(130px,1fr) 82px 82px 88px minmax(120px,1fr);gap:8px}
   .ledger-head,.ledger-row{grid-template-columns:104px 150px minmax(160px,1.3fr) 76px 86px 90px 116px;gap:8px}
 }
-@media(max-width:1100px){.booking-card-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr}}
+@media(max-width:1100px){.booking-card-grid{grid-template-columns:1fr}}
 @media(max-width:960px){
   .records-grid-head{display:none}
   .record-summary{grid-template-columns:32px 1fr auto;gap:8px 10px}
@@ -741,7 +721,7 @@ body.locked .login-screen{display:flex}
 }
 @media(max-width:900px){
   .content{padding:22px clamp(14px,3vw,24px) 32px}
-  .stats,.stats.stats-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .booking-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){.today-list{grid-template-columns:1fr}.pricing-well,.form-row-3{grid-template-columns:1fr}}
@@ -761,13 +741,13 @@ body.locked .login-screen{display:flex}
   .page-head>.btn{width:100%}
   .page-head>.actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .page-head>.actions .btn{width:100%;min-width:0}
-  .stats,.stats.stats-5,.stats.stats-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stats,.stats.stats-5{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stats.stats-5>.stat:last-child{grid-column:1/-1}
   .stat{padding:14px}
   .stat .num{font-size:21px;line-height:26px}
   .panel{padding:14px}
   .panel.panel-flush{padding:0}
-  .form-grid,.form-grid.cols-3,.picker-grid,.today-rem-list,.booking-rem-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .form-grid,.picker-grid,.today-rem-list,.booking-rem-fields{grid-template-columns:minmax(0,1fr);gap:12px}
   .today-head-right{width:100%;justify-content:space-between}
   .record-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .record-meta-strip>div:last-child{grid-column:1/-1}
@@ -853,11 +833,7 @@ body.locked .login-screen{display:flex}
 .gallery-img-pending{background:var(--amber-bg)!important;border:1px solid var(--amber-border)}
 .gallery-img-pending .material-symbols-outlined{color:var(--amber-ink)!important}
 .gallery-img-pending-text{color:var(--amber-ink);font-size:0.75rem;margin-top:0.25rem}
-.thumb-loading,.thumb-pending,.thumb-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;padding:1rem;background:var(--surface);border-radius:6px;color:var(--muted);min-height:120px;text-align:center}
-.thumb-pending{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-border)}
-.thumb-loading .material-symbols-outlined,.thumb-pending .material-symbols-outlined,.thumb-none .material-symbols-outlined{font-size:2rem;opacity:0.5}
-.link-btn{background:none;border:none;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-.link-btn:hover{color:var(--gold-dark)}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 </head>
@@ -2162,20 +2138,6 @@ function rowToExpense(r){
   updatedAt:r.updated_at||r.created_at||''
  };
 }
-function expenseToRow(e){
- return {
-  id:String(e.id),
-  title:String(e.title||'').trim(),
-  category:e.category||'Other',
-  amount:round2(Number(e.amount||0)),
-  payment_method:e.paymentMethod==='gpay'?'gpay':'cash',
-  exp_date:e.expDate,
-  note:e.note||'',
-  created_by:e.createdBy||'',
-  updated_by:e.updatedBy||'',
-  created_at:e.createdAt||new Date().toISOString()
- };
-}
 const DEFAULT_DESIGN_CATEGORY_LABELS={saree:'Saree',choli:'Choli',navratri:'Navratri',other:'Other'};
 const DESIGN_CATEGORY_LABELS={...DEFAULT_DESIGN_CATEGORY_LABELS};
 const DEFAULT_EXPENSE_CATEGORIES=['Dry Cleaning / Laundry','Alteration / Tailoring','Purchase / Stock','Shop Rent','Electricity','Staff / Salary','Packing / Misc','Other'];
@@ -2396,56 +2358,6 @@ function rentalPricingFromRow(r){
   if(discountAmount===0)discountAmount=round2(originalPrice-price);
  }
  return {price,originalPrice,discountType,discountValue,discountAmount};
-}
-function bookingToRow(b){
- return {
-  id:String(b.id),
-  customer:b.customer,
-  mobile:b.mobile||'',
-  design:b.design,
-  book_date:b.bookDate,
-  return_date:b.returnDate||b.bookDate,
-  price:Number(b.price||0),
-  original_price:round2(Number(b.originalPrice||0)),
-  discount_type:b.discountType||'none',
-  discount_value:round2(Number(b.discountValue||0)),
-  discount_amount:round2(Number(b.discountAmount||0)),
-  advance:Number(b.advance||0),
-  gpay_paid:Number(b.gpayPaid||0),
-  cash_paid:Number(b.cashPaid||0),
-  payment_method:b.paymentMethod||'gpay',
-  payment_log:Array.isArray(b.paymentLog)?b.paymentLog:[],
-  deposit:Number(b.deposit||0),
-  deposit_method:b.depositMethod||'cash',
-  deposit_returned:Boolean(b.depositReturned),
-  deposit_returned_at:b.depositReturnedAt||null,
-  created_by:b.createdBy||'',
-  updated_by:b.updatedBy||'',
-  note:b.note||'',
-  returned:Boolean(b.returned),
-  returned_at:b.returnedAt||null,
-  deleted_at:b.deletedAt||null,
-  created_at:b.createdAt||new Date().toISOString()
- };
-}
-function bookingEditToRow(b){
- return {
-  customer:b.customer,
-  mobile:b.mobile||'',
-  design:b.design,
-  book_date:b.bookDate,
-  return_date:b.returnDate||b.bookDate,
-  price:round2(Number(b.price||0)),
-  original_price:round2(Number(b.originalPrice||0)),
-  discount_type:b.discountType||'none',
-  discount_value:round2(Number(b.discountValue||0)),
-  discount_amount:round2(Number(b.discountAmount||0)),
-  deposit:round2(Number(b.deposit||0)),
-  deposit_method:b.depositMethod||'cash',
-  created_by:b.createdBy||'',
-  updated_by:b.updatedBy||'',
-  note:b.note||''
- };
 }
 function sameBookingEditValue(field,left,right){
  if(['price','originalPrice','discountValue','deposit'].includes(field))return round2(left)===round2(right);
@@ -4029,19 +3941,6 @@ function jumpToReminders(filter){
  reminderSearch.value='';
  renderReminders();
 }
-function jumpToTodayBookings(){
- showPage('records');
- recordSearch.value='';
- recordPayment.value='';
- recordFromDate.value='';
- recordToDate.value='';
- appliedRecordFilters.fromDate='';
- appliedRecordFilters.toDate='';
- appliedRecordFilters.status='';
- const errEl=document.getElementById('recordDateRangeErr');
- if(errEl){errEl.textContent='';errEl.style.display='none';}
- renderRecords();
-}
 function getTodaySummary(){
  const tKey=today();
  const tomKey=shiftDateKey(tKey,1);
@@ -4464,18 +4363,6 @@ function clearAvailStatus(){
 function resetAvailabilityCheck(){
  clearAvailStatus();
  selectPickerCategory('check','saree',false);
- const sel=document.getElementById('checkDesignSelect');
- if(sel){
-  sel.value='';
-  sel.dispatchEvent(new Event('input',{bubbles:true}));
-  sel.dispatchEvent(new Event('change',{bubbles:true}));
- }
- const oth=document.getElementById('checkDesignOther');
- if(oth){
-  oth.value='';
-  oth.dispatchEvent(new Event('input',{bubbles:true}));
-  oth.dispatchEvent(new Event('change',{bubbles:true}));
- }
  document.getElementById('checkFrom').value=today();
  document.getElementById('checkTo').value=today();
  renderAvailabilityMatrix();
@@ -5351,7 +5238,6 @@ async function restoreTrashRecord(mod,id){
   renderTrash();
  }
 }
-async function restoreBooking(id){return restoreTrashRecord('bookings',id)}
 function openAdminPinModal(){
  document.getElementById('adminPinInput').value='';
  document.getElementById('adminPinErr').textContent='';
@@ -6439,18 +6325,6 @@ async function generateThumbnail(file){
  });
 }
 
-/**
- * Build thumbnail storage path from original path.
- * @param {string} originalPath - Original image path like "saree/uuid.jpg"
- * @returns {string} Thumbnail path like "thumbnails/saree/uuid_thumb.webp"
- */
-function buildThumbnailPath(originalPath){
- const parts=originalPath.split('/');
- if(parts.length!==2)return null;
- const [category,filename]=parts;
- const nameWithoutExt=filename.replace(/\.[^.]+$/,'');
- return `thumbnails/${category}/${nameWithoutExt}_thumb.webp`;
-}
 
 /**
  * Get cached signed URL for a thumbnail.
@@ -6907,16 +6781,6 @@ function parseOptionalDesignPrice(raw,label){
 }
 function designPriceCell(v){
  return (v===null||v===undefined||!Number.isFinite(Number(v)))?'—':money(Number(v));
-}
-function getCachedDesignSignedUrl(imagePath){
- // DEPRECATED: Use getCachedThumbnailSignedUrl or getCachedOriginalSignedUrl instead
- // This function is kept for backward compatibility and delegates to getCachedOriginalSignedUrl
- return getCachedOriginalSignedUrl(imagePath);
-}
-async function ensureDesignSignedUrls(paths){
- // DEPRECATED: Use ensureThumbnailSignedUrls or ensureOriginalSignedUrls instead
- // This function is kept for backward compatibility and delegates to ensureOriginalSignedUrls
- return ensureOriginalSignedUrls(paths);
 }
 function updateDesignImagePreviewUI(){
  const wrap=document.getElementById('designImagePreviewWrap');
@@ -7898,16 +7762,6 @@ function dismissFailedBookingReminder(bookingId){
  try{localStorage.removeItem(pendingRpcStorageKey('rem_save',bid))}catch(e){}
  clearFailedBookingReminder(bid);
  showToast('Failed reminder alert dismissed. The booking remains saved.');
-}
-function formatTime12h(hhmm){
- const m=String(hhmm||'').trim().match(/^(\d{1,2}):(\d{2})/);
- if(!m)return String(hhmm||'');
- let h=Number(m[1]);
- const min=m[2];
- const ampm=h>=12?'PM':'AM';
- h=h%12;
- if(h===0)h=12;
- return `${String(h).padStart(2,'0')}:${min} ${ampm}`;
 }
 function rowToReminder(r){
  return {
