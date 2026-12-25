@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&family=Roboto:wght@700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<!-- icon_names keeps the icon font small. When using a new icon, add its name to this list in alphabetical order. -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,account_balance_wallet,add,add_alert,add_circle,add_photo_alternate,admin_panel_settings,apps,assignment_return,block,broken_image,campaign,category,celebration,check,check_circle,checkroom,close,currency_rupee,dashboard,delete_outline,download,edit,error,event_available,event_busy,event_upcoming,expand_less,expand_more,help,history,image,image_not_supported,inventory_2,list_alt,local_mall,lock,login,menu,notifications,notifications_active,paid,payment,payments,pending,pending_actions,person,photo_library,print,qr_code_2,receipt_long,refresh,restart_alt,save,savings,schedule,search,styler,today,unfold_more,verified,verified_user,visibility,visibility_off,warning,zoom_in,zoom_out&display=block" rel="stylesheet">
 <title>House of Aarvi | Rental CRM</title>
 <style>
 :root{
@@ -113,22 +114,16 @@ h1,h2,h3{hyphens:none;color:var(--ink)}
 .topbar-inner{max-width:1400px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand-pill{display:inline-flex;align-items:center;flex-shrink:0;border-radius:var(--r-sm);background:transparent;padding:4px 10px;border:none;box-shadow:none;text-decoration:none}
 .brand-logo{display:block;height:40px;width:auto;aspect-ratio:8/3;object-fit:contain}
-.top-nav{display:flex;align-items:center;gap:4px;background:rgba(49,48,47,.8);padding:4px;border-radius:var(--r-md);border:1px solid rgba(123,118,111,.3)}
+.top-nav{position:relative;display:flex;align-items:center;gap:4px;background:rgba(49,48,47,.8);padding:4px;border-radius:var(--r-md);border:1px solid rgba(123,118,111,.3)}
 .top-nav-item{border:0;background:transparent;color:var(--obsidian-on-container);padding:7px 14px;border-radius:var(--r-sm);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.2px;white-space:nowrap;transition:background var(--t-state),color var(--t-state),box-shadow var(--t-state)}
 .top-nav-item:hover{background:var(--obsidian);color:#FFFFFF}
 .top-nav-item.active{background:var(--gold-dark);color:#FFFFFF;box-shadow:var(--shadow-nav-active)}
 .top-nav-item .material-symbols-outlined{font-size:17px}
 .top-nav-item .nav-caret{font-size:16px;opacity:.85;transition:transform var(--t-state)}
-.nav-dd{position:relative}
 .nav-dd.open .nav-caret,#topNav:not(:has(.nav-dd.open)) .nav-dd:hover .nav-caret{transform:rotate(180deg)}
-.nav-pill-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:18px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--obsidian);font-size:11px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-.nav-dd-panel{display:none;position:absolute;top:100%;left:0;padding-top:10px;z-index:60}
-.nav-dd-panel.right{left:auto;right:0}
+.nav-dd-panel{display:none;position:absolute;top:calc(100% - 4px);left:50%;width:920px;margin-left:-460px;padding-top:14px;z-index:60}
 .nav-dd.open>.nav-dd-panel,#topNav:not(:has(.nav-dd.open)) .nav-dd:hover>.nav-dd-panel{display:block}
-.nav-dd-card{background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:20px;display:grid;gap:24px}
-.nav-dd-card.cols-3-bk{width:680px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.nav-dd-card.cols-3-ac{width:620px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.nav-dd-card.cols-2-mr{width:460px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav-dd-card{background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--shadow-lg);padding:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .nav-dd-col{display:flex;flex-direction:column;gap:4px}
 .nav-dd-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark);padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line-strong)}
 .nav-dd-link{border:0;background:transparent;color:var(--ink);text-align:left;width:100%;padding:8px 10px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;transition:background var(--t-state),color var(--t-state)}
@@ -142,10 +137,6 @@ h1,h2,h3{hyphens:none;color:var(--ink)}
 .nav-dd-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
 .nav-dd-badge.warn{background:var(--amber-bg);color:var(--amber-ink)}
 .nav-dd-badge.dark{background:var(--obsidian-container);color:var(--obsidian-on-container)}
-.nav-dd-desk{background:var(--soft);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:14px;box-shadow:var(--shadow-well);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.nav-dd-desk .desk-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-dark)}
-.nav-dd-desk .desk-num{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}
-.nav-dd-desk .desk-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .menu-btn{display:none;background:var(--obsidian-container);border:1px solid rgba(197,161,90,.4);color:#FFFFFF;width:38px;height:38px;border-radius:var(--r-sm);place-items:center}
 .bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(123,118,111,.45);background:var(--obsidian-container);color:#FFFFFF;transition:border-color var(--t-state)}
@@ -921,15 +912,14 @@ body.locked .login-screen{display:flex}
         <span>Dashboard</span>
       </button>
 
-      <div class="nav-dd" data-dd="bookings">
-        <button type="button" class="top-nav-item nav-dd-trigger" data-dd-toggle="bookings" aria-expanded="false">
-          <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
-          <span>Bookings</span>
-          <span class="nav-pill-count" id="bookingsNavCount">0</span>
+      <div class="nav-dd" data-dd="more">
+        <button type="button" class="top-nav-item nav-dd-trigger" data-dd-toggle="more" aria-expanded="false">
+          <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+          <span>Catalog &amp; More</span>
           <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
         </button>
-        <div class="nav-dd-panel" id="menu-bookings">
-          <div class="nav-dd-card cols-3-bk">
+        <div class="nav-dd-panel" id="menu-more">
+          <div class="nav-dd-card">
             <div class="nav-dd-col">
               <div class="nav-dd-head">Booking Desk</div>
               <button type="button" class="nav-dd-link" data-page="booking"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span>New Booking Entry</span></button>
@@ -941,65 +931,34 @@ body.locked .login-screen{display:flex}
               <button type="button" class="nav-dd-link" data-page="reminders"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">schedule</span>Reminder</span><span class="nav-dd-badge warn" id="reminderCount">0</span></button>
               <button type="button" class="nav-dd-link sub ok" id="exportBtn"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">download</span>Export Bookings CSV</span></button>
             </div>
-            <div class="nav-dd-desk">
-              <div>
-                <div class="desk-lbl">Today&rsquo;s Desk</div>
-                <div class="desk-num" id="megaActiveCount">0 Active</div>
-                <div class="desk-sub" id="megaTodayPickups">0 pickups scheduled today</div>
-              </div>
-              <button type="button" class="btn small" style="width:100%" onclick="showPage('booking')">+ New Booking</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="nav-dd" data-dd="accounts">
-        <button type="button" class="top-nav-item nav-dd-trigger" data-dd-toggle="accounts" aria-expanded="false">
-          <span class="material-symbols-outlined" aria-hidden="true">payments</span>
-          <span>Accounts</span>
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dd-panel" id="menu-accounts">
-          <div class="nav-dd-card cols-3-ac">
             <div class="nav-dd-col">
-              <div class="nav-dd-head">Collections</div>
+              <div class="nav-dd-head">Accounts</div>
               <button type="button" class="nav-dd-link" data-page="payments"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>Payment Summary</span></button>
-            </div>
-            <div class="nav-dd-col">
-              <div class="nav-dd-head">UPI &amp; Cash</div>
               <button type="button" class="nav-dd-link" data-page="methods"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>GPay / Cash Details</span></button>
-              <button type="button" class="nav-dd-link sub" id="printBtn"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">print</span>Print Records</span></button>
-            </div>
-            <div class="nav-dd-col">
-              <div class="nav-dd-head">Outflows</div>
               <button type="button" class="nav-dd-link" data-page="expenses"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>Expenses</span></button>
+              <button type="button" class="nav-dd-link sub" id="printBtn"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">print</span>Print Records</span></button>
               <button type="button" class="nav-dd-link sub" onclick="closeAllMegaMenus();exportExpensesCSV()"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">download</span>Export Expenses CSV</span></button>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="nav-dd" data-dd="more">
-        <button type="button" class="top-nav-item nav-dd-trigger" data-dd-toggle="more" aria-expanded="false">
-          <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
-          <span>Catalog &amp; More</span>
-          <span class="material-symbols-outlined nav-caret" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="nav-dd-panel right" id="menu-more">
-          <div class="nav-dd-card cols-2-mr">
             <div class="nav-dd-col">
-              <div class="nav-dd-head">Catalog</div>
+              <div class="nav-dd-head">Catalog &amp; More</div>
               <button type="button" class="nav-dd-link" data-page="designs"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">styler</span>Design Management</span></button>
               <button type="button" class="nav-dd-link" data-page="design-gallery"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span>Design Gallery</span></button>
-            </div>
-            <div class="nav-dd-col">
-              <div class="nav-dd-head">System &amp; Archive</div>
               <button type="button" class="nav-dd-link err" data-page="trash"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>Trash / Recycle Bin</span><span class="nav-dd-badge dark" id="trashCount">0</span></button>
               <button type="button" class="nav-dd-link sub" id="lockBtn"><span class="lbl"><span class="material-symbols-outlined" aria-hidden="true">lock</span>Lock CRM</span></button>
             </div>
           </div>
         </div>
       </div>
+
+      <button type="button" class="top-nav-item" data-page="reminders">
+        <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+        <span>Reminder</span>
+      </button>
+
+      <button type="button" class="top-nav-item" data-page="design-gallery">
+        <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
+        <span>Gallery</span>
+      </button>
     </nav>
 
     <div class="top-right">
@@ -1575,6 +1534,7 @@ body.locked .login-screen{display:flex}
   <div class="lightbox-container" id="lightboxContainer">
     <div class="lightbox-img-wrap">
       <img id="lightboxImg" src="" alt="Design photo" class="lightbox-img">
+      <div id="lightboxStatus"></div>
     </div>
   </div>
   <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close full-screen view"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
@@ -2839,7 +2799,7 @@ let historyArmBound=false;
 const PAGE_TITLES={dashboard:'Dashboard',booking:'New Booking Entry',availability:'Check Availability',records:'Booking Records',payments:'Payment Summary',methods:'GPay / Cash Details',expenses:'Expenses',designs:'Design Management','design-gallery':'Design Gallery',reminders:'Return Reminders',trash:'Trash'};
 function isModalOpen(id){const el=document.getElementById(id);return Boolean(el&&el.classList.contains('open'))}
 function closeExitModalUI(){const el=document.getElementById('exitModal');if(el)el.classList.remove('open')}
-const PAGE_NAV_GROUP={dashboard:'dashboard',booking:'bookings',records:'bookings',availability:'bookings',reminders:'bookings',payments:'accounts',methods:'accounts',expenses:'accounts',designs:'more','design-gallery':'more',trash:'more'};
+const PAGE_NAV_GROUP={dashboard:'dashboard',booking:'more',records:'more',availability:'more',reminders:'reminders',payments:'more',methods:'more',expenses:'more',designs:'more','design-gallery':'design-gallery',trash:'more'};
 function closeAllMegaMenus(exceptDd=null){
  document.querySelectorAll('#topNav .nav-dd.open').forEach(dd=>{
   if(exceptDd&&dd===exceptDd)return;
@@ -3438,7 +3398,7 @@ function updateQuickPrices(){
     img.removeAttribute('src');
     img.style.display='none';
     fallback.style.display='';
-    if(sb)ensureThumbnailSignedUrls([d.thumbnailPath]);
+    if(sb)ensureThumbnailSignedUrls([d.thumbnailPath]).then(ok=>{if(ok)updateQuickPrices();});
    }
   }else{
    // Has image but no thumbnail - show placeholder
@@ -4196,10 +4156,6 @@ function renderDashboard(){
  statTotal.textContent=bookings.length;
  const todayCount=bookings.filter(b=>b.bookDate===today()).length;
  statToday.textContent=todayCount;
- const megaAct=document.getElementById('megaActiveCount');
- if(megaAct)megaAct.textContent=`${bookings.length} Active`;
- const megaPk=document.getElementById('megaTodayPickups');
- if(megaPk)megaPk.textContent=`${todayCount} pickup${todayCount===1?'':'s'} scheduled today`;
  statRevenue.textContent=money(total);
  statPending.textContent=money(Math.max(0,total-adv));
  recentList.innerHTML=bookings.slice(0,5).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>${esc(b.bookDate)} · ${esc(b.mobile||'No mobile')}${rentalDiscountDescription(b)?` · Discount ${esc(rentalDiscountDescription(b))}`:''}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>';
@@ -4412,7 +4368,7 @@ function renderCheckSelectedPreview(){
  if(match.thumbnailPath){
   imgUrl=getCachedThumbnailSignedUrl(match.thumbnailPath);
   if(!imgUrl){
-   ensureThumbnailSignedUrls([match.thumbnailPath]).then(()=>{if(document.getElementById('availability')?.classList.contains('active'))renderCheckSelectedPreview();}).catch(()=>{});
+   ensureThumbnailSignedUrls([match.thumbnailPath]).then(ok=>{if(ok&&document.getElementById('availability')?.classList.contains('active'))renderCheckSelectedPreview();}).catch(()=>{});
   }
  }
  const thumbInner=imgUrl
@@ -4758,8 +4714,6 @@ function renderReminders(){
  renderOnlyRemindersTab(todayKey,tomorrowKey);
  renderPaymentRemindersTab(todayKey);
  renderPickupRemindersTab(todayKey,tomorrowKey);
- const bNavCnt=document.getElementById('bookingsNavCount');
- if(bNavCnt)bNavCnt.textContent=active.length;
  const mRemCnt=document.getElementById('mobileReminderCount');
  if(mRemCnt)mRemCnt.textContent=active.length;
  const dRemCnt=document.getElementById('dashReminderCount');
@@ -5592,6 +5546,7 @@ document.getElementById('permDeleteForm').addEventListener('submit',async e=>{
   const staff=requireStaffName();
   const delItem=getAllTrashItems().find(x=>x.module===mod&&x.id===id);
   const delLabel=delItem?delItem.name:(mod+' '+id);
+  const delThumbPath=mod==='design_numbers'?(designTrash.find(d=>d.id===id)?.thumbnailPath||''):'';
   const pending=getPendingRpc('perm_del_'+mod,id,{reason});
   const {data,error}=await rpcWithAdminPin(adminTrashPin,'safe_permanent_delete_record',{
    p_module:mod,
@@ -5616,6 +5571,11 @@ document.getElementById('permDeleteForm').addEventListener('submit',async e=>{
     console.error('Design image Storage cleanup failed after permanent delete:',deletedImagePath,imgCleanup.error);
     recordFailedDesignImageCleanup(deletedImagePath,delLabel,imgCleanup.error||'Storage deletion failed.');
    }
+  }
+  if(delThumbPath){
+   const thumbCleanup=await deleteDesignStorageImage(delThumbPath);
+   if(thumbCleanup.ok)clearFailedDesignImageCleanup(delThumbPath);
+   else recordFailedDesignImageCleanup(delThumbPath,delLabel+' (thumbnail)',thumbCleanup.error);
   }
   closePermDeleteModal();
   await syncFromCloud(true,true);
@@ -6248,6 +6208,7 @@ function lockCRM(){
  closeCollectModal(false);closeSlipModal(false);
  stopRealtimeSync();
  sb=null;
+ clearDesignSignedUrlCache();
  adminTrashPin='';
  serverStorageCleanups=[];
  auditLogState={rows:[],total:0,offset:0,limit:25,module:'',loading:false};
@@ -6380,14 +6341,11 @@ const DESIGN_IMAGE_MAX_BYTES=5*1024*1024;
 const DESIGN_IMAGE_MIME_EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
 const DESIGN_IMAGE_PATH_RE=/^(saree|choli|navratri|other)\/[a-z0-9_-]+\.(jpg|jpeg|png|webp)$/i;
 const PENDING_IMG_CLEANUP_KEY='hoa_pending_image_cleanups_v1';
-const designSignedUrlCache=new Map();
 const designCleanupBusyPaths=new Set();
 let designPendingFile=null;
 let designPendingObjectUrl='';
 let designClearImage=false;
 let designEditingPrevImage=null;
-const designSigningQueue=new Set();
-let designSigningInProgress=false;
 
 // ==================== THUMBNAIL SYSTEM ====================
 // Thumbnails: 400px max dimension, WebP format, stored in thumbnails/{category}/
@@ -6396,6 +6354,27 @@ const THUMBNAIL_QUALITY=0.85;
 const THUMBNAIL_FORMAT='image/webp';
 const thumbnailSignedUrlCache=new Map();
 const originalSignedUrlCache=new Map();
+const SIGNED_URL_TTL_SECONDS=3000;
+const SIGNED_URL_REUSE_MS=45*60*1000;
+const THUMB_SIGN_RETRY_MS=30*1000;
+const designSigningPromises=new Map();
+const thumbSignFailedAt=new Map();
+let thumbSignRetryTimer=null;
+let galleryRenderTimer=null;
+// Thumbnail links survive a page refresh in this tab, so the browser can reuse the
+// images it already downloaded. Cleared when the CRM is locked.
+const THUMB_URL_STORE_KEY='hoa_thumb_urls_v1';
+function saveThumbnailUrlStore(){
+ try{sessionStorage.setItem(THUMB_URL_STORE_KEY,JSON.stringify([...thumbnailSignedUrlCache]))}catch(e){}
+}
+(function loadThumbnailUrlStore(){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(THUMB_URL_STORE_KEY)||'[]');
+  for(const [path,item] of saved){
+   if(item&&typeof item.url==='string'&&Number(item.expiresAt)>Date.now())thumbnailSignedUrlCache.set(path,item);
+  }
+ }catch(e){}
+})();
 
 /**
  * Generate a thumbnail from an image file using Canvas API.
@@ -6504,99 +6483,90 @@ function getCachedOriginalSignedUrl(imagePath){
  return cached.url;
 }
 
-/**
- * Ensure signed URLs for thumbnails (batch generation, queue-based).
- * @param {string[]} thumbnailPaths
- * @returns {Promise<void>}
- */
-async function ensureThumbnailSignedUrls(thumbnailPaths){
- if(!sb)return;
- const validPaths=thumbnailPaths.filter(p=>p&&typeof p==='string'&&p.startsWith('thumbnails/'));
- const toSign=validPaths.filter(p=>!getCachedThumbnailSignedUrl(p)&&!designSigningQueue.has(p));
- if(!toSign.length)return;
- 
- toSign.forEach(p=>designSigningQueue.add(p));
- 
- if(designSigningInProgress){
-  return;
- }
- 
- designSigningInProgress=true;
- 
+// Signs one batch into the given cache. Resolves true if any link was created.
+async function signDesignBatch(paths,cache){
+ const client=sb;
  try{
-  while(designSigningQueue.size>0){
-   const batch=[...designSigningQueue].slice(0,50);
-   batch.forEach(p=>designSigningQueue.delete(p));
-   
-   const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrls(batch,3000);
-   
-   if(error){
-    console.warn('Thumbnail signed URL batch failed:',error);
-    continue;
+  await null; // let the caller register this job before it can finish
+  const {data,error}=await client.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrls(paths,SIGNED_URL_TTL_SECONDS);
+  if(sb!==client)return false;
+  if(error)console.warn('Signed URL batch failed:',error);
+  const expiresAt=Date.now()+SIGNED_URL_REUSE_MS;
+  let signed=false;
+  (data||[]).forEach(item=>{
+   if(item&&item.path&&item.signedUrl){
+    cache.set(item.path,{url:item.signedUrl,expiresAt});
+    signed=true;
    }
-   
-   if(data){
-    const expiresAt=Date.now()+(50*60*1000);
-    data.forEach(item=>{
-     if(item&&item.path&&item.signedUrl){
-      thumbnailSignedUrlCache.set(item.path,{url:item.signedUrl,expiresAt});
-     }
-    });
-   }
-  }
+  });
+  return signed;
+ }catch(err){
+  console.warn('Signed URL batch failed:',err);
+  return false;
  }finally{
-  designSigningInProgress=false;
- }
- 
- // Auto re-render gallery if on design-gallery page
- if(currentPage==='design-gallery'&&typeof renderDesignGallery==='function'){
-  renderDesignGallery();
+  paths.forEach(p=>designSigningPromises.delete(p));
  }
 }
 
+// Waits until every path is signed or has failed, including those already in progress.
+async function signDesignPaths(paths,cache){
+ const jobs=new Set();
+ const toSign=[];
+ new Set(paths).forEach(p=>{
+  const running=designSigningPromises.get(p);
+  if(running)jobs.add(running);else toSign.push(p);
+ });
+ for(let i=0;i<toSign.length;i+=50){
+  const batch=toSign.slice(i,i+50);
+  const job=signDesignBatch(batch,cache);
+  batch.forEach(p=>designSigningPromises.set(p,job));
+  jobs.add(job);
+ }
+ return (await Promise.all(jobs)).some(Boolean);
+}
+
 /**
- * Ensure signed URLs for original images (batch generation, queue-based).
+ * Ensure signed URLs for thumbnails. A failed path is not requested again for 30 seconds.
+ * @param {string[]} thumbnailPaths
+ * @returns {Promise<boolean>} true if new links are available, so the caller should re-render
+ */
+async function ensureThumbnailSignedUrls(thumbnailPaths){
+ if(!sb)return false;
+ const paths=thumbnailPaths.filter(p=>p&&typeof p==='string'&&p.startsWith('thumbnails/')
+  &&!getCachedThumbnailSignedUrl(p)&&Date.now()-(thumbSignFailedAt.get(p)||0)>=THUMB_SIGN_RETRY_MS);
+ if(!paths.length)return false;
+ const client=sb;
+ const signed=await signDesignPaths(paths,thumbnailSignedUrlCache);
+ if(sb!==client)return false;
+ const failed=paths.filter(p=>!getCachedThumbnailSignedUrl(p));
+ paths.forEach(p=>thumbSignFailedAt.delete(p));
+ failed.forEach(p=>thumbSignFailedAt.set(p,Date.now()));
+ if(failed.length&&!thumbSignRetryTimer){
+  thumbSignRetryTimer=setTimeout(()=>{thumbSignRetryTimer=null;scheduleGalleryRender()},THUMB_SIGN_RETRY_MS+500);
+ }
+ if(signed){
+  saveThumbnailUrlStore();
+  scheduleGalleryRender();
+ }
+ return signed;
+}
+function scheduleGalleryRender(){
+ if(galleryRenderTimer||!sb||currentPage!=='design-gallery')return;
+ galleryRenderTimer=setTimeout(()=>{
+  galleryRenderTimer=null;
+  if(sb&&currentPage==='design-gallery')renderDesignGallery();
+ },0);
+}
+
+/**
+ * Ensure signed URLs for original images.
  * @param {string[]} imagePaths
- * @returns {Promise<void>}
+ * @returns {Promise<boolean>}
  */
 async function ensureOriginalSignedUrls(imagePaths){
- if(!sb)return;
- const validPaths=imagePaths.filter(p=>p&&typeof p==='string'&&isValidDesignImagePath(p));
- const toSign=validPaths.filter(p=>!getCachedOriginalSignedUrl(p)&&!designSigningQueue.has(p));
- if(!toSign.length)return;
- 
- toSign.forEach(p=>designSigningQueue.add(p));
- 
- if(designSigningInProgress){
-  return;
- }
- 
- designSigningInProgress=true;
- 
- try{
-  while(designSigningQueue.size>0){
-   const batch=[...designSigningQueue].slice(0,50);
-   batch.forEach(p=>designSigningQueue.delete(p));
-   
-   const {data,error}=await sb.storage.from(DESIGN_IMAGE_BUCKET).createSignedUrls(batch,3000);
-   
-   if(error){
-    console.warn('Original signed URL batch failed:',error);
-    continue;
-   }
-   
-   if(data){
-    const expiresAt=Date.now()+(50*60*1000);
-    data.forEach(item=>{
-     if(item&&item.path&&item.signedUrl){
-      originalSignedUrlCache.set(item.path,{url:item.signedUrl,expiresAt});
-     }
-    });
-   }
-  }
- }finally{
-  designSigningInProgress=false;
- }
+ if(!sb)return false;
+ const paths=imagePaths.filter(p=>isValidDesignImagePath(p)&&!getCachedOriginalSignedUrl(p));
+ return paths.length?signDesignPaths(paths,originalSignedUrlCache):false;
 }
 
 // ==================== END THUMBNAIL SYSTEM ====================
@@ -6605,11 +6575,15 @@ function isValidDesignImagePath(p){
  const s=String(p||'').trim();
  return Boolean(s)&&!s.includes('..')&&!s.startsWith('/')&&!s.includes('\\')&&DESIGN_IMAGE_PATH_RE.test(s);
 }
+function isValidDesignStoragePath(p){
+ const s=String(p||'').trim();
+ return isValidDesignImagePath(s)||/^thumbnails\/(saree|choli|navratri|other)\/[a-z0-9_-]+_thumb\.webp$/i.test(s);
+}
 function loadPendingDesignImageCleanups(){
  try{
   const raw=localStorage.getItem(PENDING_IMG_CLEANUP_KEY);
   const parsed=raw?JSON.parse(raw):[];
-  return Array.isArray(parsed)?parsed.filter(x=>x&&isValidDesignImagePath(x.path)):[];
+  return Array.isArray(parsed)?parsed.filter(x=>x&&isValidDesignStoragePath(x.path)):[];
  }catch(e){return []}
 }
 function savePendingDesignImageCleanups(list){
@@ -6621,16 +6595,16 @@ function savePendingDesignImageCleanups(list){
 function getMergedPendingDesignImageCleanups(){
  const map=new Map();
  for(const item of serverStorageCleanups){
-  if(item&&isValidDesignImagePath(item.path))map.set(item.path,{...item,source:'server'});
+  if(item&&isValidDesignStoragePath(item.path))map.set(item.path,{...item,source:'server'});
  }
  for(const item of loadPendingDesignImageCleanups()){
-  if(item&&isValidDesignImagePath(item.path)&&!map.has(item.path))map.set(item.path,{...item,source:'local'});
+  if(item&&isValidDesignStoragePath(item.path)&&!map.has(item.path))map.set(item.path,{...item,source:'local'});
  }
  return [...map.values()];
 }
 function recordFailedDesignImageCleanup(imagePath,label,errorMsg){
  const cleanPath=String(imagePath||'').trim();
- if(!isValidDesignImagePath(cleanPath))return;
+ if(!isValidDesignStoragePath(cleanPath))return;
  const entry={path:cleanPath,label:String(label||'Deleted design'),error:String(errorMsg||'Storage deletion failed.'),failedAt:new Date().toISOString()};
  const list=loadPendingDesignImageCleanups().filter(x=>x.path!==cleanPath);
  list.unshift(entry);
@@ -6689,8 +6663,9 @@ function renderTrashStorageAlert(){
 }
 async function deleteDesignStorageImage(imagePath){
  const cleanPath=String(imagePath||'').trim();
- if(!isValidDesignImagePath(cleanPath))return {ok:false,deleted:false,path:cleanPath,error:'Invalid Storage image path.'};
- designSignedUrlCache.delete(cleanPath);
+ if(!isValidDesignStoragePath(cleanPath))return {ok:false,deleted:false,path:cleanPath,error:'Invalid Storage image path.'};
+ if(thumbnailSignedUrlCache.delete(cleanPath))saveThumbnailUrlStore();
+ originalSignedUrlCache.delete(cleanPath);
  let crmPin='';
  try{crmPin=sessionStorage.getItem(AUTH_KEY)||''}catch(e){}
  const cleanPin=String(crmPin||'').trim();
@@ -6707,7 +6682,7 @@ async function deleteDesignStorageImage(imagePath){
   if(pinErr||pinOk!==true){
    return {ok:false,deleted:false,path:cleanPath,error:'Storage deletion was blocked because the CRM PIN session is invalid or expired.'};
   }
-  const slashIdx=cleanPath.indexOf('/');
+  const slashIdx=cleanPath.lastIndexOf('/');
   const folder=slashIdx>0?cleanPath.slice(0,slashIdx):'';
   const fileName=slashIdx>0?cleanPath.slice(slashIdx+1):cleanPath;
   const {data:listed,error:listErr}=await client.storage.from(DESIGN_IMAGE_BUCKET).list(folder,{search:fileName,limit:100});
@@ -6909,7 +6884,11 @@ function revokeDesignPreviewUrl(){
  }
 }
 function clearDesignSignedUrlCache(){
- designSignedUrlCache.clear();
+ thumbnailSignedUrlCache.clear();
+ originalSignedUrlCache.clear();
+ thumbSignFailedAt.clear();
+ if(thumbSignRetryTimer){clearTimeout(thumbSignRetryTimer);thumbSignRetryTimer=null}
+ try{sessionStorage.removeItem(THUMB_URL_STORE_KEY)}catch(e){}
 }
 function formatFileSize(bytes){
  const n=Number(bytes||0);
@@ -6971,7 +6950,7 @@ function updateDesignImagePreviewUI(){
    }else{
     img.style.display='none';
     hintEl.textContent='Loading thumbnail…';
-    ensureThumbnailSignedUrls([design.thumbnailPath]);
+    ensureThumbnailSignedUrls([design.thumbnailPath]).then(ok=>{if(ok)updateDesignImagePreviewUI()});
    }
   }else{
    // No thumbnail available - show placeholder
@@ -7618,98 +7597,73 @@ function selectGalleryCategory(category){
 
 let currentLightboxDesignId=null;
 
+function setLightboxStatus(html){
+ const status=document.getElementById('lightboxStatus');
+ if(status)status.innerHTML=html;
+}
+function showLightboxError(img){
+ img.style.display='none';
+ setLightboxStatus('<div class="lightbox-error"><span class="material-symbols-outlined" aria-hidden="true">broken_image</span><div>Failed to load image</div><button type="button" class="btn light" onclick="closeGalleryLightbox(true)">Close</button></div>');
+}
 async function openGalleryLightbox(designId){
  const design=designNumbers.find(d=>d.id===String(designId));
  if(!design||!design.imagePath)return;
- 
+
  const lightbox=document.getElementById('galleryLightbox');
  const img=document.getElementById('lightboxImg');
- const container=document.getElementById('lightboxContainer');
- if(!lightbox||!img||!container)return;
- 
+ if(!lightbox||!img)return;
+
  currentLightboxDesignId=designId;
- 
- // Open lightbox immediately with loading state
+ const isCurrent=()=>currentLightboxDesignId===designId&&lightbox.classList.contains('open');
+
+ // Open immediately with a loading state; the image appears once it has loaded
  lightbox.classList.add('open');
  document.body.style.overflow='hidden';
  pushOverlayState('gallery-lightbox');
- 
+ img.onload=null;
+ img.onerror=null;
+ img.removeAttribute('src');
+ img.style.display='none';
+ setLightboxStatus('<div class="lightbox-loading"><span class="material-symbols-outlined" aria-hidden="true">image</span><div>Loading full-resolution image...</div></div>');
+
  // THUMBNAIL SYSTEM: Request ORIGINAL image URL (not thumbnail) for lightbox
- let url=getCachedOriginalSignedUrl(design.imagePath);
- 
+ await ensureOriginalSignedUrls([design.imagePath]);
+ if(!isCurrent())return; // User closed lightbox or selected different design
+ const url=getCachedOriginalSignedUrl(design.imagePath);
  if(!url){
-  // Show loading state
-  img.style.display='none';
-  container.innerHTML='<div class="lightbox-loading"><span class="material-symbols-outlined" aria-hidden="true">image</span><div>Loading full-resolution image...</div></div>';
-  
-  // Request signed URL for ORIGINAL image
-  await ensureOriginalSignedUrls([design.imagePath]);
-  
-  // Check if lightbox is still open and showing the same design
-  if(currentLightboxDesignId!==designId||!lightbox.classList.contains('open')){
-   return; // User closed lightbox or selected different design
-  }
-  
-  // Get URL again after signing
-  url=getCachedOriginalSignedUrl(design.imagePath);
-  
-  if(!url){
-   // Failed to get URL
-   container.innerHTML='<div class="lightbox-error"><span class="material-symbols-outlined" aria-hidden="true">broken_image</span><div>Failed to load image</div><button type="button" class="btn light" onclick="closeGalleryLightbox(true)">Close</button></div>';
-   return;
-  }
+  showLightboxError(img);
+  return;
  }
- 
- // Remove loading state if present
- const loadingEl=container.querySelector('.lightbox-loading, .lightbox-error');
- if(loadingEl){
-  loadingEl.remove();
- }
- 
- // Set image
- img.src=url;
+
  img.alt=`Design ${design.designNumber} - ${DESIGN_CATEGORY_LABELS[design.category]||design.category}`;
- img.style.display='block';
- 
- // Handle image load errors
- img.onerror=()=>{
-  if(currentLightboxDesignId===designId){
-   img.style.display='none';
-   container.innerHTML='<div class="lightbox-error"><span class="material-symbols-outlined" aria-hidden="true">broken_image</span><div>Failed to load image</div><button type="button" class="btn light" onclick="closeGalleryLightbox(true)">Close</button></div>';
-  }
+ img.onload=()=>{
+  if(!isCurrent())return;
+  setLightboxStatus('');
+  img.style.display='block';
  };
+ img.onerror=()=>{if(isCurrent())showLightboxError(img)};
+ img.src=url;
 }
 
 function closeGalleryLightbox(syncHistory=true){
  const lightbox=document.getElementById('galleryLightbox');
  if(!lightbox)return;
- 
+
  const wasOpen=lightbox.classList.contains('open');
  lightbox.classList.remove('open');
  document.body.style.overflow='';
- 
+
  currentLightboxDesignId=null;
- 
+
  const img=document.getElementById('lightboxImg');
- const container=document.getElementById('lightboxContainer');
- 
  if(img){
-  setTimeout(()=>{
-   img.src='';
-   img.alt='';
-   img.onerror=null;
-   img.style.display='block';
-  },300);
+  img.onload=null;
+  img.onerror=null;
+  img.removeAttribute('src');
+  img.alt='';
  }
- 
- // Clean up loading/error states
- if(container){
-  setTimeout(()=>{
-   const tempEl=container.querySelector('.lightbox-loading, .lightbox-error');
-   if(tempEl)tempEl.remove();
-  },300);
- }
- 
+ setLightboxStatus('');
+
  if(syncHistory&&wasOpen)popOverlayState('gallery-lightbox');
 }
 
