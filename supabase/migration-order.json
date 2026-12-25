@@ -20,7 +20,10 @@
     "20261222164500_add_design_prices_and_images.sql",
     "20261223003000_add_work_reminders.sql",
     "20261223020000_m2a_rpcs_guards_and_hardening.sql",
-    "20261223021000_m2b_revoke_direct_writes.sql"
+    "20261223021000_m2b_revoke_direct_writes.sql",
+    "20261223030000_remove_reminder_time.sql",
+    "20250115000000_add_thumbnail_support.sql",
+    "20261225120000_fix_storage_policies_for_thumbnails.sql"
   ],
   "production_note": "Existing production (sincdpbfmckrbsenezmh) already has 20261219100000 (design_numbers), 20261219110000 (deposit_refunded), and M0 (20261222164500 + 20261223003000). Apply only forward migrations in strict order: 20261223020000 (M2a) before frontend upload, and 20261223021000 (M2b) ONLY AFTER updated index.html is live on GitHub Pages."
 }
