@@ -12,7 +12,8 @@
 --     booking uses it.
 -- What it replaces:
 --   * private.guard_booking_writes: a design may be booked again on its return date (it was blocked
---     through that date before); also checks booking_items, and stops the single-design RPCs
+--     through that date before); also checks booking_items, limits refunds to the deposit of
+--     returned designs, and stops the single-design RPCs
 --     from changing a booking that has items.
 --   * public.safe_permanent_delete_record: also saves the items in the audit snapshot.
 -- What it does NOT touch: existing booking rows. A booking without booking_items rows is a
@@ -216,6 +217,14 @@ BEGIN
             OLD.discount_value, OLD.discount_amount, OLD.deposit, OLD.returned, OLD.actual_return_date) THEN
       RAISE EXCEPTION USING ERRCODE = 'P2080',
         MESSAGE = 'This booking has itemised designs. Reload the CRM page and try again.';
+    END IF;
+
+    -- Only the deposit of designs that are back may be refunded, whichever client asks.
+    IF v_has_items AND NEW.deposit_refunded > OLD.deposit_refunded
+       AND NEW.deposit_refunded > (SELECT COALESCE(SUM(i.deposit), 0) FROM public.booking_items AS i
+                                    WHERE i.booking_id = NEW.id AND i.returned) THEN
+      RAISE EXCEPTION USING ERRCODE = 'P2084',
+        MESSAGE = 'Refund cannot exceed the deposit of the returned designs';
     END IF;
   END IF;
 
