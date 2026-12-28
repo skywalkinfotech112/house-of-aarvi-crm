@@ -435,21 +435,9 @@ body.mobile-nav-open{overflow:hidden}
 .field input,.field select,.toolbar input,.toolbar select{min-height:40px}
 .field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus,.toolbar select:focus{background:#FFFFFF;border-color:var(--gold-dark);box-shadow:var(--shadow-input-focus)}
 .field textarea{min-height:76px;resize:vertical}
-input[type="number"]#price::-webkit-inner-spin-button,input[type="number"]#price::-webkit-outer-spin-button,
-input[type="number"]#discountValue::-webkit-inner-spin-button,input[type="number"]#discountValue::-webkit-outer-spin-button,
-input[type="number"]#advance::-webkit-inner-spin-button,input[type="number"]#advance::-webkit-outer-spin-button,
-input[type="number"]#gpayPaidInput::-webkit-inner-spin-button,input[type="number"]#gpayPaidInput::-webkit-outer-spin-button,
-input[type="number"]#cashPaidInput::-webkit-inner-spin-button,input[type="number"]#cashPaidInput::-webkit-outer-spin-button,
-input[type="number"]#deposit::-webkit-inner-spin-button,input[type="number"]#deposit::-webkit-outer-spin-button,
-input[type="number"]#expAmount::-webkit-inner-spin-button,input[type="number"]#expAmount::-webkit-outer-spin-button,
-input[type="number"]#designRent::-webkit-inner-spin-button,input[type="number"]#designRent::-webkit-outer-spin-button,
-input[type="number"]#designBuy::-webkit-inner-spin-button,input[type="number"]#designBuy::-webkit-outer-spin-button,
-input[type="number"]#refundAmount::-webkit-inner-spin-button,input[type="number"]#refundAmount::-webkit-outer-spin-button,
-input[type="number"]#refundAdjustmentAmount::-webkit-inner-spin-button,input[type="number"]#refundAdjustmentAmount::-webkit-outer-spin-button,
-input[type="number"]#collectAmt::-webkit-inner-spin-button,input[type="number"]#collectAmt::-webkit-outer-spin-button,
-input[type="number"]#collectGpay::-webkit-inner-spin-button,input[type="number"]#collectGpay::-webkit-outer-spin-button,
-input[type="number"]#collectCash::-webkit-inner-spin-button,input[type="number"]#collectCash::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-input[type="number"]#price,input[type="number"]#discountValue,input[type="number"]#advance,input[type="number"]#gpayPaidInput,input[type="number"]#cashPaidInput,input[type="number"]#deposit,input[type="number"]#expAmount,input[type="number"]#designRent,input[type="number"]#designBuy,input[type="number"]#refundAmount,input[type="number"]#refundAdjustmentAmount,input[type="number"]#collectAmt,input[type="number"]#collectGpay,input[type="number"]#collectCash{-moz-appearance:textfield;appearance:textfield}
+/* Every number input in the app is an amount: no spinner arrows. */
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
 .form-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid rgba(204,197,189,.45);flex-wrap:wrap}
 .pricing-well{background:var(--soft);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-well);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .pricing-well input,.pricing-well select{background:var(--paper)}
