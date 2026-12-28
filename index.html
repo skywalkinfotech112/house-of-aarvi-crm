@@ -3583,12 +3583,13 @@ function itemHandoverNote(it,excludeId){
 const BOOKING_CATEGORIES=['saree','choli','navratri','other'];
 let bookingCatalogSig='';
 let bookingLastReturn=''; // return date last used in this form; the default for new rental cards
-function catalogPrice(designId){
- const d=designNumbers.find(x=>x.id===designId);
- return d?d.rentPrice:null;
-}
 function hasBookingDesign(it){return Boolean(it.designId||it.label)}
-function itemPriceLocked(it){return !it.legacy&&catalogPrice(it.designId)!==null}
+/* Staff type the rent. The caption shows the design's catalog rent and does not follow the typed amount. */
+function itemPriceLocked(it){return !hasBookingDesign(it)||(it.returned&&!it.legacy)}
+function rentPriceLabel(it){
+ const d=designNumbers.find(x=>x.id===it.designId);
+ return d&&d.rentPrice!==null?`Rent Price : ${money(d.rentPrice)}`:'Rent Price (₹) *';
+}
 function toFormItem(it){
  const match=it.legacy?catalogDesignForLabel(it.label):null;
  const parts=it.legacy?resolveDesignParts(it.label):null;
@@ -3607,12 +3608,11 @@ function bookingItemsBlocked(){
  return true;
 }
 function isSavedDesign(it){return Boolean(it.saved&&it.label&&it.label===it.saved.label)}
-/* Fills the price and return date after the design changes. */
+/* After the design changes: a design already saved in this booking keeps its price, a new one starts empty. */
 function applyBookingItemDesign(it){
  const original=isSavedDesign(it);
  it.legacy=Boolean(original&&it.saved.legacy);
- const price=original?it.saved.price:catalogPrice(it.designId);
- it.price=price===null?'':price;
+ it.price=original?it.saved.price:'';
  if(!it.ret)it.ret=(it.saved&&it.saved.ret)||bookingLastReturn;
 }
 /* value is a catalog design id, 'saved' for the design already stored in this booking, or ''. */
@@ -3663,7 +3663,6 @@ function renderBookingItems(){
   const dis=it.returned?' disabled':'';
   const disDates=it.returned&&!it.legacy?' disabled':'';
   const id=f=>`bkItem${it.key}${f}`;
-  const locked=itemPriceLocked(it);
   const cats=BOOKING_CATEGORIES.map(c=>`<button type="button" class="cat-tab${it.category===c?' active':''}" data-bk-cat="${c}" aria-pressed="${it.category===c}"${dis}>${esc(DESIGN_CATEGORY_LABELS[c]||c)}</button>`).join('');
   const date=(f,key,label)=>`<div class="field bk-c4"><label for="${id(f)}">${label} *</label><input id="${id(f)}" type="date" data-bk-field="${key}" value="${esc(it[key])}"${disDates}></div>`;
   return `<article class="bk-item" data-bk-key="${it.key}">
@@ -3675,7 +3674,7 @@ function renderBookingItems(){
    <div class="bk-item-fields">
     <div class="field bk-c5"><label>Category *</label><div class="cat-tabs bk-cats" role="group" aria-label="Category for item ${i+1}">${cats}</div></div>
     <div class="field bk-c4"><label for="${id('N')}">Design Number *</label><select id="${id('N')}" data-bk-design${it.category&&!it.returned?'':' disabled'}>${bookingDesignOptions(it)}</select></div>
-    <div class="field bk-c3"><label for="${id('A')}">Rental Price (₹) *</label><input id="${id('A')}" type="number" min="0" step="0.01" inputmode="decimal" data-bk-field="price" value="${esc(it.price)}"${locked||!hasBookingDesign(it)?' readonly title="Price from the design catalog"':' placeholder="Enter price"'}></div>
+    <div class="field bk-c3"><label for="${id('A')}">${esc(rentPriceLabel(it))}</label><input id="${id('A')}" type="number" min="0" step="0.01" inputmode="decimal" data-bk-field="price" value="${esc(it.price)}"${itemPriceLocked(it)?' readonly':' placeholder="Enter price"'}></div>
     ${date('P','pickup','Pickup Date')}${date('R','ret','Return Date')}<div class="field bk-c4"><label for="${id('D')}">Security Deposit (₹)</label><input id="${id('D')}" type="number" min="0" step="0.01" inputmode="decimal" data-bk-field="deposit" value="${esc(it.deposit)}"></div>
    </div>
    <div class="bk-warn" data-bk-clash role="status"></div>
@@ -3688,13 +3687,12 @@ function renderBookingItems(){
  }).catch(()=>{});
  recalcBookingItems();
 }
-/* After a sync: show new catalog designs and prices, but never while a card is being edited. */
+/* After a sync: show new catalog designs, but never while a card is being edited. */
 function refreshBookingItemCatalog(){
  const list=document.getElementById('bookingItemsList');
  if(!list||list.contains(document.activeElement))return;
  const before=bookingCatalogSig;
  if(designNumbers.map(d=>[d.id,d.category,d.designNumber,d.rentPrice,d.buyPrice].join(':')).join('|')===before)return;
- bookingItems.forEach(it=>{if(it.designId&&!isSavedDesign(it)&&catalogPrice(it.designId)!==null)it.price=catalogPrice(it.designId)});
  renderBookingItems();
 }
 function recalcBookingItems(){
