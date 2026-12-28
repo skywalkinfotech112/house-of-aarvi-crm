@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&family=Roboto:wght@700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
 <!-- icon_names keeps the icon font small. When using a new icon, add its name to this list in alphabetical order. -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,account_balance_wallet,add,add_alert,add_circle,add_photo_alternate,admin_panel_settings,apps,assignment_return,block,broken_image,campaign,category,celebration,check,check_circle,checkroom,close,currency_rupee,dashboard,delete_outline,download,edit,error,event_available,event_busy,event_upcoming,expand_less,expand_more,help,history,image,image_not_supported,inventory_2,list_alt,local_mall,lock,login,menu,notifications,notifications_active,paid,payment,payments,pending,pending_actions,person,photo_library,print,qr_code_2,receipt_long,refresh,restart_alt,save,savings,schedule,search,styler,today,unfold_more,verified,verified_user,visibility,visibility_off,warning,zoom_in,zoom_out&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,account_balance_wallet,add,add_alert,add_circle,add_photo_alternate,admin_panel_settings,apps,assignment_return,block,broken_image,campaign,category,celebration,check,check_circle,checkroom,close,currency_rupee,dashboard,delete_outline,download,edit,error,event_available,event_busy,event_upcoming,expand_less,expand_more,help,history,image,image_not_supported,inventory_2,list_alt,local_mall,lock,login,menu,notifications,notifications_active,paid,payment,payments,pending,pending_actions,person,photo_library,print,qr_code_2,receipt_long,refresh,restart_alt,save,savings,schedule,search,send,styler,today,unfold_more,verified,verified_user,visibility,visibility_off,warning,zoom_in,zoom_out&display=block" rel="stylesheet">
 <title>House of Aarvi | Rental CRM</title>
 <style>
 :root{
@@ -246,6 +246,7 @@ body.mobile-nav-open{overflow:hidden}
 .today-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;box-shadow:none}
 .today-item-sublist{padding:0 14px 12px;display:flex;flex-direction:column;gap:8px}
 .today-item-subrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--paper);border:1px solid rgba(204,197,189,.65);box-shadow:var(--shadow-btn-s)}
+.today-item-subrow strong .status{margin-left:6px;vertical-align:1px}
 .today-item-subrow strong{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
 .today-item-subrow small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 .today-item.urgent strong,.today-item-wrap.urgent .today-item strong{color:var(--red-ink)}
@@ -253,13 +254,26 @@ body.mobile-nav-open{overflow:hidden}
 .today-item.ok strong,.today-item-wrap.ok .today-item strong{color:var(--green-ink)}
 .today-item strong{display:block;font-size:15px;font-weight:700;line-height:22px;color:var(--ink)}
 .today-item small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:18px}
-.dash-main-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:18px;align-items:start}
+.dash-main-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-bottom:20px}
 .dash-right-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.dash-right-col>.panel{margin-bottom:0}
+.dash-right-col>#tomorrowBookingsPanel{flex:1 1 auto}
+.today-item-wrap.gold{background:rgba(197,161,90,.12);border-color:var(--gold-border)}
+.today-item-wrap.gold .today-item strong{color:var(--gold-dark)}
+.today-item-wrap.gold .cat-tabs{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.today-item-wrap.gold .cat-tab{flex:1 1 auto;width:auto;min-width:max-content}
+.today-item-wrap.gold .today-rem-group-head{margin:4px 0 0}
+.today-item-wrap.gold .today-rem-list{grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+.today-item-wrap.gold .today-rem-card{background:var(--paper);padding:12px;gap:6px;box-shadow:var(--shadow-btn-s)}
+.today-item>div,.today-item-subrow>div,.mini-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.today-item>.btn,.today-item-subrow>.btn{flex:0 0 auto}
+.mini-row strong .status{margin-left:6px;vertical-align:1px}
 .dash-main-grid .today-board{margin-bottom:0}
 .dq-status-pill{display:none;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:var(--r);font-size:11.5px;font-weight:700;letter-spacing:.5px;white-space:nowrap;flex:0 0 auto;border:1px solid transparent}
 .dq-status-pill.available{display:inline-flex;background:var(--green-bg);color:var(--green-ink);border-color:var(--green-border)}
 .dq-status-pill.booked{display:inline-flex;background:var(--red-bg);color:var(--red-ink);border-color:var(--red-border)}
 .dq-status-pill .material-symbols-outlined{font-size:16px}
+.dash-quick-row .dq-status-pill{margin-left:auto}
 .today-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .today-rem-section{margin-top:16px;padding-top:14px;border-top:1px solid rgba(204,197,189,.5)}
 .today-rem-section:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -281,13 +295,20 @@ body.mobile-nav-open{overflow:hidden}
 .booking-rem-head>div>strong{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}
 .booking-rem-head>div>strong .material-symbols-outlined{color:var(--gold-dark);font-size:18px}
 .booking-rem-head small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
-.booking-rem-fields{margin-top:12px;padding-top:12px;border-top:1px solid rgba(204,197,189,.55);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.booking-rem-fields .field.full{grid-column:1/-1}
 .booking-rem-summary{margin-top:12px;padding:12px 14px;border-radius:var(--r);border:1px solid rgba(204,197,189,.75);background:var(--paper);display:flex;flex-direction:column;gap:6px}
 .booking-rem-summary.urgent{border-color:var(--red-border);background:rgba(255,218,214,.32)}
 .booking-rem-summary.today{border-color:var(--amber-border);background:rgba(255,244,219,.4)}
 .booking-rem-empty{margin-top:10px;font-size:12.5px;color:var(--muted)}
 .today-clear{padding:14px 16px;border-radius:var(--r);background:var(--green-bg);border:1px solid var(--green-border);color:var(--green-ink);font-size:13px;font-weight:700;box-shadow:var(--shadow-well)}
+
+#bookingReminderSection{background:rgba(255,244,219,.35);border-color:var(--amber-border)}
+#bkRemActionBtn{min-height:42px}
+.bk-rem-list{display:grid;gap:10px;margin-top:12px}
+.bk-rem-list:empty{display:none}
+.bk-rem-row{background:var(--paper);border:1px solid rgba(204,197,189,.7);border-radius:var(--r);padding:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 14px}
+.bk-rem-row-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:24px;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold-dark)}
+.bk-rem-row input{min-height:42px}
+@media(max-width:640px){.bk-rem-row{grid-template-columns:minmax(0,1fr)}}
 
 /* Forms & Controls (Exact Stitch skeuo-input + wells) */
 .booking-form-wrap{max-width:880px;margin:0 auto}
@@ -370,6 +391,12 @@ body.mobile-nav-open{overflow:hidden}
 .reminder-tab-btn.active{background:var(--obsidian);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 6px rgba(27,28,26,.22)}
 .reminder-tab-btn.active .material-symbols-outlined{color:var(--gold)}
 .rem-tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+#reminders .panel-title h3 .rem-count{font:inherit;color:inherit}
+.toolbar.rem-head-actions{margin:0;flex:0 1 auto;flex-wrap:nowrap}
+.rem-head-actions .ico-field{flex:1 1 230px;min-width:0}
+.rem-head-actions .btn{flex:0 0 auto}
+#reminders td .status{white-space:nowrap}
+.rem-garment .status{margin-left:6px;white-space:nowrap}
 .rem-tab-badge.amber{background:#FFF4DB;color:#6E4900}
 .rem-tab-badge.gold{background:var(--gold);color:#1C1B1A}
 .rem-tab-badge.red{background:#FFDAD6;color:#93000A}
@@ -441,6 +468,52 @@ input[type="number"]#price,input[type="number"]#discountValue,input[type="number
 .cat-tab{border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);border-radius:var(--r-sm);padding:9px 8px;font-size:12px;font-weight:700;letter-spacing:.6px;text-align:center;white-space:nowrap;box-shadow:var(--shadow-btn-s);transition:background var(--t-state),color var(--t-state),box-shadow var(--t-state)}
 .cat-tab:hover{border-color:var(--gold);background:var(--surface)}
 .cat-tab.active{background:var(--obsidian);color:#FFFFFF;border-color:var(--obsidian-container);box-shadow:var(--shadow-btn-p)}
+.bk-section-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.bk-section-head h2{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;font-family:var(--font-sans)}
+.bk-section-head h2 .material-symbols-outlined{color:var(--gold-dark);font-size:18px}
+.btn#bookingAddItem{min-height:42px}
+.bk-items{display:grid;gap:12px}
+.bk-item{border:1px solid var(--line-strong);border-left:4px solid var(--ink-soft);border-radius:var(--r-md);background:var(--soft);box-shadow:var(--shadow-well);padding:16px;display:grid;gap:12px;min-width:0}
+.bk-item-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.bk-item-thumb{width:48px;height:48px;border-radius:var(--r-sm);background:var(--surface);display:grid;place-items:center;overflow:hidden;color:var(--muted)}
+.bk-item-thumb img{width:100%;height:100%;object-fit:cover}
+.bk-item-title span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold-dark)}
+.bk-item-title strong{font-size:14px;overflow-wrap:anywhere}
+.bk-item-title small{margin-left:6px;color:var(--green);font-weight:700}
+.bk-item .cat-tab{min-height:42px;padding:8px 4px}
+.bk-cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bk-cats .cat-tab{letter-spacing:.2px}
+.bk-remove{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:0 8px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--red);font-size:12px;font-weight:700;cursor:pointer}
+.bk-remove:hover:not(:disabled){background:var(--red-bg)}
+.bk-remove:disabled{opacity:.35;cursor:not-allowed}
+.bk-remove .material-symbols-outlined{font-size:18px}
+.bk-item-fields{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:end}
+.bk-item-fields input,.bk-item-fields select{background:var(--paper);min-height:42px}
+.bk-c5{grid-column:span 5}.bk-c4{grid-column:span 4}.bk-c3{grid-column:span 3}
+.bk-item-fields input[readonly],#price[readonly],#deposit[readonly]{background:var(--surface);color:var(--muted)}
+.bk-warn{color:var(--red);font-size:12.5px;font-weight:700}
+.bk-warn:empty,.bk-note:empty{display:none}
+.bk-note{color:var(--amber-ink);font-size:12.5px;font-weight:700}
+.rec-items{background:var(--soft);border:1px solid rgba(204,197,189,.6);border-radius:var(--r-sm);padding:10px;margin-bottom:12px}
+.rec-items-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:7px;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold-dark)}
+.rec-items-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rec-item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:8px 10px;background:var(--paper);border:1px solid rgba(204,197,189,.5);border-radius:var(--r-sm);font-size:12.5px}
+.rec-item-main{min-width:0;overflow-wrap:anywhere}
+.rec-item-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+.rec-item-tags .status{font-size:10px;padding:2px 7px}
+.rec-item-tags small{color:var(--muted)}
+.record-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.bk-return-list{display:grid;gap:8px}
+.bk-return-list label{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:var(--r-sm);font-weight:600;cursor:pointer}
+.bk-return-list input{width:18px;height:18px;min-height:0;flex:none}
+@media(max-width:640px){
+ .bk-item{padding:12px}
+ .bk-item-head{grid-template-columns:48px minmax(0,1fr) auto}
+ .bk-item-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bk-c5,.bk-c4,.bk-c3{grid-column:span 1}
+ .bk-item-fields .bk-c5{grid-column:1/-1}
+ .rec-items-grid{grid-template-columns:minmax(0,1fr)}
+}
 .check-inline{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);padding:8px 0 2px}
 .check-inline input{width:16px;height:16px;accent-color:var(--obsidian);flex-shrink:0}
 
@@ -525,6 +598,7 @@ tr:last-child td{border-bottom:0}
 /* Availability Result & Lists */
 .check-result{padding:14px 16px;border-radius:var(--r);margin-top:14px;display:none;box-shadow:var(--shadow-well)}
 .check-result.available{display:block;background:var(--green-bg);border:1px solid var(--green-border);color:var(--green-ink)}
+.check-result.note{display:block;background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--amber-ink);font-weight:700}
 .check-result.booked{display:block;background:rgba(255,218,214,.55);border:1px solid var(--red-border);color:var(--red-ink)}
 .result-title{font-size:16px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
 .result-detail{margin-top:6px;font-size:12.5px;line-height:1.65}
@@ -568,6 +642,9 @@ tr:last-child td{border-bottom:0}
 .booking-field strong{display:block;font-size:12.5px;overflow-wrap:anywhere;word-break:break-word;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
 .booking-note{margin-top:10px;padding:9px 12px;border-radius:var(--r-sm);background:var(--soft);border:1px solid rgba(204,197,189,.5);color:var(--muted);font-size:12px;overflow-wrap:anywhere;white-space:normal;line-height:1.5}
 .booking-meta{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.stat.pay-net{background:var(--paper);border-color:rgba(24,121,78,.4)}
+.pay-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:11px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums lining-nums}
+.pay-line b{color:var(--ink)}
 .booking-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(204,197,189,.45)}
 .booking-card-actions .btn{flex:1;min-width:96px}
 .record-actions-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(204,197,189,.45)}
@@ -747,7 +824,7 @@ body.locked .login-screen{display:flex}
   .stat .num{font-size:21px;line-height:26px}
   .panel{padding:14px}
   .panel.panel-flush{padding:0}
-  .form-grid,.picker-grid,.today-rem-list,.booking-rem-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .form-grid,.picker-grid,.today-rem-list{grid-template-columns:minmax(0,1fr);gap:12px}
   .today-head-right{width:100%;justify-content:space-between}
   .record-meta-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .record-meta-strip>div:last-child{grid-column:1/-1}
@@ -1010,7 +1087,7 @@ body.locked .login-screen{display:flex}
      <div id="quickBuy" class="dq-well">&mdash;</div>
     </div>
     <div class="field dq-date">
-     <label class="caps" for="quickDate">Pickup Date</label>
+     <label class="caps" for="quickDate">Date</label>
      <input id="quickDate" type="date">
     </div>
     <button type="button" class="btn dq-btn" data-enter-submit onclick="quickCheck()">Check Now</button>
@@ -1052,17 +1129,17 @@ body.locked .login-screen{display:flex}
 </section>
 <section class="page" id="booking">
  <div class="booking-form-wrap">
- <div class="page-head"><div><div class="eyebrow">Booking management</div><h1 id="bookingHeading">New Booking Entry</h1><p>Enter customer, design, rental pricing, advance, and security deposit details.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">Booking management</div><h1 id="bookingHeading">New Booking Entry</h1><p>Enter customer, booking items, pricing, advance, and security deposit details.</p></div></div>
  <div class="panel"><form id="bookingForm">
   <input type="hidden" id="editId">
   <div class="form-grid">
-   <div class="field"><label>Customer Name *</label><input id="customer" required placeholder="Enter customer name"></div>
+   <div class="bk-section-head"><h2><span class="material-symbols-outlined" aria-hidden="true">person</span>Customer Details</h2><span class="status neutral">Single Customer</span></div>
+   <div class="field"><label for="customer">Customer Name *</label><input id="customer" required placeholder="Enter customer name"></div>
    <div class="field"><label for="mobile">Mobile Number</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{1,10}" autocomplete="tel-national" placeholder="Enter up to 10 digits"></div>
-   <div class="field full" id="bookingPickerMount"></div>
-   <div class="field"><label>Pickup Date *</label><input id="bookDate" type="date" required></div>
-   <div class="field"><label>Return Date</label><input id="returnDate" type="date"></div>
+   <div class="bk-section-head"><h2><span class="material-symbols-outlined" aria-hidden="true">checkroom</span>Booking Items <span class="status split" id="bookingItemCount">1 Item</span></h2><button type="button" class="btn light small" id="bookingAddItem"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span>Add Another Item</button></div>
+   <div class="field full bk-items" id="bookingItemsList"></div>
    <div class="field full pricing-well">
-    <div class="field"><label for="price">Original Rental Price (₹) *</label><input id="price" type="number" min="0" step="0.01" required placeholder="0" inputmode="decimal"></div>
+    <div class="field"><label for="price">Items Total (₹)</label><input id="price" type="number" min="0" step="0.01" readonly placeholder="0" inputmode="decimal"></div>
     <div class="field"><label for="discountType">Discount Type</label><select id="discountType"><option value="none">No Discount</option><option value="percentage">Percentage (%)</option><option value="fixed">Fixed Amount (₹)</option><option value="final">Final / Net Price (₹)</option></select></div>
     <div class="field"><label id="discountValueLabel" for="discountValue">Discount Value</label><input id="discountValue" type="number" min="0" step="0.01" value="0" inputmode="decimal" aria-describedby="discountHelp discountError"><small class="muted" id="discountHelp">No discount applied.</small></div>
     <div class="rental-price-result" aria-live="polite"><div><span>Final Rental Price</span><small id="discountBreakdown">No discount applied.</small><small class="rental-price-error" id="discountError" role="alert" hidden></small></div><strong id="finalRentalPrice">₹0</strong></div>
@@ -1074,7 +1151,7 @@ body.locked .login-screen{display:flex}
    </div>
    <div class="field full" id="splitPayFields" style="display:none"><div class="picker-grid"><div class="field"><label for="gpayPaidInput">GPay Amount (₹)</label><input id="gpayPaidInput" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div><div class="field"><label for="cashPaidInput">Cash Amount (₹)</label><input id="cashPaidInput" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div></div></div>
    <div class="form-row-3 end">
-    <div class="field"><label>Security Deposit (₹)</label><input id="deposit" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+    <div class="field"><label for="deposit">Total Security Deposit (₹)</label><input id="deposit" type="number" min="0" step="0.01" value="0" readonly inputmode="decimal"></div>
     <div class="field"><label>Deposit Method</label><select id="depositMethod"><option value="cash">Cash</option><option value="gpay">GPay</option></select></div>
     <div class="balance-well"><span>Balance Due at Pickup</span><strong id="bookingLiveBalance">₹0</strong></div>
    </div>
@@ -1095,21 +1172,18 @@ body.locked .login-screen{display:flex}
    <div class="field full booking-rem-panel" id="bookingReminderSection">
     <div class="booking-rem-head">
      <div>
-      <strong><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>Reminder</strong>
-      <small id="bkRemSubHint">Optional follow-up reminder shown inside Dashboard &rarr; Today&rsquo;s Work.</small>
+      <strong><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>Reminders <span class="status split" id="bkRemCount">1 Reminder</span></strong>
+      <small id="bkRemSubHint">Optional. Shown inside Dashboard &rarr; Today&rsquo;s Work.</small>
      </div>
-     <button type="button" class="btn light small" id="bkRemActionBtn"><span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Reminder</button>
+     <button type="button" class="btn light small" id="bkRemActionBtn"><span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Another Reminder</button>
     </div>
-    <div id="newBkRemFields" class="booking-rem-fields" style="display:none">
-     <div class="field"><label for="newBkRemDate">Reminder Date *</label><input id="newBkRemDate" type="date"></div>
-     <div class="field full"><label for="newBkRemNote">Reminder Note *</label><textarea id="newBkRemNote" maxlength="500" placeholder="e.g. Confirm blouse fitting or balance pickup call..."></textarea></div>
-    </div>
+    <div id="newBkRemList" class="bk-rem-list"></div>
     <div id="editBkRemWrap" style="display:none"></div>
    </div>
   </div>
-  <div class="form-actions"><button type="button" class="btn light" id="cancelEdit" style="display:none" onclick="resetForm()">Cancel Edit</button><button class="btn" type="submit" id="saveBtn">Save Booking</button></div>
+  <div class="form-actions"><button type="button" class="btn light" id="resetBookingBtn" onclick="resetForm()">Reset Form</button><button type="button" class="btn light" id="cancelEdit" style="display:none" onclick="resetForm()">Cancel Edit</button><button class="btn" type="submit" id="saveBtn">Save Booking</button></div>
  </form></div>
- <p class="notice">* Required fields. A booking blocks the design from the Pickup Date through the Return Date (inclusive). If Return Date is empty, only the Pickup Date is blocked.</p>
+ <p class="notice">* Required fields. Each design is blocked from its Pickup Date until its Return Date. On the Return Date itself it can go to the next customer once it is back.</p>
  </div>
 </section>
 <section class="page" id="availability">
@@ -1129,7 +1203,7 @@ body.locked .login-screen{display:flex}
  <div class="panel panel-flush">
   <div class="panel-title"><h3 id="availMatrixTitle">Garment Slot Matrix</h3><span class="mono" id="availMatrixDates">Selected range</span></div>
   <div class="table-wrap"><table><thead><tr><th>Category</th><th>Design No</th><th class="num-col">Rent</th><th>Note</th><th>Photo</th><th>Slot Status</th><th>Next Free / Conflict</th><th class="num-col no-print">Action</th></tr></thead><tbody id="availMatrixBody"><tr><td colspan="8" class="empty">Loading designs...</td></tr></tbody></table></div>
-  <div class="notice panel-notice">A design is marked <b>BOOKED</b> if any active booking overlaps your selected date range (return date inclusive). Bookings moved to Trash release those dates automatically.</div>
+  <div class="notice panel-notice">A design is marked <b>BOOKED</b> if any active booking overlaps your selected dates. On its return date a design can be booked again, once it is back. Bookings moved to Trash release those dates automatically.</div>
  </div>
 </section>
 <section class="page" id="records">
@@ -1138,11 +1212,11 @@ body.locked .login-screen{display:flex}
  <div class="panel panel-compact no-print">
   <div class="exp-filter-row" style="margin-bottom:0">
    <div class="exp-filter-field field" style="flex:1.6;min-width:190px"><label for="recordSearch">Search</label><div class="ico-field"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="recordSearch" placeholder="Name, mobile or design..."></div></div>
-   <div class="exp-filter-field field"><label for="recordFromDate">From Date (Created)</label><input id="recordFromDate" type="date" title="Filter by created date (from, inclusive)"></div>
-   <div class="exp-filter-field field"><label for="recordToDate">To Date (Created)</label><input id="recordToDate" type="date" title="Filter by created date (to, inclusive)"></div>
-   <div class="exp-filter-field field" style="min-width:200px"><label for="recordPayment">Payment / Deposit Status</label><select id="recordPayment"><option value="">All payment statuses</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="deposit_returned">Deposit Returned</option><option value="deposit_unreturned">Deposit Unreturned</option></select></div>
-   <div class="exp-filter-field" style="flex:0 0 auto;min-width:auto"><button type="button" class="btn" id="applyRecordFiltersBtn" onclick="applyRecordFilters()">Apply Filters</button></div>
-   <div class="exp-filter-field" style="flex:0 0 auto;min-width:auto"><button type="button" class="btn light" id="clearRecordFiltersBtn" onclick="clearFilters()">Clear Filters</button></div>
+   <div class="exp-filter-field field"><label for="recordFromDate">From Date</label><input id="recordFromDate" type="date" title="Filter by created date (from, inclusive)"></div>
+   <div class="exp-filter-field field"><label for="recordToDate">To Date</label><input id="recordToDate" type="date" title="Filter by created date (to, inclusive)"></div>
+   <div class="exp-filter-field field" style="min-width:200px"><label for="recordPayment">Payment / Deposit</label><select id="recordPayment"><option value="">All statuses</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="deposit_returned">Deposit Returned</option><option value="deposit_unreturned">Deposit Unreturned</option></select></div>
+   <div class="exp-filter-field" style="flex:0 0 auto;min-width:auto"><button type="button" class="btn" id="applyRecordFiltersBtn" onclick="applyRecordFilters()">Apply</button></div>
+   <div class="exp-filter-field" style="flex:0 0 auto;min-width:auto"><button type="button" class="btn light" id="clearRecordFiltersBtn" onclick="clearFilters()">Clear</button></div>
   </div>
   <div class="notice" id="recordDateRangeErr" role="alert" style="color:var(--red);margin:10px 0 0;display:none"></div>
   <div class="notice" id="recordDateRangeLabel" style="margin:8px 0 0;display:none"></div>
@@ -1152,23 +1226,23 @@ body.locked .login-screen{display:flex}
    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3>Booking Records Grid</h3><span class="status neutral" id="recordsShownPill">0 shown</span></div>
    <button type="button" class="btn light small no-print" id="toggleAllRecordsBtn"><span class="material-symbols-outlined" aria-hidden="true">unfold_more</span>Expand / Collapse All</button>
   </div>
-  <div class="records-grid-head" aria-hidden="true"><div></div><div>Customer &amp; Design</div><div>Pickup &rarr; Return</div><div>Net Rent</div><div>Paid</div><div>Balance Due</div><div>Status</div></div>
+  <div class="records-grid-head" aria-hidden="true"><div></div><div>Customer &amp; Design</div><div>Pickup &rarr; Return</div><div>Net Total</div><div>Paid</div><div>Balance Due</div><div>Status</div></div>
   <div class="records-accordion" id="recordsCards"></div>
   <div class="notice panel-notice" id="recordCount"></div>
  </div>
 </section>
 <section class="page" id="payments">
- <div class="page-head"><div><div class="eyebrow">Accounts &amp; Collections</div><h1>Payment Summary</h1><p>Track net rental value, collected advances, pending balances, and GPay vs Cash net positions.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">Accounts &amp; Collections</div><h1>Payment Summary</h1><p>Track net booking value, collected advances, pending balances, and GPay vs Cash net positions.</p></div></div>
  <div class="grid stats stats-5">
   <div class="stat"><div class="stat-top">Net Rental Value</div><div class="num" id="payTotal">₹0</div><div class="hint">After discounts; deposits excluded</div></div>
   <div class="stat"><div class="stat-top">Rental Collected</div><div class="num pos" id="payAdvance">₹0</div><div class="hint">Advances &amp; balance payments</div></div>
-  <div class="stat"><div class="stat-top">Balance Due</div><div class="num neg" id="payBalance">₹0</div><div class="hint">Pending across bookings</div></div>
+  <div class="stat"><div class="stat-top">Balance Due</div><div class="num neg" id="payBalance">₹0</div><div class="hint" id="payBalanceHint">Across 0 pending bookings</div></div>
   <div class="stat"><div class="stat-top">Fully Paid Bookings</div><div class="num" id="payPaid">0</div><div class="hint">Zero balance remaining</div></div>
   <div class="stat"><div class="stat-top">Deposit Held</div><div class="num gold" id="payDepositHeld">₹0</div><div class="hint">Refundable security deposits</div></div>
  </div>
  <div class="grid stats">
   <div class="stat stat-low"><div class="stat-top">Total Expenses</div><div class="num" id="payExpTotal">₹0</div><div class="hint" id="payExpBreak">GPay ₹0 &middot; Cash ₹0</div></div>
-  <div class="stat stat-low"><div class="stat-top">Net Balance</div><div class="num pos" id="payNetBalance">₹0</div><div class="hint">Rental Collected &minus; Expenses</div></div>
+  <div class="stat stat-low pay-net"><div class="stat-top">Net Balance</div><div class="num pos" id="payNetBalance">₹0</div><div class="hint">Rental Collected &minus; Expenses</div></div>
   <div class="stat stat-low"><div class="stat-top">Net GPay</div><div class="num" id="payNetGpay">₹0</div><div class="hint" id="payNetGpayHint">In ₹0 &minus; Out ₹0</div></div>
   <div class="stat stat-low"><div class="stat-top">Net Cash</div><div class="num" id="payNetCash">₹0</div><div class="hint" id="payNetCashHint">In ₹0 &minus; Out ₹0</div></div>
  </div>
@@ -1377,12 +1451,8 @@ body.locked .login-screen{display:flex}
  </div>
 
  <div id="tab-panel-only" role="tabpanel" aria-labelledby="tab-btn-only" hidden>
-  <div class="page-head">
-   <div><div class="eyebrow">Work &amp; Custom Follow-Ups</div><h1>Only Reminders</h1><p>Standalone reminders created from Dashboard and normal work reminders linked to bookings.</p></div>
-   <div class="actions no-print"><button type="button" class="btn" onclick="openReminderModal({})"><span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Reminder</button></div>
-  </div>
   <div class="panel panel-flush">
-   <div class="panel-title"><h3>Active Work Reminders</h3><span class="status pending" id="remOnlyHeaderBadge">0 Pending</span></div>
+   <div class="panel-title"><h3>Only Reminders <span class="rem-count" id="remOnlyHeaderCount">(0)</span></h3><span class="status split">Custom Follow-Ups</span></div>
    <div class="toolbar no-print" style="padding:14px 20px 0;margin-bottom:14px">
     <div class="ico-field" style="flex:1;max-width:280px"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="onlyRemSearch" placeholder="Search note, customer, or design..." style="max-width:100%"></div>
     <select id="onlyRemStatusFilter" aria-label="Filter reminder status">
@@ -1391,14 +1461,20 @@ body.locked .login-screen{display:flex}
      <option value="completed">Completed</option>
      <option value="cancelled">Cancelled</option>
     </select>
+    <button type="button" class="btn" onclick="openReminderModal({})"><span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Reminder</button>
    </div>
-   <div class="table-wrap"><table><thead><tr><th>Reminder Date</th><th>Type / Reference</th><th>Reminder Note</th><th>Status</th><th class="num-col no-print">Quick Actions</th></tr></thead><tbody id="onlyRemBody"><tr><td colspan="5" class="empty">Loading reminders...</td></tr></tbody></table></div>
+   <div class="table-wrap"><table><thead><tr><th>Reminder Date</th><th>Client / Reference</th><th>Reminder Note</th><th>Priority</th><th class="num-col no-print">Quick Actions</th></tr></thead><tbody id="onlyRemBody"><tr><td colspan="5" class="empty">Loading reminders...</td></tr></tbody></table></div>
    <div class="notice panel-notice">Includes standalone Dashboard reminders and booking-linked normal work reminders. Return, Payment, and Pickup reminders appear in their dedicated tabs.</div>
   </div>
  </div>
 
  <div id="tab-panel-return" role="tabpanel" aria-labelledby="tab-btn-return">
-  <div class="page-head"><div><div class="eyebrow">Bookings &amp; Follow-Ups</div><h1>Return Reminders</h1><p>Track overdue outfits, due-today returns, and deposits held on active rentals.</p></div></div>
+  <div class="page-head"><div><div class="eyebrow">Bookings &amp; Follow-Ups</div><h1>Return Reminders</h1><p>Track overdue outfits, due-today returns, and deposits held on active rentals.</p></div>
+   <div class="toolbar rem-head-actions no-print">
+    <div class="ico-field"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="reminderSearch" placeholder="Filter client, design or #ID..." aria-label="Filter return reminders" style="max-width:100%"></div>
+    <button type="button" class="btn" id="sendAllDueBtn" onclick="sendNextDueReminder()"><span class="material-symbols-outlined" aria-hidden="true">send</span><span id="sendAllDueLabel">Send All Due</span></button>
+   </div>
+  </div>
   <div class="grid stats">
    <div class="stat"><div class="stat-top">Overdue Returns <span class="material-symbols-outlined ico-err" aria-hidden="true">warning</span></div><div class="num neg" id="overdueCount">0</div><div class="hint">Return date has passed</div></div>
    <div class="stat"><div class="stat-top">Due Today <span class="material-symbols-outlined ico-warn" aria-hidden="true">schedule</span></div><div class="num warn" id="dueTodayCount">0</div><div class="hint">Return date is today</div></div>
@@ -1406,33 +1482,30 @@ body.locked .login-screen{display:flex}
    <div class="stat"><div class="stat-top">Deposits Held <span class="material-symbols-outlined ico-gold" aria-hidden="true">savings</span></div><div class="num" id="reminderDepositsHeld">₹0</div><div class="hint">On unreturned bookings</div></div>
   </div>
   <div class="panel panel-flush">
-   <div class="panel-title"><h3>Active Return Queue</h3><span class="status pending" id="reminderQueueBadge">0 Active</span></div>
+   <div class="panel-title"><h3>Active Return Queue <span class="rem-count" id="reminderQueueCount">(0)</span></h3><span class="status pending" id="reminderQueueBadge">0 Active</span></div>
    <div class="toolbar no-print" style="padding:14px 20px 0;margin-bottom:14px">
-    <div class="ico-field" style="flex:1;max-width:280px"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="reminderSearch" placeholder="Search customer, mobile or design..." style="max-width:100%"></div>
     <select id="reminderFilter"><option value="all">All upcoming &amp; overdue</option><option value="overdue">Overdue</option><option value="today">Due Today</option><option value="tomorrow">Due Tomorrow</option><option value="week">Next 7 Days</option></select>
     <input id="reminderDate" type="date" aria-label="Filter return date" style="max-width:170px">
     <button class="btn light" onclick="clearReminderFilters()">Clear Filters</button>
    </div>
-   <div class="table-wrap"><table><thead><tr><th>Customer &amp; Phone</th><th>Design</th><th>Due Date</th><th class="num-col">Balance Due</th><th class="num-col">Deposit Held</th><th>Status</th><th class="num-col no-print">Quick Actions</th></tr></thead><tbody id="reminderCards"><tr><td colspan="7" class="empty">Loading return reminders...</td></tr></tbody></table></div>
+   <div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Customer &amp; Phone</th><th>Garment</th><th>Due Date</th><th class="num-col">Deposit Held</th><th>Status</th><th class="num-col no-print">Quick Actions</th></tr></thead><tbody id="reminderCards"><tr><td colspan="7" class="empty">Loading return reminders...</td></tr></tbody></table></div>
    <div class="notice panel-notice">Reminders are based on the Return Date saved in each active booking. Deleted bookings in Trash are not included.</div>
   </div>
  </div>
 
  <div id="tab-panel-payment" role="tabpanel" aria-labelledby="tab-btn-payment" hidden>
-  <div class="page-head"><div><div class="eyebrow">Collections &amp; Balances</div><h1>Payment Reminders</h1><p>Track active bookings with pending rental balances to follow up and collect.</p></div></div>
   <div class="panel panel-flush">
-   <div class="panel-title"><h3>Pending Balance Queue</h3><span class="status booked" id="remPaymentTotalBadge">₹0 Pending</span></div>
+   <div class="panel-title"><h3>Payment Reminders <span class="rem-count" id="remPaymentHeaderCount">(0)</span></h3><span class="status booked" id="remPaymentTotalBadge">₹0 Pending</span></div>
    <div class="toolbar no-print" style="padding:14px 20px 0;margin-bottom:14px">
     <div class="ico-field" style="flex:1;max-width:280px"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="payRemSearch" placeholder="Search customer, mobile or design..." style="max-width:100%"></div>
    </div>
-   <div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Customer &amp; Phone</th><th>Garment</th><th>Pickup / Return</th><th class="num-col">Pending Balance</th><th>Status</th><th class="num-col no-print">Quick Actions</th></tr></thead><tbody id="payRemBody"><tr><td colspan="7" class="empty">Loading payment reminders...</td></tr></tbody></table></div>
+   <div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Customer &amp; Phone</th><th>Garment</th><th>Due Date</th><th class="num-col">Pending Balance</th><th>Status</th><th class="num-col no-print">Quick Actions</th></tr></thead><tbody id="payRemBody"><tr><td colspan="7" class="empty">Loading payment reminders...</td></tr></tbody></table></div>
   </div>
  </div>
 
  <div id="tab-panel-pickup" role="tabpanel" aria-labelledby="tab-btn-pickup" hidden>
-  <div class="page-head"><div><div class="eyebrow">Upcoming Dispatch</div><h1>Pickup Reminders</h1><p>Track today&rsquo;s and upcoming outfit pickups and remaining balance due on pickup.</p></div></div>
   <div class="panel panel-flush">
-   <div class="panel-title"><h3>Upcoming Pickups</h3><span class="status available" id="remPickupHeaderBadge">0 Upcoming</span></div>
+   <div class="panel-title"><h3>Pickup Reminders <span class="rem-count" id="remPickupHeaderCount">(0)</span></h3><span class="status available">Upcoming Pickups</span></div>
    <div class="toolbar no-print" style="padding:14px 20px 0;margin-bottom:14px">
     <div class="ico-field" style="flex:1;max-width:280px"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="pickupRemSearch" placeholder="Search customer, mobile or design..." style="max-width:100%"></div>
    </div>
@@ -1549,7 +1622,7 @@ body.locked .login-screen{display:flex}
       <input type="hidden" id="remExpectedUpdatedAt">
       <div class="form-grid">
         <div class="field full"><label for="remDate">Reminder Date *</label><input id="remDate" type="date" required></div>
-        <div class="field full"><label for="remNote">Reminder Note *</label><textarea id="remNote" maxlength="500" required placeholder="Enter reminder details..."></textarea></div>
+        <div class="field full"><label for="remNote">Reminder Note *</label><textarea id="remNote" maxlength="500" required placeholder="Enter reminder details..." oninput="updateRemNoteCount()"></textarea><small class="muted" id="remNoteCount" style="align-self:flex-end;font-size:11.5px">0/500</small></div>
       </div>
       <div class="form-actions" style="justify-content:space-between">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1647,6 +1720,7 @@ body.locked .login-screen{display:flex}
     <form id="itemReturnForm">
       <input type="hidden" id="itemReturnBookingId">
       <div class="form-grid">
+        <div class="field full" id="itemReturnListWrap" style="display:none"><label>Rental designs returned now *</label><div class="bk-return-list" id="itemReturnList"></div></div>
         <div class="field full"><label for="itemReturnModalDate">Actual Return Date *</label><input id="itemReturnModalDate" type="date" required></div>
         <div class="field full"><label for="itemReturnModalNote">Return Notes / Condition (Optional)</label><textarea id="itemReturnModalNote" maxlength="500" placeholder="e.g. Returned in good condition, no damage"></textarea></div>
         <div class="field full"><label for="itemReturnModalStaff">Received By (Staff)</label><input id="itemReturnModalStaff" type="text" readonly></div>
@@ -1784,7 +1858,9 @@ let workReminders=[];
 let remindersUnavailable=false;
 let remindersStatusMsg='';
 const remBusyIds=new Set();
-let newBkRemEnabled=false;
+let newBkReminders=[]; // reminder rows in the new-booking form: {key,date,initDate,note}
+let newBkRemSeq=0;
+let remModalSlot=null;
 let adminTrashPin='';
 let trashLoadError='';
 const trashBusyIds=new Set();
@@ -2012,6 +2088,17 @@ const DEFINITIVE_RPC_ERROR_MESSAGES=new Map([
   'Idempotency key was already used with a different booking payload',
   'Booking ID already exists'
  ])],
+ ['P2080',new Set(['This booking has itemised designs. Reload the CRM page and try again.'])],
+ ['P2081',new Set([
+  'Select at least one design',
+  'A booking can have at most 50 designs',
+  'The same design cannot be added twice',
+  'Pickup and return dates are required for every rental',
+  'Returned items cannot be removed or changed',
+  'Enter a price for every design',
+  'Select rental items from this booking'
+ ])],
+ ['P2082',new Set(['A design price changed. Refresh and review the booking.'])],
  ['P2015',new Set([
   'Booking was not found or is not accessible',
   'Expense was not found or is not accessible',
@@ -2043,7 +2130,7 @@ const DEFINITIVE_RPC_ERROR_MESSAGES=new Map([
   'A permanent deletion reason of at most 500 characters is required'
  ])],
  ['P2040',new Set(['Payment and refund history is append-only and cannot be erased or modified'])],
- ['P2041',new Set(['Booking is already marked returned'])],
+ ['P2041',new Set(['Booking is already marked returned','A selected item is already marked returned'])],
  ['P2050',new Set([
   'Admin authorization is required for permanent deletion',
   'Admin authorization is required to view the deletion audit log',
@@ -2303,7 +2390,7 @@ function rowToBooking(r){
  let cp=r.cash_paid!=null?round2(Number(r.cash_paid)):0;
  if(gp===0&&cp===0&&adv>0){gp=pm==='gpay'?adv:0;cp=pm==='cash'?adv:0}
  const rentalPricing=rentalPricingFromRow(r);
- return {
+ return attachBookingItems({
   id:String(r.id),
   customer:r.customer||'',
   mobile:r.mobile||'',
@@ -2336,7 +2423,7 @@ function rowToBooking(r){
   deletionReason:r.deletion_reason||'',
   createdAt:r.created_at||new Date().toISOString(),
   updatedAt:r.updated_at||r.created_at||''
- };
+ },r.booking_items);
 }
 function rentalPricingFromRow(r){
  const price=round2(Number(r.price||0));
@@ -2454,6 +2541,17 @@ async function fetchAllRows(client,table,columns,orderCols,pageSize=500){
  }
  return {data:rows,error:null};
 }
+/* Bookings and their items are read in one request, so a booking never appears without its items. */
+async function fetchBookingRows(client){
+ const order=[['created_at',false],['id',true]];
+ const res=await fetchAllRows(client,'bookings',`${BOOKING_SELECT_COLS},booking_items(${BOOKING_ITEM_COLS})`,order);
+ if(res.error&&(res.error.code==='PGRST200'||isMissingRelationError(res.error))){
+  bookingItemsUnavailable=true;
+  return fetchAllRows(client,'bookings',BOOKING_SELECT_COLS,order);
+ }
+ if(!res.error)bookingItemsUnavailable=false;
+ return res;
+}
 async function syncFromCloud(quiet=false,forceRender=false){
  if(!sb)return false;
  if(isSyncing){
@@ -2476,7 +2574,7 @@ async function syncFromCloud(quiet=false,forceRender=false){
     try{
      const client=sb;
      const [bRes,eRes,dRes,rRes,sRes,cRes]=await Promise.allSettled([
-      fetchAllRows(client,'bookings',BOOKING_SELECT_COLS,[['created_at',false],['id',true]]),
+      fetchBookingRows(client),
       fetchAllRows(client,'expenses',EXPENSE_SELECT_COLS,[['exp_date',false],['created_at',false],['id',true]]),
       fetchAllRows(client,'design_numbers',DESIGN_SELECT_COLS,[['category',true],['design_number',true],['id',true]]),
       fetchAllRows(client,'reminders',REMINDER_SELECT_COLS,[['reminder_date',true],['created_at',false],['id',true]]),
@@ -2584,7 +2682,7 @@ async function syncFromCloud(quiet=false,forceRender=false){
      }
 
      const sig=[
-      all.length,all.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.price,x.originalPrice,x.discountType,x.discountValue,x.discountAmount,x.advance,x.deposit,x.depositRefunded,x.depositReturned?1:0,x.returned?1:0,x.actualReturnDate||'',Array.isArray(x.paymentLog)?x.paymentLog.length:0,x.deletedAt||''].join(':')).join('|'),
+      all.length,all.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.price,x.originalPrice,x.discountType,x.discountValue,x.discountAmount,x.advance,x.deposit,x.depositRefunded,x.depositReturned?1:0,x.returned?1:0,x.actualReturnDate||'',Array.isArray(x.paymentLog)?x.paymentLog.length:0,x.deletedAt||'',x.isItemized?itemsSignature(x.items)+x.items.map(it=>it.returned?1:0).join(''):''].join(':')).join('|'),
       expenses.length,expenseTrash.length,expenses.map(x=>[x.id,x.updatedAt||x.createdAt||'',x.amount,x.paymentMethod,x.expDate].join(':')).join('|'),
       expenseTrash.map(x=>x.id+':'+(x.deletedAt||'')).join('|'),
       expensesUnavailable?'1':'0',expensesStatusMsg,
@@ -2687,13 +2785,9 @@ function rentalDiscountDescription(booking){
  if(booking.discountType==='fixed')return `Fixed amount (−${money(amount)})`;
  return `Final / net price (−${money(amount)})`;
 }
-function rentalPricingHTML(booking){
- const discount=rentalDiscountDescription(booking);
- if(!discount)return `<div class="booking-field"><label>Net Rental Price</label><strong>${money(booking.price)}</strong></div>`;
- return `<div class="booking-field"><label>Original Rent</label><strong>${money(booking.originalPrice)}</strong></div><div class="booking-field"><label>Discount</label><strong>${esc(discount)}</strong></div><div class="booking-field"><label>Net Rental Price</label><strong>${money(booking.price)}</strong></div>`;
-}
 function rentalPricingText(booking){
  const discount=rentalDiscountDescription(booking);
+ if(booking.isItemized)return `Designs Total: ${money(booking.originalPrice)}\nDiscount: ${discount}\nNet Total: ${money(booking.price)}`;
  return discount?`Original Rent: ${money(booking.originalPrice)}\nDiscount: ${discount}\nNet Rental Price: ${money(booking.price)}`:`Rental: ${money(booking.price)}`;
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -3012,7 +3106,7 @@ function updateRentalPricingUI(){
  discountValueInput.required=!isNoDiscount;
  discountValueInput.max=type==='percentage'?'100':'';
  label.textContent=type==='percentage'?'Discount Value (%)':type==='fixed'?'Discount Value (₹)':type==='final'?'Final / Net Price (₹)':'Discount Value';
- help.textContent=type==='percentage'?'Enter a percentage from 0 to 100.':type==='fixed'?'Enter a discount up to the original rental price.':type==='final'?'Enter the final rental price.':'No discount applied.';
+ help.textContent=type==='percentage'?'Enter a percentage from 0 to 100.':type==='fixed'?'Enter a discount up to the items total.':type==='final'?'Enter the final booking price.':'No discount applied.';
  const pricing=calculateRentalPricing(originalRentalPriceInput.value,type,discountValueInput.value);
  originalRentalPriceInput.setCustomValidity(pricing.valid?'':pricing.error);
  discountValueInput.setCustomValidity(pricing.valid||isNoDiscount?'':pricing.error);
@@ -3020,7 +3114,7 @@ function updateRentalPricingUI(){
  errorEl.hidden=pricing.valid;
  resultEl.classList.toggle('invalid',!pricing.valid);
  document.getElementById('finalRentalPrice').textContent=pricing.valid?money(pricing.price):'—';
- document.getElementById('discountBreakdown').textContent=!pricing.valid?'Correct the pricing values to see the final rental price.':pricing.discountAmount>0?`${type==='percentage'?`${pricing.discountValue}%`:type==='fixed'?'Fixed amount':'Final price'} · save ${money(pricing.discountAmount)}`:'No discount applied.';
+ document.getElementById('discountBreakdown').textContent=!pricing.valid?'Correct the pricing values to see the final booking price.':pricing.discountAmount>0?`${type==='percentage'?`${pricing.discountValue}%`:type==='fixed'?'Fixed amount':'Final price'} · save ${money(pricing.discountAmount)}`:'No discount applied.';
  updateBookingBalanceWell(pricing);
  return pricing;
 }
@@ -3041,7 +3135,7 @@ discountTypeInput.addEventListener('change',updateRentalPricingUI);
 discountValueInput.addEventListener('input',updateRentalPricingUI);
 advanceInput.addEventListener('input',()=>updateBookingBalanceWell());
 updateRentalPricingUI();
-[advanceInput,depositInput,gpayPaidInput,cashPaidInput,document.getElementById('collectGpay'),document.getElementById('collectCash')].forEach(bindZeroClear);
+[advanceInput,gpayPaidInput,cashPaidInput,document.getElementById('collectGpay'),document.getElementById('collectCash')].forEach(bindZeroClear);
 function syncSplitInputsUI(){
  const isSplit=paymentMethodEl.value==='split';
  splitPayFieldsEl.style.display=isSplit?'block':'none';
@@ -3049,12 +3143,6 @@ function syncSplitInputsUI(){
  if(isSplit)advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
  updateBookingBalanceWell();
 }
-depositInput.addEventListener('input',()=>{
- if(document.getElementById('editId').value&&bookingEditSnapshot){
-  const deposit=round2(Number(depositInput.value||0));
-  updateEditDepositReturnUI({...bookingEditSnapshot,deposit});
- }
-});
 paymentMethodEl.addEventListener('change',()=>{
  if(paymentMethodEl.value==='split'){
   const cur=Number(advanceInput.value||0);
@@ -3068,7 +3156,7 @@ paymentMethodEl.addEventListener('change',()=>{
  if(paymentMethodEl.value==='split')advanceInput.value=String(Number(gpayPaidInput.value||0)+Number(cashPaidInput.value||0));
  updateBookingBalanceWell();
 }));
-document.getElementById('bookDate').value=today();document.getElementById('advanceDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
+document.getElementById('advanceDate').value=today();document.getElementById('checkFrom').value=today();document.getElementById('checkTo').value=today();document.getElementById('quickDate').value=today();
 const pickerState={};
 function normDesign(s){return String(s||'').trim().replace(/\s+/g,' ')}
 function mountDesignPicker(mountId,prefix,required){
@@ -3077,11 +3165,10 @@ function mountDesignPicker(mountId,prefix,required){
  const star=required?' *':'';
  const PICKER_CATS={
   quick:['saree','choli','navratri','other'],
-  booking:['saree','choli','navratri','other'],
   check:['saree','choli','navratri','other']
  };
  const PICKER_DEFAULT_CAT={quick:'saree',check:'saree'};
- const cats=PICKER_CATS[prefix]||PICKER_CATS.booking;
+ const cats=PICKER_CATS[prefix]||PICKER_CATS.check;
  const defaultCat=PICKER_DEFAULT_CAT[prefix]||'';
  const catLabel={all:'All Categories',saree:'Saree',choli:'Choli',navratri:'Navratri',other:'Other'};
  const tabs=cats.map(c=>`<button type="button" class="cat-tab" data-cat="${c}" aria-pressed="false">${catLabel[c]}</button>`).join('');
@@ -3170,7 +3257,7 @@ function selectPickerCategory(prefix,cat,focusField=false){
  if(focusField)sel.focus();
 }
 function refreshDesignPickers(){
- ['check','booking'].forEach(prefix=>{
+ ['check'].forEach(prefix=>{
   const cat=(pickerState[prefix]||{}).cat||'';
   if(!cat)return;
   if(cat==='other'||cat==='all'){
@@ -3189,6 +3276,7 @@ function refreshDesignPickers(){
  });
  updateQuickDesignList();
  updateQuickPrices();
+ refreshBookingItemCatalog();
 }
 function getPickerDesign(prefix){
  const cat=(pickerState[prefix]||{}).cat||'';
@@ -3205,39 +3293,6 @@ function getPickerDesign(prefix){
  const catLabel=DESIGN_CATEGORY_LABELS[cat]||cat;
  if(!num){if(sel)sel.focus();return {ok:false,error:`Please enter or select a ${catLabel} design number.`,value:''}}
  return {ok:true,value:`${catLabel} ${num}`};
-}
-function setPickerDesign(prefix,rawDesign){
- const val=normDesign(rawDesign);
- if(!val){
-  const inp=document.getElementById(prefix+'DesignOther');
-  if(inp)inp.value='';
-  selectPickerCategory(prefix,'',false);
-  return;
- }
- const m=val.match(/^(all categories|saree|choli|navratri choli|navratri)\s+(\S+)$/i);
- let cat='',num='';
- if(m){
-  const labelKey=canonicalDesignCategory(m[1].toLowerCase().replace(/\s+/g,'_'));
-  if(labelKey==='all_categories'){
-   cat='all';num=m[2];
-  }else if(Object.prototype.hasOwnProperty.call(DESIGN_CATEGORY_LABELS,labelKey)){
-   cat=labelKey;num=m[2];
-  }
- }else if(/^\d+$/.test(val)){
-  const hit=designNumbers.find(d=>d.designNumber===val);
-  if(hit){cat=hit.category;num=val}
- }
- if(cat==='all'){
-  selectPickerCategory(prefix,'all',false);
-  document.getElementById(prefix+'DesignOther').value=num;
- }else if(cat){
-  selectPickerCategory(prefix,cat,false);
-  const sel=document.getElementById(prefix+'DesignSelect');
-  if(sel)sel.value=num;
- }else{
-  selectPickerCategory(prefix,'other',false);
-  document.getElementById(prefix+'DesignOther').value=val;
- }
 }
 function updateQuickDesignList(){
  const list=document.getElementById('quickDesignList');
@@ -3330,48 +3385,387 @@ function updateQuickPrices(){
   fallback.style.display='';
  }
 }
-mountDesignPicker('bookingPickerMount','booking',true);
 mountDesignPicker('checkPickerMount','check',true);
 
 function resolveDesignParts(rawDesign){
  const val=normDesign(rawDesign).toLowerCase();
  if(!val)return null;
- const m=val.match(/^(all categories|saree|choli|navratri choli|navratri)\s+(\S+)$/);
+ const m=val.match(/^(all categories|saree|choli|navratri choli|navratri|other)\s+(\S+)$/);
  if(m){
   if(m[1]==='all categories')return {all:true,num:m[2]};
   const k=canonicalDesignCategory(m[1].replace(' ','_'));
   return {cat:k,num:m[2]};
  }
  if(/^\d+$/.test(val)){
-  const hit=designNumbers.find(d=>d.designNumber.toLowerCase()===val);
+  // A bare number is how "Other" designs are stored, so prefer that category.
+  const hits=designNumbers.filter(d=>d.designNumber.toLowerCase()===val);
+  const hit=hits.find(d=>d.category==='other')||hits[0];
   if(hit)return {cat:hit.category,num:val};
  }
  return null;
 }
-function overlaps(aStart,aEnd,bStart,bEnd){return aStart<=bEnd&&bStart<=aEnd}
-function conflicts(design,from,to,excludeId=''){
+/* A rental holds its design from pickup until the day before return: the design comes back on the
+   return date and may go out again that day. A same-day rental holds that one day. */
+function lastHeldDay(from,to){return to>from?shiftDateKey(to,-1):from}
+function overlaps(aStart,aEnd,bStart,bEnd){return aStart<=lastHeldDay(bStart,bEnd)&&bStart<=lastHeldDay(aStart,aEnd)}
+/* Every active rental of a design; bookDate/returnDate/returned are those of the matching item. */
+function designRentals(design,excludeId='',designId=null){
  const target=normDesign(design).toLowerCase();
  const targetParts=resolveDesignParts(design);
  const isAll=Boolean(targetParts&&targetParts.all);
- const allNum=isAll?targetParts.num:null;
- return bookings.filter(b=>{
-  if(b.id===excludeId)return false;
-  if(!overlaps(from,to,b.bookDate,b.returnDate||b.bookDate))return false;
-  if(isAll){
-   const parts=resolveDesignParts(b.design);
-   if(!parts)return false;
-   if(parts.all)return parts.num===allNum;
-   if(parts.cat)return parts.num===allNum;
-   return false;
+ const targetId=isAll?null:(designId||(catalogDesignForLabel(design)||{}).id||null);
+ const sameDesign=label=>{
+  const parts=resolveDesignParts(label);
+  if(isAll)return Boolean(parts)&&parts.num===targetParts.num;
+  if(targetParts&&targetParts.cat&&parts&&parts.cat&&parts.cat===targetParts.cat&&parts.num===targetParts.num)return true;
+  return normDesign(label).toLowerCase()===target;
+ };
+ const hits=[];
+ for(const b of bookings){
+  if(b.id===excludeId)continue;
+  for(const it of b.items){
+   const end=it.ret||it.pickup;
+   if(it.designId&&targetId?it.designId!==targetId:!sameDesign(it.label))continue;
+   hits.push({...b,bookDate:it.pickup,returnDate:end,returned:it.returned});
   }
-  const parts=resolveDesignParts(b.design);
-  if(targetParts&&targetParts.cat){
-   return (Boolean(parts&&parts.cat)&&parts.cat===targetParts.cat&&parts.num===targetParts.num)
-    ||normDesign(b.design).toLowerCase()===target;
-  }
-  return normDesign(b.design).toLowerCase()===target;
+ }
+ return hits;
+}
+/* Rentals that make a design unavailable for these dates. */
+function conflicts(design,from,to,excludeId='',designId=null){
+ if(!from||!to)return [];
+ return designRentals(design,excludeId,designId).filter(r=>overlaps(from,to,r.bookDate,r.returnDate));
+}
+/* Bookable, but staff must check: the design is not back yet, or it changes hands on the same day. */
+function rentalHandoverNote(design,from,to,excludeId='',designId=null){
+ if(!from||!to)return '';
+ const list=designRentals(design,excludeId,designId).filter(r=>!overlaps(from,to,r.bookDate,r.returnDate));
+ const notes=[];
+ const before=list.filter(r=>!r.returned&&r.returnDate<=from).sort((a,b)=>b.returnDate.localeCompare(a.returnDate));
+ const late=before.find(r=>r.returnDate<today());
+ const same=before.find(r=>r.returnDate===from&&r!==late);
+ if(late)notes.push(`Not returned yet: ${late.customer} (due ${prettyDate(late.returnDate)}). Get it back before giving it again.`);
+ if(same)notes.push(`${same.customer} returns it on the same day (${prettyDate(from)}). Give it only after it is back.`);
+ const next=to>from&&list.find(r=>r.bookDate===to&&!r.returned);
+ if(next)notes.push(`${next.customer} picks it up on ${prettyDate(to)}. It must come back that morning.`);
+ return notes.join(' ');
+}
+/* Booking items: one booking holds one or more catalog designs, each rented for its own dates.
+   A booking without booking_items rows is an older single-design rental; it is shown as one
+   virtual "legacy" item and is still saved through the original single-design RPCs. */
+let bookingItemsUnavailable=false;
+let bookingItems=[];
+let bookingItemSeq=0;
+const BOOKING_ITEM_COLS='id,position,design_id,category,design_number,price,pickup_date,return_date,deposit,returned,returned_at,actual_return_date';
+function designLabel(category,number){return category==='other'?String(number):`${DESIGN_CATEGORY_LABELS[category]||category} ${number}`}
+function itemName(it){return it.legacy||it.category!=='other'?it.label:`Other ${it.designNumber}`}
+function catalogDesignForLabel(label){
+ const parts=resolveDesignParts(label);
+ if(parts&&parts.all)return null;
+ if(parts&&parts.cat)return designNumbers.find(d=>d.category===parts.cat&&d.designNumber.toLowerCase()===parts.num)||null;
+ const low=normDesign(label).toLowerCase();
+ return designNumbers.find(d=>designLabel(d.category,d.designNumber).toLowerCase()===low)||null;
+}
+function rowToBookingItem(r){
+ return {
+  id:String(r.id),
+  legacy:false,
+  designId:r.design_id||null,
+  category:r.category,
+  designNumber:r.design_number,
+  label:designLabel(r.category,r.design_number),
+  price:round2(r.price),
+  pickup:r.pickup_date||'',
+  ret:r.return_date||'',
+  deposit:round2(r.deposit),
+  returned:Boolean(r.returned),
+  returnedAt:r.returned_at||null,
+  actualReturnDate:r.actual_return_date||null
+ };
+}
+function attachBookingItems(b,rows){
+ const list=Array.isArray(rows)?[...rows].sort((x,y)=>x.position-y.position).map(rowToBookingItem):[];
+ b.isItemized=list.length>0;
+ if(!b.isItemized){
+  b.items=[{id:null,legacy:true,designId:null,category:'',designNumber:'',label:b.design,price:b.originalPrice,pickup:b.bookDate,ret:b.returnDate,deposit:b.deposit,returned:b.returned,returnedAt:b.returnedAt,actualReturnDate:b.actualReturnDate}];
+  return b;
+ }
+ b.items=list;
+ b.design=list.map(itemName).join(' + ');
+ b.returnDate=list.reduce((m,it)=>it.ret>m?it.ret:m,'');
+ return b;
+}
+function pendingRentals(b){return b.items.filter(it=>!it.returned)}
+function hasPendingReturn(b){return pendingRentals(b).length>0}
+function itemsTotal(items){return round2(items.reduce((s,it)=>s+Number(it.price||0),0))}
+/* Deposit that may be refunded now: only for rentals that are back. */
+function refundableDepositNow(b){
+ const remaining=remainingRefundableDeposit(b);
+ if(!b.isItemized||b.returned)return b.returned?remaining:0;
+ const back=round2(b.items.filter(it=>it.returned).reduce((s,it)=>s+it.deposit,0));
+ return round2(Math.min(remaining,Math.max(0,back-round2(b.depositRefunded))));
+}
+function returnDateText(b){return prettyDate(b.returnDate||b.bookDate)}
+function groupItems(items,field){
+ const map=new Map();
+ items.forEach(it=>{if(!map.has(it[field]))map.set(it[field],[]);map.get(it[field]).push(it)});
+ return [...map.entries()];
+}
+/* Reminder rows: one per booking and due date, naming only the designs due on that date. */
+function returnTasks(list){
+ return list.flatMap(b=>{
+  if(!b.isItemized)return b.returnDate&&!b.returned?[b]:[];
+  return groupItems(pendingRentals(b),'ret').map(([ret,items])=>({...b,design:items.map(itemName).join(' + '),returnDate:ret,bookDate:items.map(it=>it.pickup).sort()[0],taskItems:items.length}));
  });
 }
+function pickupTasks(list){
+ return list.flatMap(b=>{
+  if(!b.isItemized)return [b];
+  return groupItems(b.items,'pickup').map(([pickup,items])=>({...b,design:items.map(itemName).join(' + '),bookDate:pickup,returnDate:items.map(it=>it.ret).sort().pop()||'',returned:items.every(it=>it.returned),taskItems:items.length}));
+ });
+}
+function itemDatesText(it){return `${prettyDate(it.pickup)} – ${prettyDate(it.ret||it.pickup)}`}
+function bookingItemsHTML(b){
+ if(!b.isItemized)return '';
+ const cards=b.items.map((it,i)=>{
+  const state=it.returned?`<span class="status available">RETURNED${it.actualReturnDate?' '+esc(prettyDate(it.actualReturnDate)):''}</span>`:'<span class="status pending">NOT RETURNED</span>';
+  return `<div class="rec-item"><div class="rec-item-main"><div><b>Item ${i+1}:</b> ${esc(itemName(it))} (${esc(dateRangeText(it.pickup,it.ret))})</div><div class="rec-item-tags">${state}${it.deposit>0?`<small>Deposit ${money(it.deposit)}</small>`:''}</div></div><strong class="mono">${money(it.price)}</strong></div>`;
+ }).join('');
+ return `<div class="rec-items"><div class="rec-items-head"><span>Booked Items (${b.items.length})</span><span>Rent total ${money(itemsTotal(b.items))}</span></div><div class="rec-items-grid">${cards}</div></div>`;
+}
+/* "24 Dec → 27 Dec 2026"; the first year is shown only when the years differ. */
+function dateRangeText(from,to){
+ if(!to||to===from)return prettyDate(from);
+ const start=prettyDate(from);
+ return `${from.slice(0,4)===to.slice(0,4)?start.replace(/\s*\d{4}$/,''):start} → ${prettyDate(to)}`;
+}
+function itemsSignature(items){
+ return JSON.stringify(items.map(it=>[it.id||'',it.legacy?it.label:(it.designId||it.label),round2(it.price),it.pickup,it.ret||'',round2(it.deposit)]));
+}
+/* Booking-level fields that follow from the items. */
+function applyItemTotals(b){
+ b.design=b.items.map(itemName).join(' + ');
+ b.bookDate=b.items.map(it=>it.pickup).sort()[0];
+ b.returnDate=b.items.map(it=>it.ret||it.pickup).sort().pop();
+ b.deposit=round2(b.items.reduce((s,it)=>s+Number(it.deposit||0),0));
+ const total=round2(b.items.reduce((s,it)=>s+Number(it.price||0),0));
+ const pricing=calculateRentalPricing(total,b.discountType,b.discountValue);
+ if(!pricing.valid)throw new Error(pricing.error);
+ ['price','originalPrice','discountType','discountValue','discountAmount'].forEach(k=>{b[k]=pricing[k]});
+ return b;
+}
+function bookingItemsPayload(items){
+ return items.map(it=>({
+  ...(it.id?{id:it.id}:{}),
+  ...(it.legacy?{legacy:true}:{}),
+  design_id:it.designId||null,
+  price:round2(it.price),
+  pickup_date:it.pickup,
+  return_date:it.ret,
+  deposit:round2(it.deposit)
+ }));
+}
+function itemClashText(it,excludeId){
+ if(!it.label||!it.pickup||(!it.ret&&!it.legacy)||(it.returned&&!it.legacy))return '';
+ const hits=conflicts(it.label,it.pickup,it.ret||it.pickup,excludeId,it.designId);
+ if(!hits.length)return '';
+ const h=hits[0];
+ return `${itemName(it)} is already booked ${prettyDate(h.bookDate)} – ${prettyDate(h.returnDate)} (${h.customer}).`;
+}
+
+function itemHandoverNote(it,excludeId){
+ if(!it.label||it.returned)return '';
+ return rentalHandoverNote(it.label,it.pickup,it.ret||it.pickup,excludeId,it.designId);
+}
+
+/* ---- Booking form: item cards ---- */
+const BOOKING_CATEGORIES=['saree','choli','navratri','other'];
+let bookingCatalogSig='';
+let bookingLastReturn=''; // return date last used in this form; the default for new rental cards
+function catalogPrice(designId){
+ const d=designNumbers.find(x=>x.id===designId);
+ return d?d.rentPrice:null;
+}
+function hasBookingDesign(it){return Boolean(it.designId||it.label)}
+function itemPriceLocked(it){return !it.legacy&&catalogPrice(it.designId)!==null}
+function toFormItem(it){
+ const match=it.legacy?catalogDesignForLabel(it.label):null;
+ const parts=it.legacy?resolveDesignParts(it.label):null;
+ const item={...it,designId:it.designId||(match?match.id:null),category:it.category||(match?match.category:(parts&&parts.cat)||'other'),key:++bookingItemSeq};
+ item.saved={...item};
+ return item;
+}
+function blankBookingItem(){
+ const first=bookingItems[0];
+ return {key:++bookingItemSeq,id:null,legacy:false,designId:null,category:'',designNumber:'',label:'',price:'',pickup:first?first.pickup:today(),ret:bookingLastReturn,deposit:0,returned:false,saved:null};
+}
+function setBookingItems(items){bookingLastReturn=(items.find(it=>it.ret)||{}).ret||'';bookingItems=items.length?items.map(toFormItem):[];if(!bookingItems.length)bookingItems=[blankBookingItem()];renderBookingItems()}
+function bookingItemsBlocked(){
+ if(!bookingItemsUnavailable)return false;
+ showToast('Multiple designs need the booking items database update first.',5000);
+ return true;
+}
+function isSavedDesign(it){return Boolean(it.saved&&it.label&&it.label===it.saved.label)}
+/* Fills the price and return date after the design changes. */
+function applyBookingItemDesign(it){
+ const original=isSavedDesign(it);
+ it.legacy=Boolean(original&&it.saved.legacy);
+ const price=original?it.saved.price:catalogPrice(it.designId);
+ it.price=price===null?'':price;
+ if(!it.ret)it.ret=(it.saved&&it.saved.ret)||bookingLastReturn;
+}
+/* value is a catalog design id, 'saved' for the design already stored in this booking, or ''. */
+function setBookingItemDesign(it,value){
+ const d=designNumbers.find(x=>x.id===value);
+ const src=it.saved&&(value==='saved'||(d&&d.id===it.saved.designId))?it.saved:null;
+ it.designId=src?src.designId:d?d.id:null;
+ it.designNumber=src?src.designNumber:d?d.designNumber:'';
+ it.label=src?src.label:d?designLabel(d.category,d.designNumber):'';
+ applyBookingItemDesign(it);
+}
+/* Used by "Book Slot": fills the empty card, or adds a new one. */
+function addBookingItem(design,pickup,ret){
+ if(!design)return;
+ if(bookingItems.some(it=>it.designId===design.id)){showToast(`${designLabel(design.category,design.designNumber)} is already in this booking.`);return}
+ let it=bookingItems.find(x=>!hasBookingDesign(x));
+ if(!it){
+  if(bookingItemsBlocked())return;
+  it=blankBookingItem();
+  bookingItems.push(it);
+ }
+ it.category=design.category;
+ if(pickup)it.pickup=pickup;
+ if(ret)it.ret=bookingLastReturn=ret;
+ setBookingItemDesign(it,design.id);
+ renderBookingItems();
+}
+function bookingItemThumbHTML(it){
+ const d=designNumbers.find(x=>x.id===it.designId);
+ const url=d&&d.thumbnailPath?getCachedThumbnailSignedUrl(d.thumbnailPath):'';
+ return url?`<img src="${esc(url)}" alt="${esc(itemName(it))}">`:`<span class="material-symbols-outlined" aria-hidden="true">${d&&!d.imagePath?'image_not_supported':'checkroom'}</span>`;
+}
+function bookingDesignOptions(it){
+ if(!it.category)return '<option value="">Select category first</option>';
+ const cat=DESIGN_CATEGORY_LABELS[it.category]||it.category;
+ const list=designNumbers.filter(d=>d.category===it.category);
+ const used=new Set(bookingItems.filter(x=>x!==it).map(x=>x.designId));
+ const keep=it.saved&&it.saved.category===it.category&&!list.some(d=>d.id===it.saved.designId);
+ return `<option value="">${list.length?`Select ${esc(cat)} design`:`No ${esc(cat)} designs in catalog`}</option>`
+  +(keep?`<option value="saved"${isSavedDesign(it)?' selected':''}>${esc(it.saved.label)}</option>`:'')
+  +list.map(d=>`<option value="${esc(d.id)}"${d.id===it.designId?' selected':''}${used.has(d.id)?' disabled':''}>${esc(d.designNumber)} (${esc(cat)})</option>`).join('');
+}
+function renderBookingItems(){
+ const list=document.getElementById('bookingItemsList');
+ if(!list)return;
+ bookingCatalogSig=designNumbers.map(d=>[d.id,d.category,d.designNumber,d.rentPrice,d.buyPrice].join(':')).join('|');
+ list.innerHTML=bookingItems.map((it,i)=>{
+  const dis=it.returned?' disabled':'';
+  const disDates=it.returned&&!it.legacy?' disabled':'';
+  const id=f=>`bkItem${it.key}${f}`;
+  const locked=itemPriceLocked(it);
+  const cats=BOOKING_CATEGORIES.map(c=>`<button type="button" class="cat-tab${it.category===c?' active':''}" data-bk-cat="${c}" aria-pressed="${it.category===c}"${dis}>${esc(DESIGN_CATEGORY_LABELS[c]||c)}</button>`).join('');
+  const date=(f,key,label)=>`<div class="field bk-c4"><label for="${id(f)}">${label} *</label><input id="${id(f)}" type="date" data-bk-field="${key}" value="${esc(it[key])}"${disDates}></div>`;
+  return `<article class="bk-item" data-bk-key="${it.key}">
+   <div class="bk-item-head">
+    <div class="bk-item-thumb">${bookingItemThumbHTML(it)}</div>
+    <div class="bk-item-title"><span>Item #${i+1}</span><strong>${hasBookingDesign(it)?esc(itemName(it)):'No design selected'}</strong>${it.returned?'<small>Returned</small>':''}</div>
+    ${bookingItems.length>1?`<button type="button" class="bk-remove" data-bk-remove aria-label="Remove item ${i+1}"${dis}><span class="material-symbols-outlined" aria-hidden="true">delete_outline</span><span>Remove</span></button>`:''}
+   </div>
+   <div class="bk-item-fields">
+    <div class="field bk-c5"><label>Category *</label><div class="cat-tabs bk-cats" role="group" aria-label="Category for item ${i+1}">${cats}</div></div>
+    <div class="field bk-c4"><label for="${id('N')}">Design Number *</label><select id="${id('N')}" data-bk-design${it.category&&!it.returned?'':' disabled'}>${bookingDesignOptions(it)}</select></div>
+    <div class="field bk-c3"><label for="${id('A')}">Rental Price (₹) *</label><input id="${id('A')}" type="number" min="0" step="0.01" inputmode="decimal" data-bk-field="price" value="${esc(it.price)}"${locked||!hasBookingDesign(it)?' readonly title="Price from the design catalog"':' placeholder="Enter price"'}></div>
+    ${date('P','pickup','Pickup Date')}${date('R','ret','Return Date')}<div class="field bk-c4"><label for="${id('D')}">Security Deposit (₹)</label><input id="${id('D')}" type="number" min="0" step="0.01" inputmode="decimal" data-bk-field="deposit" value="${esc(it.deposit)}"></div>
+   </div>
+   <div class="bk-warn" data-bk-clash role="status"></div>
+   <div class="bk-note" data-bk-handover role="status"></div>
+  </article>`;
+ }).join('');
+ const paths=bookingItems.map(it=>(designNumbers.find(d=>d.id===it.designId)||{}).thumbnailPath).filter(p=>p&&!getCachedThumbnailSignedUrl(p));
+ if(paths.length&&sb)ensureThumbnailSignedUrls(paths).then(ok=>{
+  if(ok)bookingItems.forEach(it=>{const el=list.querySelector(`[data-bk-key="${it.key}"] .bk-item-thumb`);if(el)el.innerHTML=bookingItemThumbHTML(it)});
+ }).catch(()=>{});
+ recalcBookingItems();
+}
+/* After a sync: show new catalog designs and prices, but never while a card is being edited. */
+function refreshBookingItemCatalog(){
+ const list=document.getElementById('bookingItemsList');
+ if(!list||list.contains(document.activeElement))return;
+ const before=bookingCatalogSig;
+ if(designNumbers.map(d=>[d.id,d.category,d.designNumber,d.rentPrice,d.buyPrice].join(':')).join('|')===before)return;
+ bookingItems.forEach(it=>{if(it.designId&&!isSavedDesign(it)&&catalogPrice(it.designId)!==null)it.price=catalogPrice(it.designId)});
+ renderBookingItems();
+}
+function recalcBookingItems(){
+ const editing=document.getElementById('editId').value;
+ const count=bookingItems.length;
+ originalRentalPriceInput.value=String(itemsTotal(bookingItems));
+ depositInput.value=String(round2(bookingItems.reduce((s,it)=>s+Number(it.deposit||0),0)));
+ document.getElementById('bookingItemCount').textContent=`${count} Item${count===1?'':'s'}`;
+ document.querySelectorAll('#bookingItemsList .bk-item').forEach(card=>{
+  const it=bookingItems.find(x=>String(x.key)===card.dataset.bkKey);
+  if(!it)return;
+  const clash=itemClashText(it,editing);
+  card.querySelector('[data-bk-clash]').textContent=clash;
+  card.querySelector('[data-bk-handover]').textContent=clash?'':itemHandoverNote(it,editing);
+ });
+ updateRentalPricingUI();
+ if(editing&&bookingEditSnapshot)updateEditDepositReturnUI({...bookingEditSnapshot,deposit:round2(Number(depositInput.value||0))});
+}
+/* Returns an error message, or '' when every item can be saved. */
+function bookingItemsError(){
+ for(const [i,it] of bookingItems.entries()){
+  if(!hasBookingDesign(it))return `Select a category and design for Item #${i+1}${bookingItems.length>1?', or remove it':''}.`;
+  const n=itemName(it);
+  if(String(it.price).trim()===''||!Number.isFinite(Number(it.price))||Number(it.price)<0)return `Enter a valid price for ${n}.`;
+  if(!it.pickup)return `Select the pickup date for ${n}.`;
+  if(!it.ret&&!it.legacy)return `Select the return date for ${n}.`;
+  if(it.ret&&it.ret<it.pickup)return `Return date cannot be before pickup date for ${n}.`;
+  if(!Number.isFinite(Number(it.deposit||0))||Number(it.deposit||0)<0)return `Enter a valid deposit for ${n}.`;
+ }
+ return '';
+}
+document.getElementById('bookingAddItem').addEventListener('click',()=>{
+ if(bookingItemsBlocked())return;
+ bookingItems.push(blankBookingItem());
+ renderBookingItems();
+ document.querySelector('#bookingItemsList .bk-item:last-child').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+function bookingItemFromEvent(e){
+ const card=e.target.closest('.bk-item');
+ return card&&bookingItems.find(x=>String(x.key)===card.dataset.bkKey);
+}
+document.getElementById('bookingItemsList').addEventListener('input',e=>{
+ const field=e.target.dataset.bkField;
+ const it=bookingItemFromEvent(e);
+ if(!field||!it)return;
+ it[field]=e.target.value;
+ if(field==='ret')bookingLastReturn=it.ret;
+ recalcBookingItems();
+});
+document.getElementById('bookingItemsList').addEventListener('change',e=>{
+ const it=bookingItemFromEvent(e);
+ if(!it||!e.target.matches('[data-bk-design]'))return;
+ setBookingItemDesign(it,e.target.value);
+ renderBookingItems();
+ document.getElementById(`bkItem${it.key}N`)?.focus();
+});
+document.getElementById('bookingItemsList').addEventListener('click',e=>{
+ const it=bookingItemFromEvent(e);
+ if(!it||it.returned)return;
+ const catBtn=e.target.closest('[data-bk-cat]');
+ if(catBtn){
+  if(catBtn.dataset.bkCat===it.category)return;
+  it.category=catBtn.dataset.bkCat;
+  setBookingItemDesign(it,'');
+  renderBookingItems();
+  document.getElementById(`bkItem${it.key}N`)?.focus();
+ }else if(e.target.closest('[data-bk-remove]')&&bookingItems.length>1){
+  bookingItems=bookingItems.filter(x=>x!==it);
+  renderBookingItems();
+ }
+});
+setBookingItems([]);
 const mobileInput=document.getElementById('mobile');
 mobileInput.addEventListener('input',()=>{
  mobileInput.value=mobileInput.value.replace(/\D/g,'').slice(0,10);
@@ -3389,24 +3783,19 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
  }
  const rentalPricing=updateRentalPricingUI();
  if(!rentalPricing.valid){showToast(rentalPricing.error);return}
- const picked=getPickerDesign('booking');
- if(!picked.ok){showToast(picked.error);return}
+ const itemsError=bookingItemsError();
+ if(itemsError){showToast(itemsError,4500);return}
  let id=document.getElementById('editId').value;
- const newBkRemSnap=(!id&&newBkRemEnabled)?{
-  date:(document.getElementById('newBkRemDate')?.value||'').trim(),
-  note:(document.getElementById('newBkRemNote')?.value||'').trim()
- }:null;
- if(newBkRemSnap){
-  const remCheck=validateReminderInput(newBkRemSnap.date,newBkRemSnap.note);
+ const newRems=id?[]:usedNewBookingReminders();
+ for(const rem of newRems){
+  const remCheck=validateReminderInput(rem.date,rem.note);
   if(!remCheck.ok){
-   showToast(remCheck.error);
-   const fEl=document.getElementById(remCheck.field==='date'?'newBkRemDate':'newBkRemNote');
-   if(fEl)fEl.focus();
+   showToast(`Reminder #${newBkReminders.indexOf(rem)+1}: ${remCheck.error}`,4500);
+   document.getElementById(`bkRem${rem.key}${remCheck.field==='date'?'D':'N'}`)?.focus();
    return;
   }
-  newBkRemSnap.date=remCheck.date;
-  newBkRemSnap.note=remCheck.note;
  }
+ const newRemPayloads=newRems.map(rem=>{const c=validateReminderInput(rem.date,rem.note);return {date:c.date,note:c.note}});
  const opened=bookingEditSnapshot;
  const existing=opened;
  const staff=getStaffName();
@@ -3431,9 +3820,7 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   id:id||String(Date.now()),
   customer:customer.value.trim(),
   mobile:mobile.value.trim(),
-  design:picked.value,
-  bookDate:bookDate.value,
-  returnDate:returnDate.value||bookDate.value,
+  items:bookingItems.map(it=>({...it,price:round2(it.price),deposit:round2(it.deposit)})),
   price:rentalPricing.price,
   originalPrice:rentalPricing.originalPrice,
   discountType:rentalPricing.discountType,
@@ -3456,7 +3843,7 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   deletedAt:null,
   createdAt:existing?existing.createdAt:new Date().toISOString()
  };
- if(b.returnDate<b.bookDate){showToast('Return date cannot be before pickup date.');return}
+ applyItemTotals(b);
  const saveBtnEl=document.getElementById('saveBtn');
  const prevLabel=saveBtnEl.textContent;
  saveBtnEl.disabled=true;
@@ -3475,7 +3862,16 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
     showToast('This booking changed in another session. Your edits remain in the form; review them and save again.');
     return;
    }
+   const itemsChanged=itemsSignature(b.items)!==itemsSignature(opened.items);
+   if(current.isItemized!==opened.isItemized||(itemsChanged&&itemsSignature(current.items)!==itemsSignature(opened.items))){
+    showToast('The designs in this booking changed in another session. Cancel and reopen it before saving.',5000);
+    return;
+   }
+   const formItems=b.items;
    b=mergeUnchangedBookingEdits(b,opened,current);
+   b.items=itemsChanged?formItems:current.items;
+   b.isItemized=current.isItemized;
+   applyItemTotals(b);
    b.advance=current.advance;
    b.gpayPaid=current.gpayPaid;
    b.cashPaid=current.cashPaid;
@@ -3493,11 +3889,35 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
    if(round2(b.deposit)<round2(b.depositRefunded)){showToast('Security deposit cannot be lower than the amount already refunded.');return}
   }
   if(round2(b.advance)>round2(b.price)){showToast(id?'Total price cannot be lower than payments already received.':'Advance cannot be greater than total price.');return}
-  let clash=conflicts(b.design,b.bookDate,b.returnDate,id);
-  if(clash.length){showToast('This design is already booked for the selected date range.');return}
+  // If the reply to an earlier attempt was lost, that booking may already be saved; it is not a clash.
+  const retryId=id||(readPendingRpc('create_booking','new')||{}).bookingId||'';
+  const clash=b.items.map(it=>itemClashText(it,retryId)).find(Boolean);
+  if(clash){showToast(clash,5000);return}
+  // Older single-design bookings stay on the original RPC until a design is added or changed.
+  const single=b.items.length===1;
+  const useSingleRpc=id?(!b.isItemized&&single&&b.items[0].legacy):(bookingItemsUnavailable&&single);
+  if(!useSingleRpc&&bookingItemsUnavailable)throw new Error('The booking items database update is not installed yet.');
+  if(useSingleRpc)b.design=b.items[0].label;
   let saveResult;
   let createdBookingId='';
-  if(id){
+  if(id&&!useSingleRpc){
+   saveResult=await sb.rpc('safe_update_booking_with_items',{
+    p_booking_id:id,
+    p_customer:b.customer,
+    p_mobile:b.mobile,
+    p_items:bookingItemsPayload(b.items),
+    p_discount_type:b.discountType||'none',
+    p_discount_value:round2(Number(b.discountValue||0)),
+    p_deposit_method:b.depositMethod||'cash',
+    p_note:b.note||'',
+    p_expected_updated_at:b.updatedAt||null,
+    p_expected_advance:round2(Number(b.advance||0)),
+    p_expected_gpay_paid:round2(Number(b.gpayPaid||0)),
+    p_expected_cash_paid:round2(Number(b.cashPaid||0)),
+    p_expected_deposit_refunded:round2(Number(b.depositRefunded||0)),
+    p_staff:staff
+   });
+  }else if(id){
    saveResult=await sb.rpc('safe_update_booking',{
     p_booking_id:id,
     p_customer:b.customer,
@@ -3535,7 +3955,8 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
     deposit:round2(Number(b.deposit||0)),
     deposit_method:b.depositMethod||'cash',
     note:b.note||'',
-    payment_date:advancePayDate
+    payment_date:advancePayDate,
+    ...(useSingleRpc?{}:{items:bookingItemsPayload(b.items)})
    };
    const pending=readPendingRpc('create_booking','new');
    let bookingId=b.id,key,storageKey;
@@ -3549,7 +3970,21 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
     storageKey=pendingRpcStorageKey('create_booking','new');
     localStorage.setItem(storageKey,JSON.stringify({key,bookingId,payload:JSON.stringify(createPayload)}));
    }
-   saveResult=await sb.rpc('safe_create_booking',{
+   saveResult=!useSingleRpc?await sb.rpc('safe_create_booking_with_items',{
+    p_booking_id:bookingId,
+    p_customer:createPayload.customer,
+    p_mobile:createPayload.mobile,
+    p_items:createPayload.items,
+    p_discount_type:createPayload.discount_type,
+    p_discount_value:createPayload.discount_value,
+    p_add_gpay:createPayload.add_gpay,
+    p_add_cash:createPayload.add_cash,
+    p_deposit_method:createPayload.deposit_method,
+    p_note:createPayload.note,
+    p_payment_date:createPayload.payment_date,
+    p_idempotency_key:key,
+    p_staff:staff
+   }):await sb.rpc('safe_create_booking',{
     p_booking_id:bookingId,
     p_customer:createPayload.customer,
     p_mobile:createPayload.mobile,
@@ -3578,7 +4013,7 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   const {data,error}=saveResult;
   if(error){
    if(error.code==='23P01'||(error.message||'').includes('already booked')){
-    showToast('This design is already booked for the selected date range.');
+    showToast(error.message||'This design is already booked for the selected date range.',5000);
     await syncFromCloud(true);
     return;
    }
@@ -3593,47 +4028,32 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
    return;
   }
   let remWarn='';
-  if(!id&&newBkRemSnap&&createdBookingId){
-   let rPending=null;
-   try{
-    rPending=getPendingReminderRpc(createdBookingId,newBkRemSnap);
-    const {error:remErr}=await sb.rpc('safe_save_reminder',{
-     p_reminder_id:null,
-     p_booking_id:createdBookingId,
-     p_reminder_date:newBkRemSnap.date,
-     p_note:newBkRemSnap.note,
-     p_idempotency_key:rPending.key,
-     p_staff:staff,
-     p_expected_updated_at:null
-    });
-    if(remErr){
-     if(isDefinitiveRpcError(remErr))clearPendingRpc(rPending.storageKey,rPending.key);
-     console.error('Linked reminder save failed:',remErr);
-     remWarn=remErr.message||'Reminder save failed.';
-     recordFailedBookingReminder({
-      bookingId:createdBookingId,
-      customer:b.customer,
-      design:b.design,
-      date:newBkRemSnap.date,
-      note:newBkRemSnap.note,
-      error:remWarn
+  let remFailed=0;
+  if(createdBookingId){
+   for(const [i,rem] of newRemPayloads.entries()){
+    const slot=`${createdBookingId}#${i+1}`;
+    try{
+     const rPending=getPendingReminderRpc(slot,rem);
+     const {error:remErr}=await sb.rpc('safe_save_reminder',{
+      p_reminder_id:null,
+      p_booking_id:createdBookingId,
+      p_reminder_date:rem.date,
+      p_note:rem.note,
+      p_idempotency_key:rPending.key,
+      p_staff:staff,
+      p_expected_updated_at:null
      });
-    }else{
+     if(remErr){
+      if(isDefinitiveRpcError(remErr))clearPendingRpc(rPending.storageKey,rPending.key);
+      throw remErr;
+     }
      clearPendingRpc(rPending.storageKey,rPending.key);
-     clearFailedBookingReminder(createdBookingId);
+    }catch(remEx){
+     console.error('Linked reminder save failed:',remEx);
+     remFailed++;
+     remWarn=(remEx&&remEx.message)?remEx.message:'Network error while saving reminder.';
+     recordFailedBookingReminder({slot,bookingId:createdBookingId,customer:b.customer,design:b.design,date:rem.date,note:rem.note,error:remWarn});
     }
-   }catch(remEx){
-    console.error('Linked reminder save threw:',remEx);
-    remWarn=(remEx&&remEx.message)?remEx.message:'Network error while saving reminder.';
-    recordFailedBookingReminder({
-     bookingId:createdBookingId,
-     customer:b.customer,
-     design:b.design,
-     date:newBkRemSnap.date,
-     time:newBkRemSnap.time,
-     note:newBkRemSnap.note,
-     error:remWarn
-    });
    }
   }
   let syncOk=true;
@@ -3647,7 +4067,7 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   resetForm();
   renderPendingReminderAlerts();
   if(remWarn){
-   showToast(`Booking saved (#${String(createdBookingId).slice(-6)}), but reminder was NOT saved (${remWarn}). Retry it without recreating the booking.`,7000);
+   showToast(`Booking saved (#${String(createdBookingId).slice(-6)}), but ${remFailed} of ${newRemPayloads.length} reminder(s) NOT saved (${remWarn}). Retry without recreating the booking.`,7000);
    if(syncOk&&bookings.some(x=>x.id===createdBookingId)){
     editBooking(createdBookingId);
     setTimeout(()=>document.getElementById('bookingReminderSection')?.scrollIntoView({behavior:'smooth',block:'center'}),60);
@@ -3658,7 +4078,7 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
    showToast(id?'Booking updated, but cloud refresh failed. Tap Sync to confirm.':`Booking saved (#${String(createdBookingId).slice(-6)}), but cloud refresh failed. Tap Sync before creating another booking.`,7000);
    showPage('records');
   }else{
-   showToast(id?'Booking updated successfully.':(newBkRemSnap?'New booking and reminder saved successfully.':'New booking saved successfully.'));
+   showToast(id?'Booking updated successfully.':(newRemPayloads.length?`New booking and ${newRemPayloads.length} reminder${newRemPayloads.length===1?'':'s'} saved successfully.`:'New booking saved successfully.'));
    showPage('records');
   }
  }catch(err){
@@ -3672,8 +4092,6 @@ function resetForm(){
  bookingEditSnapshot=null;
  document.getElementById('bookingForm').reset();
  document.getElementById('editId').value='';
- setPickerDesign('booking','');
- document.getElementById('bookDate').value=today();
  const advDateReset=document.getElementById('advanceDate');
  if(advDateReset){advDateReset.value=today();advDateReset.disabled=false;}
  advanceInput.value='0';
@@ -3685,12 +4103,13 @@ function resetForm(){
  document.getElementById('depositRefundStatus').textContent='No refund recorded';
  const editRetBtnReset=document.getElementById('editMarkItemReturnedBtn');
  if(editRetBtnReset)editRetBtnReset.style.display='none';
- updateRentalPricingUI();
+ setBookingItems([]);
  syncSplitInputsUI();
  resetNewBookingReminderFields();
  document.getElementById('bookingHeading').textContent='New Booking Entry';
  document.getElementById('saveBtn').textContent='Save Booking';
  document.getElementById('cancelEdit').style.display='none';
+ document.getElementById('resetBookingBtn').style.display='';
 }
 function editBooking(id){
  let b=bookings.find(x=>x.id===id);if(!b)return;
@@ -3699,13 +4118,9 @@ function editBooking(id){
  editId.value=b.id;
  customer.value=b.customer;
  mobile.value=b.mobile;
- setPickerDesign('booking',b.design);
- bookDate.value=b.bookDate;
- returnDate.value=b.returnDate||'';
- originalRentalPriceInput.value=b.originalPrice;
  discountTypeInput.value=b.discountType||'none';
  discountValueInput.value=b.discountType==='none'?'0':String(b.discountValue||0);
- updateRentalPricingUI();
+ setBookingItems(b.items);
  advanceInput.value=b.advance;
  const advDateEdit=document.getElementById('advanceDate');
  if(advDateEdit){advDateEdit.value='';advDateEdit.disabled=true;}
@@ -3713,7 +4128,6 @@ function editBooking(id){
  cashPaidInput.value=b.cashPaid||0;
  paymentMethodEl.value=(round2(b.gpayPaid)>0&&round2(b.cashPaid)>0)?'split':(b.paymentMethod||'gpay');
  syncSplitInputsUI();
- depositInput.value=b.deposit||0;
  document.getElementById('depositMethod').value=b.depositMethod||'cash';
  updateEditDepositReturnUI(b);
  renderEditBookingReminderPanel(b.id);
@@ -3721,6 +4135,7 @@ function editBooking(id){
  bookingHeading.textContent='Edit Booking';
  saveBtn.textContent='Update Booking';
  cancelEdit.style.display='inline-block';
+ document.getElementById('resetBookingBtn').style.display='none';
  document.getElementById('topTitle').textContent='Edit Booking';
 }
 async function deleteBooking(id){
@@ -3808,11 +4223,12 @@ function updateEditDepositReturnUI(b){
   }
   if(retBtn)retBtn.style.display='none';
  }else{
-  if(retStatusEl)retStatusEl.innerHTML='<span class="status pending">PENDING</span>';
+  const pendingCount=pendingRentals(b).length,rentCount=b.items.length;
+  if(retStatusEl)retStatusEl.innerHTML=`<span class="status pending">${pendingCount<rentCount?`${rentCount-pendingCount} OF ${rentCount} RETURNED`:'PENDING'}</span>`;
   if(retDateEl)retDateEl.textContent='Not returned yet';
   if(retNoteWrap){retNoteWrap.style.display='none';retNoteWrap.innerHTML='';}
   if(retBtn){
-   retBtn.style.display='inline-flex';
+   retBtn.style.display=pendingCount?'inline-flex':'none';
    retBtn.onclick=()=>openItemReturnModal(b.id);
   }
  }
@@ -3825,12 +4241,12 @@ function depositAndReturnHTML(b){
  const rawDate=b.returned?String(b.actualReturnDate||(retEntry&&retEntry.return_date)||b.returnedAt||'').slice(0,10):'';
  const displayDate=rawDate&&/^\d{4}-\d{2}-\d{2}$/.test(rawDate)?prettyDate(rawDate):(b.returned?'Date not recorded':'Not returned yet');
  const serverAt=b.returned?formatServerTime(b.returnedAt):'';
- const returnBadge=b.returned?'<span class="status available">RETURNED</span>':'<span class="status pending">PENDING</span>';
+ const returnBadge=b.returned?'<span class="status available">RETURNED</span>':`<span class="status pending">${b.items.some(it=>it.returned)?'PARTLY RETURNED':'PENDING'}</span>`;
  const refundTag=(b.returned&&deposit>0&&refunded===0)?'<br><span class="muted">Deposit refund not recorded yet (kept separate from item return).</span>':'';
  const retNote=(b.returned&&retEntry&&retEntry.note)?`<br><span><b>Return Notes / Condition:</b> ${esc(retEntry.note)}</span>`:'';
  const retBy=(b.returned&&retEntry&&retEntry.by)?`<br><span class="muted">Received by: ${esc(retEntry.by)}</span>`:'';
  const savedLine=serverAt?`<br><span class="muted" style="font-size:10px">Saved: ${esc(serverAt)}</span>`:'';
- const markBtn=!b.returned?`<div style="margin-top:8px"><button type="button" class="btn small" data-mark-return="${esc(b.id)}">Mark Item Returned</button></div>`:'';
+ const markBtn=hasPendingReturn(b)?`<div style="margin-top:8px"><button type="button" class="btn small" data-mark-return="${esc(b.id)}">Mark Item Returned</button></div>`:'';
  const depositGrid=deposit>0
   ?`<div class="booking-fields" style="margin-top:8px">
    <div class="booking-field"><label>Deposit Amount</label><strong>${money(deposit)}</strong></div>
@@ -3899,7 +4315,14 @@ function buildWhatsAppMessage(b,mode,stateLabel){
   if(stateLabel==='Due Tomorrow')return `નમસ્તે ${b.customer}, House of Aarvi તરફથી યાદ અપાવવાનું કે તમારી ડિઝાઇન ${b.design} આવતીકાલે (${prettyDate(b.returnDate)}) રિટર્ન કરવાની છે.${remExtra}\nઆભાર!`;
   return `નમસ્તે ${b.customer}, House of Aarvi તરફથી તમારી ડિઝાઇન ${b.design} ની રિટર્ન તારીખ ${prettyDate(b.returnDate)} છે.${remExtra}\nઆભાર!`;
  }
- return `નમસ્તે ${b.customer},\nHouse of Aarvi માં તમારું બુકિંગ કન્ફર્મ થયું છે.\n\nડિઝાઇન: ${b.design}\nપિકઅપ તારીખ: ${prettyDate(b.bookDate)}\nરિટર્ન તારીખ: ${prettyDate(b.returnDate||b.bookDate)}\n${pricingLines}કુલ રકમ: ${money(b.price)}\nજમા (Advance): ${money(b.advance)}\n${balLine}\n\nઆભાર!`;
+ if(mode==='pickup'){
+  const day=b.bookDate===today()?'આજે ':b.bookDate===shiftDateKey(today(),1)?'આવતીકાલે ':'';
+  return `નમસ્તે ${b.customer}, House of Aarvi તરફથી યાદ અપાવવાનું કે તમારી ડિઝાઇન ${b.design} ની પિકઅપ તારીખ ${day}(${prettyDate(b.bookDate)}) છે.\nરિટર્ન તારીખ: ${prettyDate(b.returnDate||b.bookDate)}${bal>0?`\nપિકઅપ વખતે બાકી રકમ: ${money(bal)}`:''}\nઆભાર!`;
+ }
+ const designLines=b.isItemized
+  ?`ડિઝાઇન:\n${b.items.map((it,i)=>`${i+1}. ${itemName(it)} — ${money(it.price)} (${itemDatesText(it)})`).join('\n')}\n`
+  :`ડિઝાઇન: ${b.design}\nપિકઅપ તારીખ: ${prettyDate(b.bookDate)}\nરિટર્ન તારીખ: ${prettyDate(b.returnDate||b.bookDate)}\n`;
+ return `નમસ્તે ${b.customer},\nHouse of Aarvi માં તમારું બુકિંગ કન્ફર્મ થયું છે.\n\n${designLines}${pricingLines}કુલ રકમ: ${money(b.price)}\nજમા (Advance): ${money(b.advance)}\n${balLine}\n\nઆભાર!`;
 }
 function contactActionsHTML(b,mode,stateLabel=''){
  const phone=normalizeIndianPhone(b.mobile);
@@ -3944,15 +4367,18 @@ function jumpToReminders(filter){
 function getTodaySummary(){
  const tKey=today();
  const tomKey=shiftDateKey(tKey,1);
- const overdue=bookings.filter(b=>b.returnDate&&!b.returned&&b.returnDate<tKey);
- const dueToday=bookings.filter(b=>b.returnDate&&!b.returned&&b.returnDate===tKey);
- const dueTomorrow=bookings.filter(b=>b.returnDate&&!b.returned&&b.returnDate===tomKey);
- const pickupsToday=bookings.filter(b=>b.bookDate===tKey);
+ const returns=returnTasks(bookings);
+ const overdue=returns.filter(b=>b.returnDate<tKey);
+ const dueToday=returns.filter(b=>b.returnDate===tKey);
+ const dueTomorrow=returns.filter(b=>b.returnDate===tomKey);
+ const pickupsToday=pickupTasks(bookings).filter(b=>b.bookDate===tKey);
  const pendingList=bookings.filter(b=>status(b)==='pending');
  const pendingTotal=pendingList.reduce((s,b)=>s+Math.max(0,b.price-b.advance),0);
  return {tKey,overdue,dueToday,dueTomorrow,pickupsToday,pendingList,pendingTotal};
 }
-const expandedTodayGroups=new Set(['overdue']);
+const expandedTodayGroups=new Set(['reminders','overdue']);
+/* "Choli 526, Saree 008" bookings show how many designs they hold. */
+function itemCountBadge(b){return b.items.length>1?`<span class="status split">${b.items.length} Items</span>`:''}
 function toggleTodayGroup(key){
  if(expandedTodayGroups.has(key))expandedTodayGroups.delete(key);
  else expandedTodayGroups.add(key);
@@ -3971,7 +4397,7 @@ function renderTodayNotifications(){
  if(lbl)lbl.textContent=`${prettyDate(tKey)} · Tomorrow returns: ${dueTomorrow.length}`;
  const body=document.getElementById('todayNotifyBody');
  if(!body)return;
- const preview=arr=>arr.slice(0,2).map(b=>`${esc(b.customer)} (${esc(b.design)})`).join(', ')+(arr.length>2?` +${arr.length-2} more`:'');
+ const preview=(arr,name=b=>b.design)=>arr.slice(0,2).map(b=>`${esc(b.customer)} (${esc(name(b))})`).join(', ')+(arr.length>2?` +${arr.length-2} more`:'');
  const groupCard=(key,tone,title,sub,btnLabel,btnCls,rowsHTML)=>{
   const open=expandedTodayGroups.has(key);
   const ico=open?'expand_less':'expand_more';
@@ -3989,29 +4415,29 @@ function renderTodayNotifications(){
   items.push(groupCard('overdue','urgent',`${overdue.length} Overdue Return${overdue.length>1?'s':''}`,preview(overdue),'View','danger',rows));
  }
  if(dueToday.length){
-  const rows=dueToday.map(b=>`<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Return due today${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="jumpToReminders('today')">Remind</button></div>`).join('');
+  const rows=dueToday.map(b=>`<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Return due today${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="jumpToReminders('today')">Open</button></div>`).join('');
   items.push(groupCard('dueToday','warn',`${dueToday.length} Return${dueToday.length>1?'s':''} Due Today`,preview(dueToday),'View','',rows));
  }
  if(pickupsToday.length){
   const rows=pickupsToday.map(b=>`<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Pickup today${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="editBooking('${esc(b.id)}')">Open</button></div>`).join('');
-  items.push(groupCard('pickupsToday','ok',`${pickupsToday.length} Booking${pickupsToday.length>1?'s':''} Starting Today`,preview(pickupsToday),'View','light',rows));
+  items.push(groupCard('pickupsToday','ok',`${pickupsToday.length} Pickup${pickupsToday.length>1?'s':''} Starting Today`,preview(pickupsToday),'View','light',rows));
  }
  if(pendingList.length){
   const rows=pendingList.map(b=>{
    const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
-   return `<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Balance ${money(bal)}${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="openCollectModal('${esc(b.id)}')">Collect</button></div>`;
+   return `<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}${itemCountBadge(b)}</strong><small>${money(bal)} due${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="openCollectModal('${esc(b.id)}')">Collect</button></div>`;
   }).join('');
-  items.push(groupCard('pending','warn',`${money(pendingTotal)} Pending (${pendingList.length} Customer${pendingList.length>1?'s':''})`,preview(pendingList),'Collect','light',rows));
+  items.push(groupCard('pending','warn',`${money(pendingTotal)} Pending (${pendingList.length} Customer${pendingList.length>1?'s':''})`,preview(pendingList,b=>b.items.length>1?`${b.items.length} Items: ${b.items.map(itemName).join(', ')}`:b.design),'Collect','light',rows));
  }
- const bookingSummaryHTML=items.length?`<div class="today-list">${items.join('')}</div>`:'';
  let remHTML='';
+ let remRows='';
  if(remindersUnavailable||remindersStatusMsg){
   remHTML=`<div class="today-rem-section"><div class="muted" style="font-size:12px;font-weight:600">${esc(remindersStatusMsg)}</div></div>`;
  }else{
   const cntP=workReminders.filter(r=>r.status==='pending').length;
   const cntC=workReminders.filter(r=>r.status==='completed').length;
   const cntX=workReminders.filter(r=>r.status==='cancelled').length;
-  const filterTabs=`<div class="cat-tabs no-print" style="margin-bottom:10px" role="tablist" aria-label="Reminder status filter">`+
+  const filterTabs=`<div class="cat-tabs no-print" role="tablist" aria-label="Reminder status filter">`+
    `<button type="button" class="cat-tab ${remHistoryFilter==='pending'?'active':''}" data-rem-filter="pending">Pending (${cntP})</button>`+
    `<button type="button" class="cat-tab ${remHistoryFilter==='completed'?'active':''}" data-rem-filter="completed">Completed (${cntC})</button>`+
    `<button type="button" class="cat-tab ${remHistoryFilter==='cancelled'?'active':''}" data-rem-filter="cancelled">Cancelled (${cntX})</button>`+
@@ -4026,7 +4452,7 @@ function renderTodayNotifications(){
     parts.push(`<div class="today-rem-group-head today"><span>Today&rsquo;s Reminders (${todayRem.length})</span><span>Scheduled today</span></div><div class="today-rem-list">${todayRem.map(r=>renderWorkReminderCard(r,'today')).join('')}</div>`);
    }
    const hasHistory=cntC>0||cntX>0;
-   if(parts.length||hasHistory)remHTML=`<div class="today-rem-section">${hasHistory?filterTabs:''}${parts.join('')}</div>`;
+   if(parts.length||hasHistory)remRows=(hasHistory?filterTabs:'')+parts.join('');
   }else{
    const activeMap=new Map(bookings.map(b=>[String(b.id),b]));
    const list=workReminders.filter(r=>remHistoryFilter==='all'||r.status===remHistoryFilter)
@@ -4044,28 +4470,34 @@ function renderTodayNotifications(){
     const openBtn=bk?`<button type="button" class="btn light small" data-rem-open-bk="${esc(bk.id)}">Open Booking</button>`:'';
     return `<div class="today-rem-card ${tone}"><div class="today-rem-top"><span class="status ${stCls}">${esc(r.status.toUpperCase())}</span>${srcBadge}</div><div class="today-rem-note">${esc(r.note)}</div><div class="today-rem-meta"><div><strong>${esc(prettyDate(r.reminderDate))}</strong></div>${bkLine}<div>Created by ${esc(r.createdBy||'Staff')}${r.completedBy?` &middot; Closed by ${esc(r.completedBy)}`:''}</div></div><div class="today-rem-actions">${acts}${openBtn}</div></div>`;
    }).join('')||`<div class="muted" style="font-size:12px;padding:8px 0">No ${esc(remHistoryFilter)} reminders found.</div>`;
-   remHTML=`<div class="today-rem-section">${filterTabs}<div class="today-rem-list">${cards}</div></div>`;
+   remRows=`${filterTabs}<div class="today-rem-list">${cards}</div>`;
+  }
+  if(remRows){
+   const due=overdueRem.length+todayRem.length;
+   const sub=[overdueRem.length?`${overdueRem.length} overdue`:'',todayRem.length?`${todayRem.length} for today`:''].filter(Boolean).join(' &middot; ')||'Nothing due today';
+   remHTML=groupCard('reminders','gold',due?`${due} Custom Reminder${due>1?'s':''}`:'Custom Reminders',sub,'View','light',remRows);
   }
  }
- body.innerHTML=(bookingSummaryHTML+remHTML)||'<div class="today-clear">All clear for today! No overdue returns, pickups, pending payments, or reminders.</div>';
+ if(remHTML)items.unshift(remHTML);
+ body.innerHTML=(items.length?`<div class="today-list">${items.join('')}</div>`:'')||'<div class="today-clear">All clear for today! No overdue returns, pickups, pending payments, or reminders.</div>';
 }
 document.getElementById('todayBellBtn').addEventListener('click',()=>{showPage('dashboard');document.getElementById('todayBoard').scrollIntoView({behavior:'smooth',block:'nearest'})});
 function renderDashboard(){
  renderTodayNotifications();
  let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);
  statTotal.textContent=bookings.length;
- const todayCount=bookings.filter(b=>b.bookDate===today()).length;
+ const todayCount=pickupTasks(bookings).filter(b=>b.bookDate===today()).length;
  statToday.textContent=todayCount;
  statRevenue.textContent=money(total);
  statPending.textContent=money(Math.max(0,total-adv));
- recentList.innerHTML=bookings.slice(0,5).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>${esc(b.bookDate)} · ${esc(b.mobile||'No mobile')}${rentalDiscountDescription(b)?` · Discount ${esc(rentalDiscountDescription(b))}`:''}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>';
+ recentList.innerHTML=bookings.slice(0,2).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}${itemCountBadge(b)}</strong><small>${esc(prettyDate(b.bookDate))} · ${esc(b.mobile||'No mobile')}${rentalDiscountDescription(b)?` · Discount ${esc(rentalDiscountDescription(b))}`:''}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>';
  const tomKey=shiftDateKey(today(),1);
- const tomList=bookings.filter(b=>b.bookDate===tomKey);
+ const tomList=pickupTasks(bookings).filter(b=>b.bookDate===tomKey);
  const tomLbl=document.getElementById('tomorrowDateLabel');
  if(tomLbl)tomLbl.textContent=`${prettyDate(tomKey)} · ${tomList.length} pickup${tomList.length===1?'':'s'}`;
  const tomEl=document.getElementById('tomorrowList');
  if(tomEl){
-  tomEl.innerHTML=tomList.map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>${esc(prettyDate(b.bookDate))}${b.mobile?` · ${esc(b.mobile)}`:''}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No pickups scheduled for tomorrow.</div>';
+  tomEl.innerHTML=tomList.map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}</strong><small>Pickup ${esc(prettyDate(b.bookDate))}${b.mobile?` · ${esc(b.mobile)}`:''}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No pickups scheduled for tomorrow.</div>';
  }
  updateQuickDesignList();
  updateQuickPrices();
@@ -4118,7 +4550,7 @@ function updateRecordPendingHint(){
  if(!labelEl)return;
  const base=describeAppliedRecordFilters(appliedRecordFilters);
  if(dirty){
-  labelEl.textContent=base?`${base} (Pending changes — click Apply Filters)`:'Pending filter changes — click Apply Filters.';
+  labelEl.textContent=base?`${base} (Pending changes — click Apply)`:'Pending filter changes — click Apply.';
   labelEl.style.display='block';
  }else{
   labelEl.textContent=base;
@@ -4159,10 +4591,11 @@ function renderRecords(){
  if(pill)pill.textContent=`${arr.length} shown`;
  recordsCards.innerHTML=arr.map(b=>{
   const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
-  const refundableDeposit=remainingRefundableDeposit(b);
+  const refundableDeposit=refundableDepositNow(b);
   const splitHint=(round2(b.gpayPaid)>0&&round2(b.cashPaid)>0)?` (G ${money(b.gpayPaid)} / C ${money(b.cashPaid)})`:'';
-  const refundAction=b.returned&&refundableDeposit>0?`<button class="btn small" type="button" data-refund-booking="${esc(b.id)}">Refund Deposit</button>`:'';
-  const markReturnAction=!b.returned?`<button class="btn light small" type="button" data-mark-return="${esc(b.id)}">Mark Returned</button>`:'';
+  const refundAction=refundableDeposit>0?`<button class="btn small" type="button" data-refund-booking="${esc(b.id)}">Refund Deposit</button>`:'';
+  const markReturnAction=hasPendingReturn(b)?`<button class="btn light small" type="button" data-mark-return="${esc(b.id)}">Mark Returned</button>`:'';
+  const remCount=workReminders.filter(r=>r.bookingId===b.id&&r.status==='pending').length;
   const isExpanded=expandedRecordIds.has(b.id);
   const isCollapsed=!isExpanded;
   const discSummary=rentalDiscountDescription(b)?`${rentalDiscountDescription(b)} (Original ${money(b.originalPrice)})`:'No Discount';
@@ -4172,20 +4605,21 @@ function renderRecords(){
   return `<article class="record-item">
  <div class="record-summary">
   <button type="button" class="record-chevron no-print" data-record-toggle="${esc(b.id)}" aria-expanded="${isCollapsed?'false':'true'}" aria-label="Toggle ${esc(b.customer)} details"><span class="material-symbols-outlined" aria-hidden="true">${isCollapsed?'expand_more':'expand_less'}</span></button>
-  <div class="record-sum-cell"><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">${esc(b.design)}${b.mobile?' · '+esc(b.mobile):''}</div></div>
-  <div class="record-sum-cell c-dates"><span class="m-lbl">Pickup &rarr; Return</span><span class="mono">${esc(prettyDate(b.bookDate))} &rarr; ${esc(prettyDate(b.returnDate||b.bookDate))}</span></div>
-  <div class="record-sum-cell c-rent"><span class="m-lbl">Net Rent</span><strong>${money(b.price)}</strong></div>
+  <div class="record-sum-cell"><div class="record-name"><div class="booking-customer">${esc(b.customer)}</div>${b.items.length>1?`<span class="status split">${b.items.length} Items</span>`:''}</div><div class="booking-design">${esc(b.isItemized?b.items.map(itemName).join(', '):b.design)}${b.mobile?' · '+esc(b.mobile):''}</div></div>
+  <div class="record-sum-cell c-dates"><span class="m-lbl">Pickup &rarr; Return</span><span>${esc(b.returnDate||!b.isItemized?dateRangeText(b.bookDate,b.returnDate):`${prettyDate(b.bookDate)} → ${returnDateText(b)}`)}</span></div>
+  <div class="record-sum-cell c-rent"><span class="m-lbl">Net Total</span><strong>${money(b.price)}</strong></div>
   <div class="record-sum-cell c-paid paid"><span class="m-lbl">Paid</span>${money(b.advance)}</div>
   <div class="record-sum-cell c-due due${bal<=0?' zero':''}"><span class="m-lbl">Balance Due</span>${money(bal)}</div>
   <div class="record-sum-cell c-status"><div class="booking-badges" style="justify-content:flex-start"><span class="status ${methodTone(b)}">${methodLabel(b).toUpperCase()}</span><span class="status ${status(b)}">${status(b).toUpperCase()}</span></div></div>
  </div>
  <div class="record-detail"${isCollapsed?' hidden':''}>
   <div class="record-well">
+   ${bookingItemsHTML(b)}
    <div class="record-meta-strip">
-    <div><span class="rm-lbl">Discount Applied</span><span class="rm-val">${esc(discSummary)}</span></div>
+    ${splitHint&&!rentalDiscountDescription(b)?`<div><span class="rm-lbl">Payment Split</span><span class="rm-val">GPay ${money(b.gpayPaid)} &middot; Cash ${money(b.cashPaid)}</span></div>`:`<div><span class="rm-lbl">Discount Applied</span><span class="rm-val">${esc(discSummary)}</span></div>`}
     <div><span class="rm-lbl">Security Deposit</span><span class="rm-val">${esc(depSummary)}</span></div>
     <div><span class="rm-lbl">Added By</span><span class="rm-val">${esc(addedBySummary)}</span></div>
-    <div><span class="rm-lbl">Note</span><span class="rm-val">${esc(b.note||'—')}</span></div>
+    <div><span class="rm-lbl">Note${remCount?' &amp; Reminders':''}</span><span class="rm-val">${esc([b.note,remCount?`${remCount} Reminder${remCount===1?'':'s'}`:''].filter(Boolean).join(' · ')||'—')}</span></div>
    </div>
    <div class="record-actions-bar no-print">${bal>0?`<button class="btn small" onclick="openCollectModal('${b.id}')">Collect Balance</button>`:''}${markReturnAction}${refundAction}<button class="btn light small" onclick="openSlipModal('${b.id}')">Slip / Bill</button>${contactActionsHTML(b,'booking')}<button class="btn light small" onclick="editBooking('${b.id}')">Edit</button><button class="btn danger small" onclick="deleteBooking('${b.id}')">Move to Trash</button></div>
    <details class="record-extra-details no-print">
@@ -4261,8 +4695,8 @@ function renderCheckSelectedPreview(){
  const fullLabel=match.category==='other'?match.designNumber:`${catLabel} ${match.designNumber}`;
  const f=checkFrom.value||today();
  const t=checkTo.value||f;
- const isBooked=conflicts(fullLabel,f,t).length>0;
- const statusPill=isBooked?'<span class="status booked">Booked</span>':'<span class="status available">Available</span>';
+ const clash=conflicts(fullLabel,f,t,'',match.id);
+ const statusPill=clash.length?`<span class="status booked">Booked</span>`:'<span class="status available">Available</span>';
  // THUMBNAIL SYSTEM: Use thumbnail for preview, NEVER original
  let imgUrl='';
  if(match.thumbnailPath){
@@ -4313,11 +4747,11 @@ function renderAvailabilityMatrix(){
  body.innerHTML=designNumbers.map(d=>{
   const catLabel=DESIGN_CATEGORY_LABELS[d.category]||d.category;
   const fullLabel=d.category==='other'?d.designNumber:`${catLabel} ${d.designNumber}`;
-  const m=conflicts(fullLabel,f,t);
+  const m=conflicts(fullLabel,f,t,'',d.id);
   const isBooked=m.length>0;
   if(isBooked)bookedCnt++;else freeCnt++;
-  const statusPill=isBooked?'<span class="status booked">Booked</span>':'<span class="status available">Available</span>';
-  const info=isBooked?`${esc(m[0].customer)} (${esc(prettyDate(m[0].bookDate))} – ${esc(prettyDate(m[0].returnDate||m[0].bookDate))})`:'Ready for pickup';
+  const statusPill=isBooked?`<span class="status booked">Booked</span>`:'<span class="status available">Available</span>';
+  const info=isBooked?`${esc(m[0].customer)} (${esc(prettyDate(m[0].bookDate))} – ${esc(prettyDate(m[0].returnDate||m[0].bookDate))})`:esc(rentalHandoverNote(fullLabel,f,t,'',d.id)||'Ready for pickup');
   const noteHTML=d.note
    ?`<span tabindex="0" class="design-note-trigger" data-full-note="${esc(d.note)}" onmouseenter="showDesignNotePopover(this)" onmouseleave="hideDesignNotePopover()" onfocus="showDesignNotePopover(this)" onblur="hideDesignNotePopover()" onclick="event.stopPropagation();showDesignNotePopover(this)">${esc(d.note)}</span>`
    :'<span class="muted">—</span>';
@@ -4329,7 +4763,7 @@ function renderAvailabilityMatrix(){
   }
   const action=isBooked
    ?`<button type="button" class="btn light small" onclick="editBooking('${esc(m[0].id)}')">View Booking</button>`
-   :`<button type="button" class="btn small" data-book-slot="${esc(fullLabel)}">Book Slot</button>`;
+   :`<button type="button" class="btn small" data-book-slot="${esc(d.id)}">Book Slot</button>`;
   return `<tr><td>${esc(catLabel)}</td><td class="mono" style="color:var(--gold-dark);font-weight:600">${esc(d.designNumber)}</td><td class="num-col mono">${esc(designPriceCell(d.rentPrice))}</td><td>${noteHTML}</td><td>${photoHTML}</td><td>${statusPill}</td><td class="muted">${info}</td><td class="num-col no-print">${action}</td></tr>`;
  }).join('');
  if(freeEl)freeEl.textContent=`${freeCnt} Design${freeCnt===1?'':'s'}`;
@@ -4343,11 +4777,9 @@ document.getElementById('checkPickerMount')?.addEventListener('click',e=>{if(e.t
 document.getElementById('availMatrixBody').addEventListener('click',e=>{
  const btn=e.target.closest('button[data-book-slot]');
  if(!btn)return;
- const lbl=btn.dataset.bookSlot;
+ const design=designNumbers.find(d=>d.id===btn.dataset.bookSlot);
  showPage('booking');
- setPickerDesign('booking',lbl);
- if(checkFrom.value)document.getElementById('bookDate').value=checkFrom.value;
- if(checkTo.value)document.getElementById('returnDate').value=checkTo.value;
+ addBookingItem(design,checkFrom.value,checkTo.value||checkFrom.value);
 });
 ['checkFrom','checkTo'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{clearAvailStatus();renderAvailabilityMatrix();}));
 let availCheckSeq=0;
@@ -4388,8 +4820,9 @@ async function checkAvailability(){
   availabilityResult.className='check-result booked';
   availabilityResult.innerHTML=resultHTML(m,d,f,t);
  }else{
-  availabilityResult.className='check-result';
-  availabilityResult.innerHTML='';
+  const handover=rentalHandoverNote(d,f,t);
+  availabilityResult.className='check-result'+(handover?' note':'');
+  availabilityResult.textContent=handover;
  }
  renderAvailabilityMatrix();
 }
@@ -4433,15 +4866,16 @@ async function quickCheck(){
  if(pill){
   pill.className='dq-status-pill '+(m.length?'booked':'available');
   pill.innerHTML=m.length
-   ?'<span class="material-symbols-outlined" aria-hidden="true">event_busy</span>BOOKED'
+   ?'<span class="material-symbols-outlined" aria-hidden="true">event_busy</span>NOT AVAILABLE'
    :'<span class="material-symbols-outlined" aria-hidden="true">check_circle</span>AVAILABLE';
  }
  if(m.length){
   quickResult.className='check-result dq-result booked';
   quickResult.innerHTML=resultHTML(m,match.query,f,f);
  }else{
-  quickResult.className='check-result dq-result';
-  quickResult.innerHTML='';
+  const handover=rentalHandoverNote(match.query,f,f);
+  quickResult.className='check-result dq-result'+(handover?' note':'');
+  quickResult.textContent=handover;
  }
 }
 
@@ -4468,8 +4902,7 @@ function renderOnlyRemindersTab(todayKey,tomorrowKey){
  const allActivePending=workReminders.filter(r=>r.status==='pending');
  const tabBadge=document.getElementById('remTabOnlyCount');
  if(tabBadge)tabBadge.textContent=allActivePending.length;
- const headBadge=document.getElementById('remOnlyHeaderBadge');
- if(headBadge)headBadge.textContent=`${allActivePending.length} Pending`;
+ document.getElementById('remOnlyHeaderCount').textContent=`(${allActivePending.length})`;
  const tbody=document.getElementById('onlyRemBody');
  if(!tbody)return;
  if(remindersUnavailable){
@@ -4535,6 +4968,7 @@ function renderPaymentRemindersTab(todayKey){
  const totalBal=allPending.reduce((s,b)=>s+round2(Math.max(0,round2(b.price)-round2(b.advance))),0);
  const tabBadge=document.getElementById('remTabPaymentCount');
  if(tabBadge)tabBadge.textContent=allPending.length;
+ document.getElementById('remPaymentHeaderCount').textContent=`(${allPending.length})`;
  const headBadge=document.getElementById('remPaymentTotalBadge');
  if(headBadge)headBadge.textContent=`${money(totalBal)} Pending`;
  const tbody=document.getElementById('payRemBody');
@@ -4552,8 +4986,8 @@ function renderPaymentRemindersTab(todayKey){
   return `<tr>
    <td class="mono muted">#${esc(String(b.id).slice(-6))}</td>
    <td><div style="font-weight:700">${esc(b.customer)}</div><div class="mono muted">${esc(b.mobile||'No mobile')}</div></td>
-   <td style="font-weight:600">${esc(b.design)}</td>
-   <td class="mono" style="${dueTone}">${esc(prettyDate(b.bookDate))}<div class="muted" style="font-size:11px;font-weight:500">Return: ${esc(prettyDate(b.returnDate))}</div></td>
+   <td class="rem-garment" style="font-weight:600">${esc(b.design)}${itemCountBadge(b)}</td>
+   <td class="mono" style="${dueTone}">${esc(prettyDate(b.bookDate))}${b.bookDate===todayKey?' (Today)':b.bookDate>todayKey?' (On Pickup)':''}<div class="muted" style="font-size:11px;font-weight:500">Return: ${esc(returnDateText(b))}</div></td>
    <td class="mono num-col" style="color:var(--red);font-weight:700">${money(bal)}</td>
    <td>${statusHTML}</td>
    <td class="num-col no-print"><div class="actions" style="justify-content:flex-end">${contactActionsHTML(b,'payment')}<button type="button" class="btn light small" onclick="editBooking('${esc(b.id)}')">View</button><button type="button" class="btn small" onclick="openCollectModal('${esc(b.id)}')">Record Payment</button></div></td>
@@ -4561,11 +4995,10 @@ function renderPaymentRemindersTab(todayKey){
  }).join('')||'<tr><td colspan="7" class="empty">No pending payment reminders.</td></tr>';
 }
 function renderPickupRemindersTab(todayKey,tomorrowKey){
- const upcoming=bookings.filter(b=>!b.returned&&b.bookDate&&b.bookDate>=todayKey);
+ const upcoming=pickupTasks(bookings).filter(b=>!b.returned&&b.bookDate&&b.bookDate>=todayKey);
  const tabBadge=document.getElementById('remTabPickupCount');
  if(tabBadge)tabBadge.textContent=upcoming.length;
- const headBadge=document.getElementById('remPickupHeaderBadge');
- if(headBadge)headBadge.textContent=`${upcoming.length} Upcoming`;
+ document.getElementById('remPickupHeaderCount').textContent=`(${upcoming.length})`;
  const tbody=document.getElementById('pickupRemBody');
  if(!tbody)return;
  const q=(document.getElementById('pickupRemSearch')?.value||'').trim().toLowerCase();
@@ -4582,17 +5015,46 @@ function renderPickupRemindersTab(todayKey,tomorrowKey){
   return `<tr>
    <td class="mono muted">#${esc(String(b.id).slice(-6))}</td>
    <td><div style="font-weight:700">${esc(b.customer)}</div><div class="mono muted">${esc(b.mobile||'No mobile')}</div></td>
-   <td style="font-weight:600">${esc(b.design)}</td>
-   <td class="mono" style="${isToday?'color:var(--green);font-weight:700':''}">${esc(prettyDate(b.bookDate))}<div class="muted" style="font-size:11px;font-weight:500">Return: ${esc(prettyDate(b.returnDate))}</div></td>
+   <td class="rem-garment" style="font-weight:600">${esc(b.design)}${taskCountBadge(b)}</td>
+   <td class="mono" style="${isToday?'color:var(--green);font-weight:700':''}">${esc(prettyDate(b.bookDate))}${isToday?' (Today)':''}<div class="muted" style="font-size:11px;font-weight:500">Return: ${esc(returnDateText(b))}</div></td>
    <td class="mono num-col" style="${bal>0?'color:var(--red);font-weight:700':''}">${money(bal)}</td>
    <td>${statusHTML}</td>
    <td class="num-col no-print"><div class="actions" style="justify-content:flex-end">${contactActionsHTML(b,'pickup')}<button type="button" class="btn light small" onclick="editBooking('${esc(b.id)}')">View</button>${collectBtn}</div></td>
   </tr>`;
  }).join('')||'<tr><td colspan="7" class="empty">No upcoming pickup reminders.</td></tr>';
 }
+/* Return and pickup rows can cover only some designs of a booking. */
+function taskItemCount(b){return b.taskItems||1}
+function taskCountBadge(b){return taskItemCount(b)>1?`<span class="status split">${taskItemCount(b)} Items</span>`:''}
+/* WhatsApp cannot send in bulk from a web page, so each click opens the next due customer's chat. */
+const openedDueReminders=new Set();
+const dueReminderKey=b=>[today(),b.id,b.returnDate].join('|');
+function dueReminderQueue(){
+ const all=returnTasks(bookings).filter(b=>b.returnDate<=today()).sort((a,b)=>a.returnDate.localeCompare(b.returnDate)||(a.customer||'').localeCompare(b.customer||''));
+ const list=all.filter(b=>normalizeIndianPhone(b.mobile));
+ return {list,left:list.filter(b=>!openedDueReminders.has(dueReminderKey(b))),noPhone:all.length-list.length};
+}
+function updateSendDueButton(){
+ const {list,left}=dueReminderQueue();
+ const started=left.length>0&&left.length<list.length;
+ document.getElementById('sendAllDueLabel').textContent=started?`Send Next (${list.length-left.length+1} of ${list.length})`:'Send All Due';
+ document.getElementById('sendAllDueBtn').disabled=!list.length;
+}
+function sendNextDueReminder(){
+ let {list,left,noPhone}=dueReminderQueue();
+ if(!list.length){showToast('No due returns with a valid mobile number.');return}
+ if(!left.length){list.forEach(b=>openedDueReminders.delete(dueReminderKey(b)));left=list}
+ const b=left[0];
+ const url='https://wa.me/'+normalizeIndianPhone(b.mobile)+'?text='+encodeURIComponent(buildWhatsAppMessage(b,'reminder',b.returnDate<today()?'Overdue':'Due Today'));
+ if(!openWhatsAppChat(url)){showToast('WhatsApp could not open. Allow pop-ups and try again.');return}
+ openedDueReminders.add(dueReminderKey(b));
+ updateSendDueButton();
+ const rest=left.length-1;
+ showToast(`WhatsApp opened for ${b.customer}. `+(rest?`${rest} more to send.`:`That was the last one.${noPhone?` ${noPhone} without a valid mobile.`:''}`));
+}
 function renderReminders(){
  let todayKey=dateKeyLocal(new Date()),tomorrowKey=shiftDateKey(todayKey,1);
- let active=bookings.filter(b=>b.returnDate&&!b.returned);
+ let active=returnTasks(bookings);
  let overdue=active.filter(b=>b.returnDate<todayKey);
  let dueToday=active.filter(b=>b.returnDate===todayKey);
  let dueTomorrow=active.filter(b=>b.returnDate===tomorrowKey);
@@ -4606,16 +5068,23 @@ function renderReminders(){
  if(mRemCnt)mRemCnt.textContent=active.length;
  const dRemCnt=document.getElementById('dashReminderCount');
  if(dRemCnt)dRemCnt.textContent=active.length;
- dueTodayCount.textContent=dueToday.length;
- dueTomorrowCount.textContent=dueTomorrow.length;
- overdueCount.textContent=overdue.length;
+ const outfits=list=>{const n=list.reduce((t,b)=>t+taskItemCount(b),0);return `${n} Outfit${n===1?'':'s'}`};
+ dueTodayCount.textContent=outfits(dueToday);
+ dueTomorrowCount.textContent=outfits(dueTomorrow);
+ overdueCount.textContent=outfits(overdue);
  const depHeldEl=document.getElementById('reminderDepositsHeld');
- if(depHeldEl)depHeldEl.textContent=money(active.reduce((s,b)=>s+remainingRefundableDeposit(b),0));
+ if(depHeldEl)depHeldEl.textContent=money(bookings.filter(hasPendingReturn).reduce((s,b)=>s+remainingRefundableDeposit(b),0));
  const queueBadge=document.getElementById('reminderQueueBadge');
- if(queueBadge)queueBadge.textContent=`${active.length} Active`;
+ if(queueBadge){
+  const act=overdue.length+dueToday.length>0;
+  queueBadge.textContent=act?'Action Required':'Up to Date';
+  queueBadge.className='status '+(act?'pending':'available');
+ }
+ document.getElementById('reminderQueueCount').textContent=`(${active.length})`;
+ updateSendDueButton();
  let q=(reminderSearch.value||'').trim().toLowerCase(),filter=reminderFilter.value,date=reminderDate.value;
  let arr=active.filter(b=>{
-  let matchesQ=!q||[b.customer,b.mobile,b.design].join(' ').toLowerCase().includes(q);
+  let matchesQ=!q||[b.customer,b.mobile,b.design,'#'+b.id].join(' ').toLowerCase().includes(q);
   let matchesDate=!date||b.returnDate===date;
   let matchesFilter=filter==='all'||(filter==='overdue'&&b.returnDate<todayKey)||(filter==='today'&&b.returnDate===todayKey)||(filter==='tomorrow'&&b.returnDate===tomorrowKey)||(filter==='week'&&b.returnDate>=todayKey&&b.returnDate<=shiftDateKey(todayKey,7));
   return matchesQ&&matchesDate&&matchesFilter;
@@ -4626,12 +5095,14 @@ function renderReminders(){
   let dueColor=state==='Overdue'?'color:var(--red);font-weight:700':state==='Due Today'?'color:var(--amber);font-weight:700':'';
   const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
   const depRem=remainingRefundableDeposit(b);
+  const lateDays=Math.round((new Date(todayKey+'T12:00:00')-new Date(b.returnDate+'T12:00:00'))/86400000);
+  const dueNote=lateDays>0?` (${lateDays}d late)`:lateDays===0?' (Today)':'';
   return `<tr>
+   <td class="mono muted">#${esc(String(b.id).slice(-6))}</td>
    <td><div style="font-weight:700">${esc(b.customer)}</div><div class="mono muted">${esc(b.mobile||'No mobile')}</div></td>
-   <td style="font-weight:600">${esc(b.design)}</td>
-   <td class="mono" style="${dueColor}">${esc(prettyDate(b.returnDate))}<div class="muted" style="font-size:11px;font-weight:500">Pickup: ${esc(prettyDate(b.bookDate))}</div></td>
-   <td class="mono num-col" style="${bal>0?'color:var(--red);font-weight:700':''}">${money(bal)}</td>
-   <td class="mono num-col">${money(depRem)}</td>
+   <td class="rem-garment" style="font-weight:600">${esc(b.design)}${taskCountBadge(b)}</td>
+   <td class="mono" style="${dueColor}">${esc(prettyDate(b.returnDate))}${dueNote}<div class="muted" style="font-size:11px;font-weight:500">Pickup: ${esc(prettyDate(b.bookDate))}</div></td>
+   <td class="mono num-col">${money(depRem)}${bal>0?`<div style="font-size:11px;color:var(--red);font-weight:700">Balance: ${money(bal)}</div>`:''}</td>
    <td><span class="status ${tone}">${state}</span></td>
    <td class="num-col no-print"><div class="actions" style="justify-content:flex-end">${contactActionsHTML(b,'reminder',state)}<button class="btn light small" onclick="editBooking('${b.id}')">View</button><button class="btn small" onclick="markReturned('${b.id}')">Mark Returned</button></div></td>
   </tr>`;
@@ -4650,10 +5121,17 @@ async function openItemReturnModal(id){
   if(!await syncFromCloud(true))throw new Error('Could not refresh bookings. Check internet and try again.');
   const b=bookings.find(x=>x.id===id);
   if(!b)throw new Error('This booking is no longer available.');
-  if(b.returned){showToast('This item is already marked returned.');return;}
+  if(!hasPendingReturn(b)){showToast('This item is already marked returned.');return;}
   const staff=getStaffName();
   if(!staff){showToast('Staff name is required. Please log in with your staff name first.');return;}
-  const pending=readPendingRpc('mark_returned',id);
+  const pending=readPendingRpc(b.isItemized?'mark_items_returned':'mark_returned',id);
+  const due=pendingRentals(b);
+  const pendingIds=pending&&Array.isArray(pending.payload.item_ids)?pending.payload.item_ids:null;
+  document.getElementById('itemReturnListWrap').style.display=b.isItemized?'flex':'none';
+  document.getElementById('itemReturnList').innerHTML=!b.isItemized?'':due.map(it=>{
+   const on=pendingIds?pendingIds.includes(it.id):(due.length===1||it.ret<=today());
+   return `<label><input type="checkbox" value="${esc(it.id)}"${on?' checked':''}><span>${esc(itemName(it))} &middot; due ${esc(prettyDate(it.ret))}${it.deposit>0?` &middot; Deposit ${money(it.deposit)}`:''}</span></label>`;
+  }).join('');
   document.getElementById('itemReturnBookingId').value=b.id;
   document.getElementById('itemReturnModalDate').value=(pending&&pending.payload&&pending.payload.actual_return_date)||today();
   document.getElementById('itemReturnModalNote').value=(pending&&pending.payload&&pending.payload.note)||'';
@@ -4661,7 +5139,7 @@ async function openItemReturnModal(id){
   const deposit=round2(Number(b.deposit||0));
   const refunded=round2(Number(b.depositRefunded||0));
   const remaining=remainingRefundableDeposit(b);
-  document.getElementById('itemReturnInfo').innerHTML=`<b>${esc(b.customer)}</b> &middot; ${esc(b.design)}<br>Scheduled return: <b>${prettyDate(b.returnDate||b.bookDate)}</b><br>Security deposit: <b>${money(deposit)}</b> &middot; Refunded: <b>${money(refunded)}</b> &middot; Remaining: <b>${money(remaining)}</b>${pending?'<br><strong>A previous return request is awaiting a safe retry. Keep its details unchanged.</strong>':''}`;
+  document.getElementById('itemReturnInfo').innerHTML=`<b>${esc(b.customer)}</b> &middot; ${esc(b.design)}<br>Scheduled return: <b>${esc([...new Set(due.map(it=>prettyDate(it.ret||it.pickup)))].join(', '))}</b><br>Security deposit: <b>${money(deposit)}</b> &middot; Refunded: <b>${money(refunded)}</b> &middot; Remaining: <b>${money(remaining)}</b>${pending?'<br><strong>A previous return request is awaiting a safe retry. Keep its details unchanged.</strong>':''}`;
   document.getElementById('itemReturnSubmitBtn').textContent=pending?'Retry Confirm Return':'Confirm Return';
   document.getElementById('itemReturnModal').classList.add('open');
   pushOverlayState('item-return');
@@ -4691,9 +5169,14 @@ document.getElementById('itemReturnForm').addEventListener('submit',async e=>{
   const noteVal=document.getElementById('itemReturnModalNote').value.trim();
   if(!retDate)throw new Error('Select the actual return date.');
   const staff=requireStaffName();
-  const pending=getPendingRpc('mark_returned',id,{actual_return_date:retDate,note:noteVal});
-  const {error}=await sb.rpc('safe_mark_returned',{
+  const itemIds=b.isItemized?[...document.querySelectorAll('#itemReturnList input:checked')].map(el=>el.value):null;
+  if(itemIds&&!itemIds.length)throw new Error('Select at least one returned design.');
+  const pending=itemIds
+   ?getPendingRpc('mark_items_returned',id,{item_ids:itemIds,actual_return_date:retDate,note:noteVal})
+   :getPendingRpc('mark_returned',id,{actual_return_date:retDate,note:noteVal});
+  const {error}=await sb.rpc(itemIds?'safe_mark_items_returned':'safe_mark_returned',{
    p_booking_id:id,
+   ...(itemIds?{p_item_ids:itemIds}:{}),
    p_actual_return_date:retDate,
    p_note:noteVal||null,
    p_idempotency_key:pending.key,
@@ -4711,6 +5194,8 @@ document.getElementById('itemReturnForm').addEventListener('submit',async e=>{
    const updated=bookings.find(x=>x.id===id);
    if(updated){
     bookingEditSnapshot={...updated,paymentLog:Array.isArray(updated.paymentLog)?[...updated.paymentLog]:[]};
+    updated.items.forEach(it=>{const f=bookingItems.find(x=>x.id===it.id);if(f)f.returned=it.returned});
+    renderBookingItems();
     updateEditDepositReturnUI(updated);
    }
   }
@@ -4728,8 +5213,8 @@ async function openRefundDetails(id,returnAfterRefund=false){
   if(!await syncFromCloud(true))throw new Error('Could not refresh bookings. Check internet and try again.');
   const b=bookings.find(x=>x.id===id);
   if(!b)throw new Error('This booking is no longer available.');
-  if(!returnAfterRefund&&!b.returned)throw new Error('Mark the item returned before recording a later deposit refund.');
-  const remaining=remainingRefundableDeposit(b);
+  if(!returnAfterRefund&&!b.returned&&!(b.isItemized&&b.items.some(it=>it.returned)))throw new Error('Mark the item returned before recording a later deposit refund.');
+  const remaining=returnAfterRefund?remainingRefundableDeposit(b):refundableDepositNow(b);
   const pending=readPendingRpc('refund',id);
   const hasDetailPayload=Boolean(pending&&pending.payload&&pending.payload.refund_date&&Object.prototype.hasOwnProperty.call(pending.payload,'paid_to'));
   const pendingAmount=hasDetailPayload?round2(Number(pending.payload.refund_gpay||0)+Number(pending.payload.refund_cash||0)):0;
@@ -4971,7 +5456,7 @@ document.getElementById('refundForm').addEventListener('submit',async e=>{
    note:noteText
   };
   const pending=getPendingRpc('refund',id,payload,()=>{
-   if(amount>remainingRefundableDeposit(b))throw new Error(`Refund cannot exceed the remaining refundable deposit (${money(remainingRefundableDeposit(b))}).`);
+   if(amount>refundableDepositNow(b))throw new Error(`Refund cannot exceed the deposit of the returned items (${money(refundableDepositNow(b))}).`);
   });
   const {key,storageKey}=pending;
   const staff=requireStaffName();
@@ -5491,6 +5976,8 @@ function renderPayments(){
  let total=bookings.reduce((s,b)=>s+b.price,0),adv=bookings.reduce((s,b)=>s+b.advance,0);
  let depHeld=bookings.reduce((sum,b)=>sum+remainingRefundableDeposit(b),0);
  payTotal.textContent=money(total);payAdvance.textContent=money(adv);payBalance.textContent=money(Math.max(0,total-adv));
+ const pendingTotalCount=bookings.filter(b=>status(b)==='pending').length;
+ document.getElementById('payBalanceHint').textContent=`Across ${pendingTotalCount} pending booking${pendingTotalCount===1?'':'s'}`;
  payPaid.textContent=bookings.filter(b=>status(b)==='paid').length;
  payDepositHeld.textContent=money(depHeld);
  const fs=computeFinancialSummary(bookings,expenses,today());
@@ -5504,19 +5991,12 @@ function renderPayments(){
  const q=(document.getElementById('pendingSearch').value||'').trim().toLowerCase();
  let arr=bookings.filter(b=>status(b)==='pending'&&(!q||[b.customer,b.mobile,b.design].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>round2(b.price-b.advance)-round2(a.price-a.advance));
- document.getElementById('pendingCount').textContent=`${arr.length} customer(s) pending`;
+ document.getElementById('pendingCount').textContent=`${arr.length} customer${arr.length===1?'':'s'} pending`;
  document.getElementById('pendingCards').innerHTML=arr.map(b=>{
   const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
   return `<article class="booking-card">
-   <div class="booking-card-head"><div><div class="booking-customer">${esc(b.customer)}</div><div class="booking-design">${esc(b.design)} &middot; ${esc(b.mobile||'No mobile')}</div></div><div class="booking-badges"><span class="status pending">DUE ${money(bal)}</span></div></div>
-   <div class="booking-fields">
-    ${rentalPricingHTML(b)}
-    <div class="booking-field"><label>Paid So Far</label><strong>${money(b.advance)}</strong></div>
-    <div class="booking-field"><label>Balance Due</label><strong style="color:var(--red)">${money(bal)}</strong></div>
-    <div class="booking-field"><label>Pickup Date</label><strong>${prettyDate(b.bookDate)}</strong></div>
-    <div class="booking-field"><label>Return Date</label><strong>${prettyDate(b.returnDate||b.bookDate)}</strong></div>
-   </div>
-   ${staffMetaHTML(b)}
+   <div class="booking-card-head"><div><div class="record-name"><div class="booking-customer">${esc(b.customer)}</div>${b.items.length>1?`<span class="status split">${b.items.length} Items</span>`:''}</div><div class="booking-design">${esc(b.isItemized?b.items.map(itemName).join(', '):b.design)} &middot; ${esc(b.mobile||'No mobile')}</div></div><div class="booking-badges"><span class="status pending">DUE ${money(bal)}</span></div></div>
+   <div class="pay-line"><span>Net: <b>${money(b.price)}</b> &middot; Paid: <b>${money(b.advance)}</b></span><span>Pickup: <b>${prettyDate(b.bookDate)}</b></span></div>
    <div class="booking-card-actions no-print"><button class="btn small" onclick="openCollectModal('${b.id}')">Collect Balance</button>${contactActionsHTML(b,'payment')}<button class="btn light small" onclick="openSlipModal('${b.id}')">Slip / Bill</button></div>
   </article>`;
  }).join('')||'<div class="empty" style="grid-column:1/-1;background:#fafafa;border:1px dashed #ddd;border-radius:10px">No pending payments. Great work!</div>';
@@ -5537,7 +6017,7 @@ function renderMethods(){
   const matchQuery=!q||[b.customer,b.design,b.mobile].join(' ').toLowerCase().includes(q);
   return matchMethod&&matchQuery;
  });
- methodBody.innerHTML=arr.map(b=>`<tr><td><b>${esc(b.customer)}</b></td><td class="mono">${esc(b.design)}</td><td class="mono">${esc(b.bookDate)}</td><td><span class="status ${methodTone(b)}">${methodLabel(b).toUpperCase()}</span></td><td class="mono num-col">${money(b.gpayPaid)}</td><td class="mono num-col">${money(b.cashPaid)}</td><td class="mono num-col"><b>${money(b.advance)}</b></td><td class="mono muted">${esc(b.mobile||'—')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No payment entries found.</td></tr>';
+ methodBody.innerHTML=arr.map(b=>`<tr><td><b>${esc(b.customer)}</b></td><td class="rem-garment">${esc(b.design)}${itemCountBadge(b)}</td><td class="mono">${esc(prettyDate(b.bookDate))}</td><td><span class="status ${methodTone(b)}">${methodLabel(b).toUpperCase()}</span></td><td class="mono num-col">${money(b.gpayPaid)}</td><td class="mono num-col">${money(b.cashPaid)}</td><td class="mono num-col"><b>${money(b.advance)}</b></td><td class="mono muted">${esc(b.mobile||'—')}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No payment entries found.</td></tr>';
 }
 ['methodFilter','methodSearch'].forEach(id=>document.getElementById(id).addEventListener('input',renderMethods));
 function getFilteredExpenses(){
@@ -5769,7 +6249,20 @@ document.getElementById('expClearFiltersBtn').addEventListener('click',()=>{
  }
 });
 function renderAll(){renderDashboard();renderRecords();renderPayments();renderMethods();renderExpenses();renderTrash();renderReminders();renderDesigns();renderDesignGallery();refreshDesignPickers();renderAvailabilityMatrix();renderPendingReminderAlerts();const activeEditId=(document.getElementById('editId')?.value||'').trim();if(activeEditId)renderEditBookingReminderPanel(activeEditId)}
-function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Pickup Date','Return Date','Mobile','Original Rental Price','Discount Type','Discount Value','Discount Amount','Net Rental Price','GPay Paid','Cash Paid','Total Paid','Balance','Method','Deposit','Deposit Refunded','Deposit Remaining','Deposit Status','Item Returned','Actual Return Date','Added By','Updated By','Note'];let rows=bookings.map(b=>[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.originalPrice,b.discountType,b.discountValue,b.discountAmount,b.price,b.gpayPaid,b.cashPaid,b.advance,round2(Math.max(0,round2(b.price)-round2(b.advance))),methodLabel(b),b.deposit,round2(b.depositRefunded),remainingRefundableDeposit(b),round2(b.deposit)>0?(remainingRefundableDeposit(b)<=0?'Returned':(round2(b.depositRefunded)>0?'Partially Refunded':'Held')):'None',b.returned?'Yes':'No',b.actualReturnDate||'',b.createdBy,b.updatedBy,b.note]);let csv=[cols,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
+/* One row per design. Booking-level amounts are on the first row only, so column sums stay correct. */
+function csvBookingRows(b,row){
+ return b.items.map((it,i)=>{
+  const r=[...row];
+  if(b.isItemized){
+   if(i>0)for(let c=5;c<=18;c++)r[c]='';
+   r[1]=itemName(it);r[2]=it.pickup;r[3]=it.ret;
+   r[19]=it.returned?'Yes':'No';
+   r[20]=it.actualReturnDate||'';
+  }
+  return [...r,b.id,i+1,it.price,it.deposit];
+ });
+}
+function exportCSV(){if(!bookings.length){showToast('No records to export.');return}let cols=['Customer Name','Design Number','Pickup Date','Return Date','Mobile','Original Rental Price','Discount Type','Discount Value','Discount Amount','Net Rental Price','GPay Paid','Cash Paid','Total Paid','Balance','Method','Deposit','Deposit Refunded','Deposit Remaining','Deposit Status','Item Returned','Actual Return Date','Added By','Updated By','Note','Booking ID','Item No','Item Price','Item Deposit'];let rows=bookings.flatMap(b=>csvBookingRows(b,[b.customer,b.design,b.bookDate,b.returnDate||b.bookDate,b.mobile,b.originalPrice,b.discountType,b.discountValue,b.discountAmount,b.price,b.gpayPaid,b.cashPaid,b.advance,round2(Math.max(0,round2(b.price)-round2(b.advance))),methodLabel(b),b.deposit,round2(b.depositRefunded),remainingRefundableDeposit(b),round2(b.deposit)>0?(remainingRefundableDeposit(b)<=0?'Returned':(round2(b.depositRefunded)>0?'Partially Refunded':'Held')):'None',b.returned?'Yes':'No',b.actualReturnDate||'',b.createdBy,b.updatedBy,b.note]));let csv=[cols,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='house-of-aarvi-bookings.csv';a.click();URL.revokeObjectURL(url);showToast('CSV exported.')}
 document.getElementById('exportBtn').onclick=exportCSV;document.getElementById('printBtn').onclick=()=>{showPage('records');setTimeout(()=>window.print(),100)};
 
 /* Collect Balance Modal */
@@ -5814,7 +6307,7 @@ async function openCollectModal(id){
  const pendingTotal=pending?round2(Number(pending.payload.add_gpay||0)+Number(pending.payload.add_cash||0)):0;
  collectMaxBal=Math.max(bal,pendingTotal);
  document.getElementById('collectId').value=b.id;
- document.getElementById('collectInfo').innerHTML=`<b>${esc(b.customer)}</b> &middot; ${esc(b.design)}<br>${rentalDiscountDescription(b)?`Original Rent: ${money(b.originalPrice)} &middot; Discount: ${esc(rentalDiscountDescription(b))}<br>`:''}Net Rental: <b>${money(b.price)}</b> &middot; Paid: <b>${money(b.advance)}</b> (GPay ${money(b.gpayPaid)} + Cash ${money(b.cashPaid)})<br>Balance Due: <b style="color:var(--red)">${money(bal)}</b>`;
+ document.getElementById('collectInfo').innerHTML=`<b>${esc(b.customer)}</b> &middot; ${esc(b.design)}<br>${rentalDiscountDescription(b)?`${b.isItemized?'Designs Total':'Original Rent'}: ${money(b.originalPrice)} &middot; Discount: ${esc(rentalDiscountDescription(b))}<br>`:''}${b.isItemized?'Net Total':'Net Rental'}: <b>${money(b.price)}</b> &middot; Paid: <b>${money(b.advance)}</b> (GPay ${money(b.gpayPaid)} + Cash ${money(b.cashPaid)})<br>Balance Due: <b style="color:var(--red)">${money(bal)}</b>`;
  document.getElementById('collectAmt').max=String(Math.max(bal,pendingTotal));
  if(pending){
   const addG=round2(Number(pending.payload.add_gpay||0));
@@ -5904,6 +6397,13 @@ document.getElementById('collectForm').addEventListener('submit',async e=>{
 
 /* Branded Booking Slip Modal + Canvas PNG + Print */
 let activeSlipBooking=null;
+function slipItemRows(b){
+ const rows=b.items.flatMap((it,i)=>[
+  [`${i+1}. ${itemName(it)}`,money(it.price)],
+  ['    Pickup – Return',itemDatesText(it)]
+ ]);
+ return rows;
+}
 function openSlipModal(id){
  const b=bookings.find(x=>x.id===id);if(!b)return;
  activeSlipBooking=b;
@@ -5920,12 +6420,12 @@ function openSlipModal(id){
    <div class="slip-row"><span>Slip No.</span><strong>#${esc(slipNo)}</strong></div>
    <div class="slip-row"><span>Customer</span><strong>${esc(b.customer)}</strong></div>
    <div class="slip-row"><span>Mobile</span><strong>${esc(b.mobile||'—')}</strong></div>
-   <div class="slip-row"><span>Design No.</span><strong>${esc(b.design)}</strong></div>
+   ${b.isItemized?slipItemRows(b).map(([k,v])=>`<div class="slip-row"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join(''):`<div class="slip-row"><span>Design No.</span><strong>${esc(b.design)}</strong></div>
    <div class="slip-row"><span>Pickup Date</span><strong>${prettyDate(b.bookDate)}</strong></div>
-   <div class="slip-row"><span>Return Date</span><strong>${prettyDate(b.returnDate||b.bookDate)}</strong></div>
+   <div class="slip-row"><span>Return Date</span><strong>${prettyDate(b.returnDate||b.bookDate)}</strong></div>`}
    ${b.returned?`<div class="slip-row"><span>Actual Return Date</span><strong>${b.actualReturnDate?prettyDate(b.actualReturnDate):'Returned'}</strong></div>`:''}
-   ${rentalDiscountDescription(b)?`<div class="slip-row"><span>Original Rent</span><strong>${money(b.originalPrice)}</strong></div><div class="slip-row"><span>Discount</span><strong>${esc(rentalDiscountDescription(b))}</strong></div>`:''}
-   <div class="slip-row"><span>Net Rental Price</span><strong>${money(b.price)}</strong></div>
+   ${rentalDiscountDescription(b)?`<div class="slip-row"><span>${b.isItemized?'Designs Total':'Original Rent'}</span><strong>${money(b.originalPrice)}</strong></div><div class="slip-row"><span>Discount</span><strong>${esc(rentalDiscountDescription(b))}</strong></div>`:''}
+   <div class="slip-row"><span>${b.isItemized?'Net Total':'Net Rental Price'}</span><strong>${money(b.price)}</strong></div>
    <div class="slip-row"><span>Paid (${esc(paySplit)})</span><strong>${money(b.advance)}</strong></div>
    ${round2(b.deposit)>0?`<div class="slip-row"><span>Security Deposit (${esc((b.depositMethod||'cash').toUpperCase())})</span><strong>${money(b.deposit)} &middot; ${depRem<=0?'Returned':'Held'}</strong></div>`:''}
    ${depRef>0?`<div class="slip-row"><span>Deposit Refunded</span><strong>${money(depRef)}</strong></div><div class="slip-row"><span>Deposit Remaining</span><strong>${money(depRem)}</strong></div>`:''}
@@ -5949,7 +6449,7 @@ document.getElementById('slipPrintBtn').addEventListener('click',()=>{
  setTimeout(()=>document.body.classList.remove('printing-slip'),300);
 });
 function renderSlipCanvas(b){
- const w=840,h=1080,cv=document.createElement('canvas');
+ const w=840,h=1080+(b.isItemized?Math.max(0,b.items.length*2-2)*46:0),cv=document.createElement('canvas');
  cv.width=w;cv.height=h;
  const ctx=cv.getContext('2d');
  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);
@@ -5976,12 +6476,14 @@ function renderSlipCanvas(b){
   ['Slip No.','#'+slipNo],
   ['Customer',b.customer],
   ['Mobile',b.mobile||'—'],
-  ['Design No.',b.design],
-  ['Pickup Date',prettyDate(b.bookDate)],
-  ['Return Date',prettyDate(b.returnDate||b.bookDate)],
+  ...(b.isItemized?slipItemRows(b):[
+   ['Design No.',b.design],
+   ['Pickup Date',prettyDate(b.bookDate)],
+   ['Return Date',prettyDate(b.returnDate||b.bookDate)]
+  ]),
   ...(b.returned?[['Actual Return Date',b.actualReturnDate?prettyDate(b.actualReturnDate):'Returned']]:[]),
-  ...(rentalDiscountDescription(b)?[['Original Rent',money(b.originalPrice)],['Discount',rentalDiscountDescription(b)]]:[]),
-  ['Net Rental Price',money(b.price)],
+  ...(rentalDiscountDescription(b)?[[b.isItemized?'Designs Total':'Original Rent',money(b.originalPrice)],['Discount',rentalDiscountDescription(b)]]:[]),
+  [b.isItemized?'Net Total':'Net Rental Price',money(b.price)],
   [`Paid (${paySplit})`,money(b.advance)]
  ];
  if(round2(b.deposit)>0)rows.push([`Security Deposit (${(b.depositMethod||'cash').toUpperCase()})`,`${money(b.deposit)} (${depRem<=0?'Returned':'Held'})`]);
@@ -6020,7 +6522,7 @@ document.getElementById('slipShareBtn').addEventListener('click',async()=>{
  if(!activeSlipBooking)return;
  const b=activeSlipBooking;
  const cv=renderSlipCanvas(b);
- const safeName=String(b.design||'slip').replace(/[^a-zA-Z0-9_-]+/g,'-').toLowerCase();
+ const safeName=String(b.design||'slip').replace(/[^a-zA-Z0-9_-]+/g,'-').toLowerCase().slice(0,60);
  const fileName=`house-of-aarvi-${safeName}.png`;
  cv.toBlob(async blob=>{
   if(!blob){showToast('Could not generate slip image.');return}
@@ -6219,6 +6721,7 @@ document.getElementById('lockBtn').onclick=lockCRM;
   }catch(e){}
  }
  setStaffName('');
+ await null; // let the rest of the script load before the first render
  renderAll();
  setTimeout(()=>loginStaff.focus(),50);
 })();
@@ -7300,7 +7803,7 @@ if(quickDesignInputEl){
    qInp.dispatchEvent(new Event('input',{bubbles:true}));
    qInp.dispatchEvent(new Event('change',{bubbles:true}));
   },{stripList:true,filterOnInput:true,clearId:'quickDesignClear',onClear:resetQuickAvailabilityCheck});
-  ['check','booking'].forEach(prefix=>{
+  ['check'].forEach(prefix=>{
    const sel=document.getElementById(prefix+'DesignSelect');
    attachMenu(sel,q=>{
     const list=document.getElementById(prefix+'DesignSelectList');
@@ -7596,11 +8099,12 @@ function getPendingReminderRpc(bookingId,payload){
  localStorage.setItem(storageKey,JSON.stringify({key,payload:JSON.stringify(canonical)}));
  return {key,storageKey,isRetry:false};
 }
+/* A failed draft is identified by its slot: "<booking id>#<n>", or just the booking id for older drafts. */
 function loadFailedBookingReminders(){
  try{
   const raw=localStorage.getItem(PENDING_REM_RETRY_KEY);
   const parsed=raw?JSON.parse(raw):[];
-  return Array.isArray(parsed)?parsed.filter(x=>x&&x.bookingId&&x.date&&x.note):[];
+  return Array.isArray(parsed)?parsed.filter(x=>x&&x.bookingId&&x.date&&x.note).map(x=>({...x,slot:String(x.slot||x.bookingId)})):[];
  }catch(e){return []}
 }
 function saveFailedBookingReminders(list){
@@ -7611,8 +8115,10 @@ function saveFailedBookingReminders(list){
 }
 function recordFailedBookingReminder(entry){
  if(!entry||!entry.bookingId)return;
- const list=loadFailedBookingReminders().filter(x=>x.bookingId!==String(entry.bookingId));
+ const slot=String(entry.slot||entry.bookingId);
+ const list=loadFailedBookingReminders().filter(x=>x.slot!==slot);
  list.unshift({
+  slot,
   bookingId:String(entry.bookingId),
   customer:String(entry.customer||'Booking'),
   design:String(entry.design||''),
@@ -7624,11 +8130,9 @@ function recordFailedBookingReminder(entry){
  saveFailedBookingReminders(list.slice(0,30));
  renderPendingReminderAlerts();
 }
-function clearFailedBookingReminder(bookingId){
- const bid=String(bookingId||'');
- if(!bid)return;
+function clearFailedBookingReminder(slot){
  const list=loadFailedBookingReminders();
- const next=list.filter(x=>x.bookingId!==bid);
+ const next=list.filter(x=>x.slot!==String(slot||''));
  if(next.length!==list.length)saveFailedBookingReminders(next);
  renderPendingReminderAlerts();
 }
@@ -7638,10 +8142,10 @@ function reconcilePendingBookingReminders(){
  let changed=false;
  const next=[];
  const knownBkIds=new Set([...bookings,...trash].map(b=>String(b.id)));
- const pendingRemBkIds=new Set(workReminders.filter(r=>r.bookingId&&r.status==='pending').map(r=>String(r.bookingId)));
+ const savedKeys=new Set(workReminders.filter(r=>r.bookingId).map(r=>JSON.stringify([String(r.bookingId),r.reminderDate,r.note])));
  for(const item of list){
-  if(pendingRemBkIds.has(item.bookingId)){
-   try{localStorage.removeItem(pendingRpcStorageKey('rem_save',item.bookingId))}catch(e){}
+  if(savedKeys.has(JSON.stringify([item.bookingId,item.date,item.note]))){
+   try{localStorage.removeItem(pendingRpcStorageKey('rem_save',item.slot))}catch(e){}
    changed=true;
    continue;
   }
@@ -7649,7 +8153,7 @@ function reconcilePendingBookingReminders(){
    // Keep briefly only if failed less than 5 min ago? Wait: if sync succeeded, permanently deleted bookings disappear.
    const ageMs=Date.now()-new Date(item.failedAt||0).getTime();
    if(Number.isFinite(ageMs)&&ageMs>5*60*1000){
-    try{localStorage.removeItem(pendingRpcStorageKey('rem_save',item.bookingId))}catch(e){}
+    try{localStorage.removeItem(pendingRpcStorageKey('rem_save',item.slot))}catch(e){}
     changed=true;
     continue;
    }
@@ -7661,14 +8165,14 @@ function reconcilePendingBookingReminders(){
 }
 function buildPendingReminderAlertHTML(list){
  const rows=list.map(item=>{
-  const busy=pendingReminderBusyIds.has(item.bookingId);
+  const busy=pendingReminderBusyIds.has(item.slot);
   const label=`${item.customer}${item.design?' · '+item.design:''} (#${String(item.bookingId).slice(-6)})`;
   return `<div class="trash-storage-alert-item">
    <div class="trash-storage-alert-meta"><strong>${esc(label)}</strong><br><span>Draft: ${esc(prettyDate(item.date))} &mdash; ${esc(item.note)}</span><br><span>Reason: ${esc(item.error||'Reminder save failed.')}</span></div>
    <div class="trash-storage-alert-actions">
-    <button type="button" class="btn small" ${busy?'disabled':''} data-rem-retry="${esc(item.bookingId)}">${busy?'Retrying…':'Retry Reminder'}</button>
-    <button type="button" class="btn light small" ${busy?'disabled':''} data-rem-retry-edit="${esc(item.bookingId)}">Edit &amp; Save</button>
-    <button type="button" class="btn light small" ${busy?'disabled':''} data-rem-retry-dismiss="${esc(item.bookingId)}">Dismiss</button>
+    <button type="button" class="btn small" ${busy?'disabled':''} data-rem-retry="${esc(item.slot)}">${busy?'Retrying…':'Retry Reminder'}</button>
+    <button type="button" class="btn light small" ${busy?'disabled':''} data-rem-retry-edit="${esc(item.slot)}">Edit &amp; Save</button>
+    <button type="button" class="btn light small" ${busy?'disabled':''} data-rem-retry-dismiss="${esc(item.slot)}">Dismiss</button>
    </div>
   </div>`;
  }).join('');
@@ -7697,26 +8201,26 @@ function renderPendingReminderAlerts(){
  const activeEditId=(document.getElementById('editId')?.value||'').trim();
  if(!locked&&activeEditId)renderEditBookingReminderPanel(activeEditId);
 }
-async function retryFailedBookingReminder(bookingId){
- const bid=String(bookingId||'').trim();
- if(!sb||!bid||pendingReminderBusyIds.has(bid))return;
- const item=loadFailedBookingReminders().find(x=>x.bookingId===bid);
+async function retryFailedBookingReminder(slotId){
+ const slot=String(slotId||'').trim();
+ if(!sb||!slot||pendingReminderBusyIds.has(slot))return;
+ const item=loadFailedBookingReminders().find(x=>x.slot===slot);
  if(!item)return;
  const remCheck=validateReminderInput(item.date,item.note);
  if(!remCheck.ok){
   showToast('Fix the reminder details first: '+remCheck.error,5500);
-  openFailedBookingReminderEdit(bid);
+  openFailedBookingReminderEdit(slot);
   return;
  }
  let staff='';
  try{staff=requireStaffName();}catch(err){showToast(err.message);return;}
- pendingReminderBusyIds.add(bid);
+ pendingReminderBusyIds.add(slot);
  renderPendingReminderAlerts();
  try{
-  const rPending=getPendingReminderRpc(bid,{date:remCheck.date,note:remCheck.note});
+  const rPending=getPendingReminderRpc(slot,{date:remCheck.date,note:remCheck.note});
   const {data,error}=await sb.rpc('safe_save_reminder',{
    p_reminder_id:null,
-   p_booking_id:bid,
+   p_booking_id:item.bookingId,
    p_reminder_date:remCheck.date,
    p_note:remCheck.note,
    p_idempotency_key:rPending.key,
@@ -7724,21 +8228,13 @@ async function retryFailedBookingReminder(bookingId){
    p_expected_updated_at:null
   });
   if(error){
-   if(error.code==='P2073'){
-    clearPendingRpc(rPending.storageKey,rPending.key);
-    clearFailedBookingReminder(bid);
-    await syncFromCloud(true,true);
-    broadcastSync();
-    showToast('Another pending reminder already exists for this booking. Refreshed view.',5500);
-    return;
-   }
    if(isDefinitiveRpcError(error))clearPendingRpc(rPending.storageKey,rPending.key);
    recordFailedBookingReminder({...item,error:error.message||'Reminder save failed.'});
    showToast('Reminder retry failed: '+(error.message||'Check connection and retry.'),5500);
    return;
   }
   clearPendingRpc(rPending.storageKey,rPending.key);
-  clearFailedBookingReminder(bid);
+  clearFailedBookingReminder(slot);
   await syncFromCloud(true,true);
   broadcastSync();
   showToast(data&&data.idempotent?'Reminder was already saved (no duplicate created).':'Reminder saved for this booking.');
@@ -7746,21 +8242,21 @@ async function retryFailedBookingReminder(bookingId){
   recordFailedBookingReminder({...item,error:(err&&err.message)?err.message:'Network error while retrying reminder.'});
   showToast('Reminder retry failed: '+(err&&err.message?err.message:'Check connection and retry.'),5500);
  }finally{
-  pendingReminderBusyIds.delete(bid);
+  pendingReminderBusyIds.delete(slot);
   renderPendingReminderAlerts();
  }
 }
-function openFailedBookingReminderEdit(bookingId){
- const bid=String(bookingId||'').trim();
- const item=loadFailedBookingReminders().find(x=>x.bookingId===bid);
+function openFailedBookingReminderEdit(slotId){
+ const slot=String(slotId||'').trim();
+ const item=loadFailedBookingReminders().find(x=>x.slot===slot);
  if(!item)return;
- openReminderModal({bookingId:bid,prefill:{date:item.date,note:item.note}});
+ openReminderModal({bookingId:item.bookingId,slot,prefill:{date:item.date,note:item.note}});
 }
-function dismissFailedBookingReminder(bookingId){
- const bid=String(bookingId||'').trim();
- if(!bid)return;
- try{localStorage.removeItem(pendingRpcStorageKey('rem_save',bid))}catch(e){}
- clearFailedBookingReminder(bid);
+function dismissFailedBookingReminder(slotId){
+ const slot=String(slotId||'').trim();
+ if(!slot)return;
+ try{localStorage.removeItem(pendingRpcStorageKey('rem_save',slot))}catch(e){}
+ clearFailedBookingReminder(slot);
  showToast('Failed reminder alert dismissed. The booking remains saved.');
 }
 function rowToReminder(r){
@@ -7803,7 +8299,7 @@ function renderWorkReminderCard(r,tone){
   <div class="today-rem-top">${whenBadge}${srcBadge}${statusBadge}</div>
   <div class="today-rem-note">${esc(r.note)}</div>
   <div class="today-rem-meta">
-   <div><strong>${esc(prettyDate(r.reminderDate))}</strong></div>
+   <div><strong>Due ${esc(prettyDate(r.reminderDate))}</strong></div>
    ${bkLine}
    <div>Created by ${esc(r.createdBy||'Staff')}${r.updatedBy&&r.updatedBy!==r.createdBy?` &middot; Updated by ${esc(r.updatedBy)}`:''}</div>
   </div>
@@ -7814,89 +8310,88 @@ function renderWorkReminderCard(r,tone){
   </div>
  </div>`;
 }
+function setReminderCount(n){document.getElementById('bkRemCount').textContent=`${n} Reminder${n===1?'':'s'}`}
+function newReminderRow(){
+ const date=newBkReminders.length?newBkReminders[0].date:today();
+ return {key:++newBkRemSeq,date,initDate:date,note:''};
+}
+/* An untouched row is ignored, so reminders stay optional. */
+function usedNewBookingReminders(){return newBkReminders.filter(r=>r.note.trim()||r.date!==r.initDate)}
+function renderNewBookingReminders(){
+ const list=document.getElementById('newBkRemList');
+ const many=newBkReminders.length>1;
+ list.innerHTML=remindersUnavailable?'':newBkReminders.map((r,i)=>`<div class="bk-rem-row" data-rem-row="${r.key}">
+   <div class="bk-rem-row-head"><span>Reminder #${i+1}</span>${many?`<button type="button" class="bk-remove" data-rem-row-remove aria-label="Remove reminder ${i+1}"><span class="material-symbols-outlined" aria-hidden="true">delete_outline</span><span>Remove</span></button>`:''}</div>
+   <div class="field"><label for="bkRem${r.key}D">Reminder Date</label><input id="bkRem${r.key}D" type="date" data-rem-field="date" value="${esc(r.date)}"></div>
+   <div class="field"><label for="bkRem${r.key}N">Reminder Note</label><input id="bkRem${r.key}N" type="text" maxlength="500" data-rem-field="note" value="${esc(r.note)}" placeholder="e.g. Call customer for fitting or pickup reminder..."></div>
+  </div>`).join('');
+ setReminderCount(newBkReminders.length);
+}
 function resetNewBookingReminderFields(){
- newBkRemEnabled=false;
- const fieldsWrap=document.getElementById('newBkRemFields');
  const editWrap=document.getElementById('editBkRemWrap');
- const actionBtn=document.getElementById('bkRemActionBtn');
- const subHint=document.getElementById('bkRemSubHint');
- const dEl=document.getElementById('newBkRemDate');
- const nEl=document.getElementById('newBkRemNote');
- if(dEl)dEl.value=today();
- if(nEl)nEl.value='';
- if(fieldsWrap)fieldsWrap.style.display='none';
- if(editWrap){editWrap.style.display='none';editWrap.innerHTML='';}
- if(actionBtn){
-  actionBtn.style.display='inline-flex';
-  actionBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Reminder';
-  actionBtn.disabled=remindersUnavailable;
- }
- if(subHint)subHint.textContent=remindersUnavailable?remindersStatusMsg:'Optional follow-up reminder shown inside Dashboard → Today’s Work.';
+ editWrap.style.display='none';
+ editWrap.innerHTML='';
+ document.getElementById('bkRemActionBtn').disabled=remindersUnavailable;
+ document.getElementById('bkRemSubHint').textContent=remindersUnavailable?remindersStatusMsg:'Optional. Shown inside Dashboard → Today’s Work.';
+ newBkReminders=[];
+ newBkReminders=[newReminderRow()];
+ renderNewBookingReminders();
 }
-function toggleNewBookingReminderFields(){
+function addNewBookingReminder(){
  if(remindersUnavailable){showToast(remindersStatusMsg||'Reminders table is not migrated yet.');return}
- newBkRemEnabled=!newBkRemEnabled;
- const fieldsWrap=document.getElementById('newBkRemFields');
- const actionBtn=document.getElementById('bkRemActionBtn');
- if(fieldsWrap)fieldsWrap.style.display=newBkRemEnabled?'grid':'none';
- if(newBkRemEnabled){
-  const dEl=document.getElementById('newBkRemDate');
-  if(dEl&&!dEl.value)dEl.value=document.getElementById('bookDate')?.value||today();
-  if(actionBtn)actionBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">close</span>Remove Reminder';
-  const nEl=document.getElementById('newBkRemNote');
-  if(nEl)setTimeout(()=>nEl.focus(),40);
- }else{
-  const nEl=document.getElementById('newBkRemNote');
-  if(nEl)nEl.value='';
-  if(actionBtn)actionBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Reminder';
- }
+ const row=newReminderRow();
+ newBkReminders.push(row);
+ renderNewBookingReminders();
+ document.getElementById(`bkRem${row.key}N`).focus();
 }
+document.getElementById('newBkRemList').addEventListener('input',e=>{
+ const row=newBkReminders.find(r=>String(r.key)===e.target.closest('[data-rem-row]')?.dataset.remRow);
+ if(row&&e.target.dataset.remField)row[e.target.dataset.remField]=e.target.value;
+});
+document.getElementById('newBkRemList').addEventListener('click',e=>{
+ if(!e.target.closest('[data-rem-row-remove]')||newBkReminders.length<2)return;
+ const key=e.target.closest('[data-rem-row]').dataset.remRow;
+ newBkReminders=newBkReminders.filter(r=>String(r.key)!==key);
+ renderNewBookingReminders();
+});
+resetNewBookingReminderFields();
 function renderEditBookingReminderPanel(bookingId){
- const fieldsWrap=document.getElementById('newBkRemFields');
  const editWrap=document.getElementById('editBkRemWrap');
  const actionBtn=document.getElementById('bkRemActionBtn');
  const subHint=document.getElementById('bkRemSubHint');
  if(!editWrap||!actionBtn)return;
- newBkRemEnabled=false;
- if(fieldsWrap)fieldsWrap.style.display='none';
+ document.getElementById('newBkRemList').innerHTML='';
  editWrap.style.display='block';
+ actionBtn.disabled=remindersUnavailable;
  if(remindersUnavailable){
-  actionBtn.style.display='none';
+  setReminderCount(0);
   editWrap.innerHTML=`<div class="booking-rem-empty">${esc(remindersStatusMsg||'Reminders table is not migrated yet.')}</div>`;
   return;
  }
  const list=workReminders.filter(r=>r.bookingId===String(bookingId));
- const pending=list.find(r=>r.status==='pending')||null;
+ const pending=list.filter(r=>r.status==='pending').sort((a,b)=>a.reminderDate.localeCompare(b.reminderDate));
  const tKey=today();
- if(pending){
-  const tone=pending.reminderDate<tKey?'urgent':(pending.reminderDate===tKey?'today':'');
+ setReminderCount(pending.length);
+ if(subHint)subHint.textContent='Linked to this booking and synced with Dashboard → Today’s Work.';
+ const failed=loadFailedBookingReminders().filter(x=>x.bookingId===String(bookingId));
+ const failedHTML=failed.length?`<div class="trash-storage-alert no-print" role="alert" style="margin:10px 0 0">${buildPendingReminderAlertHTML(failed)}</div>`:'';
+ const cards=pending.map(r=>{
+  const tone=r.reminderDate<tKey?'urgent':(r.reminderDate===tKey?'today':'');
   const stateBadge=tone==='urgent'?'<span class="status booked">OVERDUE</span>':(tone==='today'?'<span class="status pending">TODAY</span>':'<span class="status available">UPCOMING</span>');
-  const busy=remBusyIds.has(pending.id);
-  actionBtn.style.display='inline-flex';
-  actionBtn.disabled=busy;
-  actionBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">edit</span>Edit Reminder';
-  if(subHint)subHint.textContent='Linked to this booking and synced with Dashboard → Today’s Work.';
-  editWrap.innerHTML=`<div class="booking-rem-summary ${tone}">
+  const busy=remBusyIds.has(r.id);
+  return `<div class="booking-rem-summary ${tone}">
    <div class="today-rem-top">${stateBadge}<span class="status neutral">PENDING</span></div>
-   <div class="today-rem-note">${esc(pending.note)}</div>
-   <div class="today-rem-meta"><strong>${esc(prettyDate(pending.reminderDate))}</strong> &middot; Created by ${esc(pending.createdBy||'Staff')}</div>
+   <div class="today-rem-note">${esc(r.note)}</div>
+   <div class="today-rem-meta"><strong>${esc(prettyDate(r.reminderDate))}</strong> &middot; Created by ${esc(r.createdBy||'Staff')}</div>
    <div class="today-rem-actions">
-    <button type="button" class="btn small" ${busy?'disabled':''} data-bk-rem-complete="${esc(pending.id)}">${busy?'Saving…':'Mark Completed'}</button>
-    <button type="button" class="btn light small" ${busy?'disabled':''} data-bk-rem-edit="${esc(pending.id)}">Edit</button>
+    <button type="button" class="btn small" ${busy?'disabled':''} data-bk-rem-complete="${esc(r.id)}">${busy?'Saving…':'Mark Completed'}</button>
+    <button type="button" class="btn light small" ${busy?'disabled':''} data-bk-rem-edit="${esc(r.id)}">Edit</button>
    </div>
   </div>`;
- }else{
-  actionBtn.style.display='inline-flex';
-  actionBtn.disabled=false;
-  actionBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">add_alert</span>Add Reminder';
-  if(subHint)subHint.textContent='Create a follow-up reminder linked to this booking.';
-  const closed=list.filter(r=>r.status!=='pending').sort((a,b)=>String(b.completedAt||b.updatedAt||b.createdAt||'').localeCompare(String(a.completedAt||a.updatedAt||a.createdAt||'')));
-  const latestClosed=closed[0]||null;
-  const closedNote=latestClosed?`<div class="muted" style="font-size:11.5px;margin-top:4px">Last reminder (${esc(latestClosed.status.toUpperCase())}): ${esc(prettyDate(latestClosed.reminderDate))} &mdash; ${esc(latestClosed.note)}</div>`:'';
-  const failedRetry=loadFailedBookingReminders().find(x=>x.bookingId===String(bookingId));
-  const failedHTML=failedRetry?buildPendingReminderAlertHTML([failedRetry]):'';
-  editWrap.innerHTML=(failedHTML?`<div class="trash-storage-alert no-print" role="alert" style="margin:10px 0 0">${failedHTML}</div>`:'')+`<div class="booking-rem-empty">No active reminder for this booking.${closedNote}</div>`;
- }
+ }).join('');
+ const latestClosed=list.filter(r=>r.status!=='pending').sort((a,b)=>String(b.completedAt||b.updatedAt||b.createdAt||'').localeCompare(String(a.completedAt||a.updatedAt||a.createdAt||'')))[0];
+ const closedNote=latestClosed?`<div class="muted" style="font-size:11.5px;margin-top:4px">Last reminder (${esc(latestClosed.status.toUpperCase())}): ${esc(prettyDate(latestClosed.reminderDate))} &mdash; ${esc(latestClosed.note)}</div>`:'';
+ editWrap.innerHTML=failedHTML+(cards||`<div class="booking-rem-empty">No active reminder for this booking.${closedNote}</div>`);
 }
 let remInitialState=null;
 let isSavingReminder=false;
@@ -7911,13 +8406,15 @@ function requestCloseReminderModal(syncHistory=true){
  if(hasUnsavedReminderChanges()&&!confirm('Discard unsaved reminder details?'))return;
  closeReminderModal(syncHistory);
 }
-function openReminderModal({reminderId=null,bookingId=null,prefill=null}={}){
+function updateRemNoteCount(){document.getElementById('remNoteCount').textContent=`${document.getElementById('remNote').value.length}/500`}
+function openReminderModal({reminderId=null,bookingId=null,prefill=null,slot=null}={}){
  if(!sb){showToast('Not connected to cloud.');return}
  if(remindersUnavailable){showToast(remindersStatusMsg||'Reminders table is not migrated yet.');return}
  const existing=reminderId?workReminders.find(r=>r.id===String(reminderId)):null;
  const targetBkId=existing?existing.bookingId:(bookingId?String(bookingId):null);
  const bk=targetBkId?bookings.find(b=>String(b.id)===String(targetBkId)):null;
  const failedInfo=(!existing&&targetBkId)?loadFailedBookingReminders().find(x=>x.bookingId===String(targetBkId)):null;
+ remModalSlot=existing?null:slot;
  document.getElementById('remEditId').value=existing?existing.id:'';
  document.getElementById('remBookingId').value=targetBkId||'';
  document.getElementById('remExpectedUpdatedAt').value=existing?(existing.updatedAt||''):'';
@@ -7936,6 +8433,7 @@ function openReminderModal({reminderId=null,bookingId=null,prefill=null}={}){
  const initNote=existing?existing.note:(prefill&&prefill.note?prefill.note:'');
  document.getElementById('remDate').value=initDate;
  document.getElementById('remNote').value=initNote;
+ updateRemNoteCount();
  remInitialState={date:initDate,note:initNote.trim()};
  const compBtn=document.getElementById('remCompleteBtn');
  const cancBtn=document.getElementById('remCancelBtn');
@@ -7989,10 +8487,8 @@ if(todayAddRemBtnEl)todayAddRemBtnEl.addEventListener('click',()=>openReminderMo
 const bkRemActionBtnEl=document.getElementById('bkRemActionBtn');
 if(bkRemActionBtnEl)bkRemActionBtnEl.addEventListener('click',()=>{
  const eid=(document.getElementById('editId')?.value||'').trim();
- if(!eid){toggleNewBookingReminderFields();return}
- const pending=workReminders.find(r=>r.bookingId===eid&&r.status==='pending')||null;
- if(pending)openReminderModal({reminderId:pending.id});
- else openReminderModal({bookingId:eid});
+ if(eid)openReminderModal({bookingId:eid});
+ else addNewBookingReminder();
 });
 const onlyRemSearchEl=document.getElementById('onlyRemSearch');
 if(onlyRemSearchEl)onlyRemSearchEl.addEventListener('input',renderReminders);
@@ -8111,7 +8607,7 @@ if(reminderFormEl)reminderFormEl.addEventListener('submit',async e=>{
  try{
   const staff=requireStaffName();
   if(!staff)return;
-  const pending=remId?null:getPendingReminderRpc(bkId||'standalone',{date:remCheck.date,note:remCheck.note});
+  const pending=remId?null:getPendingReminderRpc(remModalSlot||bkId||'standalone',{date:remCheck.date,note:remCheck.note});
   const {data,error}=await sb.rpc('safe_save_reminder',{
    p_reminder_id:remId,
    p_booking_id:bkId,
@@ -8133,7 +8629,7 @@ if(reminderFormEl)reminderFormEl.addEventListener('submit',async e=>{
    throw error;
   }
   if(pending)clearPendingRpc(pending.storageKey,pending.key);
-  if(bkId)clearFailedBookingReminder(bkId);
+  if(remModalSlot)clearFailedBookingReminder(remModalSlot);
   closeReminderModal();
   await syncFromCloud(true,true);
   broadcastSync();
