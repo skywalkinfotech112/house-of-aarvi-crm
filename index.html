@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&family=Roboto:wght@700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
 <!-- icon_names keeps the icon font small. When using a new icon, add its name to this list in alphabetical order. -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,account_balance_wallet,add,add_alert,add_circle,add_photo_alternate,admin_panel_settings,apps,assignment_return,block,broken_image,campaign,category,celebration,check,check_circle,checkroom,close,currency_rupee,dashboard,delete_outline,download,edit,error,event_available,event_busy,event_upcoming,expand_less,expand_more,help,history,image,image_not_supported,inventory_2,list_alt,local_mall,lock,login,menu,notifications,notifications_active,paid,payment,payments,pending,pending_actions,person,photo_library,print,qr_code_2,receipt_long,refresh,restart_alt,save,savings,schedule,search,send,styler,today,unfold_more,verified,verified_user,visibility,visibility_off,warning,zoom_in,zoom_out&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&icon_names=account_balance,account_balance_wallet,add,add_alert,add_circle,add_photo_alternate,admin_panel_settings,apps,assignment_return,block,broken_image,campaign,category,celebration,chat,check,check_circle,checkroom,close,currency_rupee,dashboard,delete_outline,download,edit,error,event_available,event_busy,event_upcoming,expand_less,expand_more,help,history,image,image_not_supported,inventory_2,list_alt,local_mall,lock,login,menu,notifications,notifications_active,paid,payment,payments,pending,pending_actions,person,photo_library,print,qr_code_2,receipt_long,refresh,restart_alt,save,savings,schedule,search,send,styler,today,unfold_more,verified,verified_user,visibility,visibility_off,warning,zoom_in,zoom_out&display=block" rel="stylesheet">
 <title>House of Aarvi | Rental CRM</title>
 <style>
 :root{
@@ -441,6 +441,7 @@ body.mobile-nav-open{overflow:hidden}
 /* Every number input in the app is an amount: no spinner arrows. */
 input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+#whatsappBillBtn{margin-right:auto}
 .form-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid rgba(204,197,189,.45);flex-wrap:wrap}
 .pricing-well{background:var(--soft);border:1px solid rgba(204,197,189,.65);border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow-well);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .pricing-well input,.pricing-well select{background:var(--paper)}
@@ -615,6 +616,9 @@ tr:last-child td{border-bottom:0}
 .dq-action-btn{min-height:42px;padding:0 16px;white-space:nowrap}
 .mini-list{display:flex;flex-direction:column}
 .mini-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(204,197,189,.45)}
+.mini-row-end{display:flex;align-items:center;align-self:center;gap:12px;flex:0 0 auto}
+.mini-row-end .money{font-size:16px}
+.mini-row-end .btn{width:32px;padding:0}
 .mini-row:last-child{border:0;padding-bottom:2px}
 .mini-row strong{display:block;font-size:15px;font-weight:700;color:var(--ink)}
 .mini-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
@@ -1172,7 +1176,7 @@ body.locked .login-screen{display:flex}
     <div id="editBkRemWrap" style="display:none"></div>
    </div>
   </div>
-  <div class="form-actions"><button type="button" class="btn light" id="resetBookingBtn" onclick="resetForm()">Reset Form</button><button type="button" class="btn light" id="cancelEdit" style="display:none" onclick="resetForm()">Cancel Edit</button><button class="btn" type="submit" id="saveBtn">Save Booking</button></div>
+  <div class="form-actions"><button type="button" class="btn light" id="billPreviewBtn"><span class="material-symbols-outlined ico-gold" aria-hidden="true">receipt_long</span>Bill Preview</button><button type="button" class="btn wa" id="whatsappBillBtn"><span class="material-symbols-outlined" aria-hidden="true">chat</span>WhatsApp Bill</button><button type="button" class="btn light" id="resetBookingBtn" onclick="resetForm()">Reset Form</button><button type="button" class="btn light" id="cancelEdit" style="display:none" onclick="resetForm()">Cancel Edit</button><button class="btn" type="submit" id="saveBtn">Save Booking</button></div>
  </form></div>
  <p class="notice">* Required fields. Each design is blocked from its Pickup Date until its Return Date. On the Return Date itself it can go to the next customer once it is back.</p>
  </div>
@@ -3760,54 +3764,38 @@ const mobileInput=document.getElementById('mobile');
 mobileInput.addEventListener('input',()=>{
  mobileInput.value=mobileInput.value.replace(/\D/g,'').slice(0,10);
 });
-document.getElementById('bookingForm').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!sb){showToast('Not connected to cloud.');return}
+/* Checks the booking form. Returns its pricing, or null after telling staff what to fix. */
+function checkedBookingPricing(){
  const mobileNumber=mobileInput.value.trim();
  const unchangedExistingMobile=bookingEditSnapshot
   &&mobileNumber===String(bookingEditSnapshot.mobile||'').trim();
  if(mobileNumber&&!/^\d{1,10}$/.test(mobileNumber)&&!unchangedExistingMobile){
   showToast('Mobile number must contain no more than 10 digits.');
   mobileInput.focus();
-  return;
+  return null;
  }
  const rentalPricing=updateRentalPricingUI();
- if(!rentalPricing.valid){showToast(rentalPricing.error);return}
+ if(!rentalPricing.valid){showToast(rentalPricing.error);return null}
  const itemsError=bookingItemsError();
- if(itemsError){showToast(itemsError,4500);return}
- let id=document.getElementById('editId').value;
- const newRems=id?[]:usedNewBookingReminders();
- for(const rem of newRems){
-  const remCheck=validateReminderInput(rem.date,rem.note);
-  if(!remCheck.ok){
-   showToast(`Reminder #${newBkReminders.indexOf(rem)+1}: ${remCheck.error}`,4500);
-   document.getElementById(`bkRem${rem.key}${remCheck.field==='date'?'D':'N'}`)?.focus();
-   return;
-  }
- }
- const newRemPayloads=newRems.map(rem=>{const c=validateReminderInput(rem.date,rem.note);return {date:c.date,note:c.note}});
- const opened=bookingEditSnapshot;
- const existing=opened;
- const staff=getStaffName();
- if(!staff){showToast('Staff name is required. Please log in with your staff name first.');return}
+ if(itemsError){showToast(itemsError,4500);return null}
+ return rentalPricing;
+}
+/* The booking as currently typed in the form; used by Save and by the bill buttons. */
+function readBookingForm(rentalPricing,staff){
+ const existing=bookingEditSnapshot;
  const pm=paymentMethodEl.value||'gpay';
  const gpayVal=pm==='split'?Number(gpayPaidInput.value||0):(pm==='gpay'?Number(advance.value||0):0);
  const cashVal=pm==='split'?Number(cashPaidInput.value||0):(pm==='cash'?Number(advance.value||0):0);
  const advTotal=pm==='split'?(gpayVal+cashVal):Number(advance.value||0);
  const resolvedPm=(round2(gpayVal)>0&&round2(cashVal)>0)?'split':(pm==='split'?(round2(cashVal)>0?'cash':'gpay'):pm);
  const depAmt=round2(Number(depositInput.value||0));
- if(existing&&depAmt<round2(existing.depositRefunded)){
-  showToast('Security deposit cannot be lower than the amount already refunded.');
-  depositInput.focus();
-  return;
- }
  const depReturned=Boolean(existing&&existing.depositReturned);
- let log=opened&&Array.isArray(opened.paymentLog)?[...opened.paymentLog]:[];
+ let log=existing&&Array.isArray(existing.paymentLog)?[...existing.paymentLog]:[];
  if(!existing&&round2(advTotal)>0){
   log=[{amount:advTotal,gpay:gpayVal,cash:cashVal,method:resolvedPm,type:'advance',at:new Date().toISOString(),by:staff}];
  }
- let b={
-  id:id||String(Date.now()),
+ return {
+  id:document.getElementById('editId').value||String(Date.now()),
   customer:customer.value.trim(),
   mobile:mobile.value.trim(),
   items:bookingItems.map(it=>({...it,price:round2(it.price),deposit:round2(it.deposit)})),
@@ -3833,6 +3821,58 @@ document.getElementById('bookingForm').addEventListener('submit',async e=>{
   deletedAt:null,
   createdAt:existing?existing.createdAt:new Date().toISOString()
  };
+}
+/* Bill for the form as typed; nothing is saved. */
+function bookingBillFromForm(){
+ if(!document.getElementById('bookingForm').reportValidity())return null;
+ const pricing=checkedBookingPricing();
+ if(!pricing)return null;
+ const id=document.getElementById('editId').value;
+ const b=applyItemTotals({...bookingEditSnapshot,...readBookingForm(pricing,getStaffName()||''),draft:!id});
+ b.isItemized=!(b.items.length===1&&b.items[0].legacy);
+ if(round2(b.advance)>round2(b.price)){showToast('Advance cannot be greater than total price.');return null}
+ const clash=b.items.map(it=>itemClashText(it,id)).find(Boolean);
+ if(clash){showToast(clash,5000);return null}
+ return b;
+}
+document.getElementById('billPreviewBtn').addEventListener('click',()=>{
+ const b=bookingBillFromForm();
+ if(b)showSlip(b);
+});
+document.getElementById('whatsappBillBtn').addEventListener('click',()=>{
+ const b=bookingBillFromForm();
+ if(!b)return;
+ const phone=normalizeIndianPhone(b.mobile);
+ if(!phone){showToast('Enter a 10-digit mobile number to send the bill on WhatsApp.');mobileInput.focus();return}
+ if(!openWhatsAppChat('https://wa.me/'+phone+'?text='+encodeURIComponent(buildWhatsAppMessage(b,'bill')))){showToast('WhatsApp could not open. Allow pop-ups and try again.');return}
+ if(b.draft)showToast('This booking is not saved yet. Press Save Booking.',5000);
+});
+document.getElementById('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!sb){showToast('Not connected to cloud.');return}
+ const rentalPricing=checkedBookingPricing();
+ if(!rentalPricing)return;
+ let id=document.getElementById('editId').value;
+ const newRems=id?[]:usedNewBookingReminders();
+ for(const rem of newRems){
+  const remCheck=validateReminderInput(rem.date,rem.note);
+  if(!remCheck.ok){
+   showToast(`Reminder #${newBkReminders.indexOf(rem)+1}: ${remCheck.error}`,4500);
+   document.getElementById(`bkRem${rem.key}${remCheck.field==='date'?'D':'N'}`)?.focus();
+   return;
+  }
+ }
+ const newRemPayloads=newRems.map(rem=>{const c=validateReminderInput(rem.date,rem.note);return {date:c.date,note:c.note}});
+ const opened=bookingEditSnapshot;
+ const existing=opened;
+ const staff=getStaffName();
+ if(!staff){showToast('Staff name is required. Please log in with your staff name first.');return}
+ let b=readBookingForm(rentalPricing,staff);
+ if(existing&&b.deposit<round2(existing.depositRefunded)){
+  showToast('Security deposit cannot be lower than the amount already refunded.');
+  depositInput.focus();
+  return;
+ }
  applyItemTotals(b);
  const saveBtnEl=document.getElementById('saveBtn');
  const prevLabel=saveBtnEl.textContent;
@@ -4312,7 +4352,7 @@ function buildWhatsAppMessage(b,mode,stateLabel){
  const designLines=b.isItemized
   ?`ડિઝાઇન:\n${b.items.map((it,i)=>`${i+1}. ${itemName(it)} — ${money(it.price)} (${itemDatesText(it)})`).join('\n')}\n`
   :`ડિઝાઇન: ${b.design}\nપિકઅપ તારીખ: ${prettyDate(b.bookDate)}\nરિટર્ન તારીખ: ${prettyDate(b.returnDate||b.bookDate)}\n`;
- return `નમસ્તે ${b.customer},\nHouse of Aarvi માં તમારું બુકિંગ કન્ફર્મ થયું છે.\n\n${designLines}${pricingLines}કુલ રકમ: ${money(b.price)}\nજમા (Advance): ${money(b.advance)}\n${balLine}\n\nઆભાર!`;
+ return `નમસ્તે ${b.customer},\n${mode==='bill'?'House of Aarvi તરફથી તમારા બુકિંગનું બિલ.':'House of Aarvi માં તમારું બુકિંગ કન્ફર્મ થયું છે.'}\n\n${designLines}${pricingLines}કુલ રકમ: ${money(b.price)}\nજમા (Advance): ${money(b.advance)}\n${balLine}${mode==='bill'&&round2(b.deposit)>0?`\nસિક્યુરિટી ડિપોઝિટ: ${money(b.deposit)}`:''}\n\nઆભાર!`;
 }
 function contactActionsHTML(b,mode,stateLabel=''){
  const phone=normalizeIndianPhone(b.mobile);
@@ -4481,7 +4521,7 @@ function renderDashboard(){
  statToday.textContent=todayCount;
  statRevenue.textContent=money(total);
  statPending.textContent=money(Math.max(0,total-adv));
- recentList.innerHTML=bookings.slice(0,2).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}${itemCountBadge(b)}</strong><small>${esc(prettyDate(b.bookDate))} · ${esc(b.mobile||'No mobile')}${rentalDiscountDescription(b)?` · Discount ${esc(rentalDiscountDescription(b))}`:''}</small></div><div class="money">${money(b.price)}</div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>';
+ recentList.innerHTML=bookings.slice(0,2).map(b=>`<div class="mini-row"><div><strong>${esc(b.customer)} · ${esc(b.design)}${itemCountBadge(b)}</strong><small>${esc(prettyDate(b.bookDate))} · ${esc(b.mobile||'No mobile')}${rentalDiscountDescription(b)?` · Discount ${esc(rentalDiscountDescription(b))}`:''}</small></div><div class="mini-row-end"><div class="money">${money(b.price)}</div><button type="button" class="btn light small" onclick="editBooking('${esc(b.id)}')" title="Edit booking" aria-label="Edit booking of ${esc(b.customer)}"><span class="material-symbols-outlined" aria-hidden="true">edit</span></button></div></div>`).join('')||'<div class="empty">No bookings yet. Add your first booking.</div>';
  const tomKey=shiftDateKey(today(),1);
  const tomList=pickupTasks(bookings).filter(b=>b.bookDate===tomKey);
  const tomLbl=document.getElementById('tomorrowDateLabel');
@@ -6396,12 +6436,14 @@ function slipItemRows(b){
  return rows;
 }
 function openSlipModal(id){
- const b=bookings.find(x=>x.id===id);if(!b)return;
+ const b=bookings.find(x=>x.id===id);if(b)showSlip(b);
+}
+function showSlip(b){
  activeSlipBooking=b;
  const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
  const logoSrc=brandLogo?(brandLogo.getAttribute('src')||brandLogo.src):'';
  const brand=getShopBranding();
- const slipNo=brand.slipPrefix+String(b.id).slice(-6);
+ const slipNo=b.draft?'DRAFT':brand.slipPrefix+String(b.id).slice(-6);
  const paySplit=(round2(b.gpayPaid)>0&&round2(b.cashPaid)>0)?`GPay ${money(b.gpayPaid)} + Cash ${money(b.cashPaid)}`:methodLabel(b);
  const depRem=remainingRefundableDeposit(b);
  const depRef=round2(b.depositRefunded);
@@ -6458,7 +6500,7 @@ function renderSlipCanvas(b){
  ctx.fillStyle='#c5a15a';ctx.font='600 15px Inter, Arial, sans-serif';
  ctx.fillText(brand.slipSubtitle,w/2,192);
 
- const slipNo=brand.slipPrefix+String(b.id).slice(-6);
+ const slipNo=b.draft?'DRAFT':brand.slipPrefix+String(b.id).slice(-6);
  const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
  const depRem=remainingRefundableDeposit(b);
  const depRef=round2(b.depositRefunded);
