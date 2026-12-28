@@ -236,24 +236,25 @@ body.mobile-nav-open{overflow:hidden}
 .today-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid rgba(204,197,189,.45)}
 .today-head h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.1px;display:inline-flex;align-items:center;gap:8px}
 .today-head h3 .material-symbols-outlined{color:var(--gold-dark);font-size:22px}
-.today-head-right>span{font-size:12px;color:var(--muted);font-weight:600}
+.today-head-right>span{font-size:12px;color:var(--muted);font-weight:500}
 .today-head .btn .material-symbols-outlined{color:currentColor;font-size:17px}
 .today-list{display:flex;flex-direction:column;gap:12px}
-.today-item-wrap{border-radius:var(--r);border:1px solid rgba(204,197,189,.6);background:var(--soft);box-shadow:var(--shadow-well);overflow:hidden}
-.today-item-wrap.urgent{background:rgba(255,218,214,.48);border-color:var(--red-border)}
-.today-item-wrap.warn{background:rgba(255,244,219,.6);border-color:var(--amber-border)}
-.today-item-wrap.ok{background:rgba(232,245,237,.6);border-color:var(--green-border)}
-.today-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;box-shadow:none}
-.today-item-sublist{padding:0 14px 12px;display:flex;flex-direction:column;gap:8px}
-.today-item-subrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-sm);background:var(--paper);border:1px solid rgba(204,197,189,.65);box-shadow:var(--shadow-btn-s)}
+.today-item-wrap{--tone-line:rgba(197,161,90,.25);border-radius:var(--r);border:1px solid rgba(204,197,189,.6);background:var(--soft);box-shadow:var(--shadow-well);overflow:hidden}
+.today-item-wrap.urgent{--tone-line:rgba(186,26,26,.22);background:rgba(255,218,214,.5);border-color:var(--red-border)}
+.today-item-wrap.warn{--tone-line:rgba(148,98,0,.25);background:rgba(255,244,219,.6);border-color:var(--amber-border)}
+.today-item-wrap.ok{--tone-line:rgba(24,121,78,.25);background:rgba(232,245,237,.6);border-color:var(--green-border)}
+.today-item-wrap.due{--tone-line:rgba(148,98,0,.2);background:rgba(255,244,219,.4);border-color:rgba(148,98,0,.25)}
+.today-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border:0;background:transparent;box-shadow:none}
+.today-item-sublist{margin:-4px 16px 0;padding:10px 0 16px;border-top:1px solid var(--tone-line);display:flex;flex-direction:column;gap:8px}
+.today-item-subrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--r-sm);background:rgba(255,255,255,.9);border:1px solid var(--tone-line)}
 .today-item-subrow strong .status{margin-left:6px;vertical-align:1px}
-.today-item-subrow strong{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
-.today-item-subrow small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.today-item-subrow strong{display:block;font-size:14px;line-height:20px;font-weight:700;color:var(--ink)}
+.today-item-subrow small{display:block;font-size:12px;line-height:18px;color:var(--muted)}
 .today-item.urgent strong,.today-item-wrap.urgent .today-item strong{color:var(--red-ink)}
 .today-item.warn strong,.today-item-wrap.warn .today-item strong{color:var(--amber-ink)}
 .today-item.ok strong,.today-item-wrap.ok .today-item strong{color:var(--green-ink)}
-.today-item strong{display:block;font-size:15px;font-weight:700;line-height:22px;color:var(--ink)}
-.today-item small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:18px}
+.today-item strong{display:block;font-size:16px;font-weight:700;line-height:24px;color:var(--ink)}
+.today-item small{display:block;font-size:12px;color:var(--muted);line-height:18px}
 .dash-main-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-bottom:20px}
 .dash-right-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .dash-right-col>.panel{margin-bottom:0}
@@ -267,6 +268,9 @@ body.mobile-nav-open{overflow:hidden}
 .today-item-wrap.gold .today-rem-card{background:var(--paper);padding:12px;gap:6px;box-shadow:var(--shadow-btn-s)}
 .today-item>div,.today-item-subrow>div,.mini-row>div:first-child{min-width:0;overflow-wrap:anywhere}
 .today-item>.btn,.today-item-subrow>.btn{flex:0 0 auto}
+.today-item>.btn{font-size:13px;gap:4px}
+.today-item>.btn.light{background:var(--paper)}
+.today-item>.btn.danger{background:var(--red);color:#FFFFFF;border-color:var(--red)}
 .mini-row strong .status{margin-left:6px;vertical-align:1px}
 .dash-main-grid .today-board{margin-bottom:0}
 .dq-status-pill{display:none;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:var(--r);font-size:11.5px;font-weight:700;letter-spacing:.5px;white-space:nowrap;flex:0 0 auto;border:1px solid transparent}
@@ -299,7 +303,6 @@ body.mobile-nav-open{overflow:hidden}
 .booking-rem-summary.urgent{border-color:var(--red-border);background:rgba(255,218,214,.32)}
 .booking-rem-summary.today{border-color:var(--amber-border);background:rgba(255,244,219,.4)}
 .booking-rem-empty{margin-top:10px;font-size:12.5px;color:var(--muted)}
-.today-clear{padding:14px 16px;border-radius:var(--r);background:var(--green-bg);border:1px solid var(--green-border);color:var(--green-ink);font-size:13px;font-weight:700;box-shadow:var(--shadow-well)}
 
 #bookingReminderSection{background:rgba(255,244,219,.35);border-color:var(--amber-border)}
 #bkRemActionBtn{min-height:42px}
@@ -4363,7 +4366,7 @@ function getTodaySummary(){
  const pendingTotal=pendingList.reduce((s,b)=>s+Math.max(0,b.price-b.advance),0);
  return {tKey,overdue,dueToday,dueTomorrow,pickupsToday,pendingList,pendingTotal};
 }
-const expandedTodayGroups=new Set(['reminders','overdue']);
+const expandedTodayGroups=new Set(['reminders']);
 /* "Choli 526, Saree 008" bookings show how many designs they hold. */
 function itemCountBadge(b){return b.items.length>1?`<span class="status split">${b.items.length} Items</span>`:''}
 function toggleTodayGroup(key){
@@ -4386,35 +4389,36 @@ function renderTodayNotifications(){
  if(!body)return;
  const preview=(arr,name=b=>b.design)=>arr.slice(0,2).map(b=>`${esc(b.customer)} (${esc(name(b))})`).join(', ')+(arr.length>2?` +${arr.length-2} more`:'');
  const groupCard=(key,tone,title,sub,btnLabel,btnCls,rowsHTML)=>{
-  const open=expandedTodayGroups.has(key);
+  const open=!!rowsHTML&&expandedTodayGroups.has(key);
   const ico=open?'expand_less':'expand_more';
   return `<div class="today-item-wrap ${tone}">
-   <div class="today-item ${tone}"><div><strong>${title}</strong><small>${sub}</small></div><button type="button" class="btn ${btnCls} small" onclick="toggleTodayGroup('${key}')" aria-expanded="${open?'true':'false'}">${btnLabel} <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px">${ico}</span></button></div>
+   <div class="today-item ${tone}"><div><strong>${title}</strong><small>${sub}</small></div>${rowsHTML?`<button type="button" class="btn ${btnCls} small" onclick="toggleTodayGroup('${key}')" aria-expanded="${open?'true':'false'}">${btnLabel} <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px">${ico}</span></button>`:''}</div>
    ${open?`<div class="today-item-sublist">${rowsHTML}</div>`:''}
   </div>`;
  };
+ /* These four cards always show, in this order, even at zero. */
  const items=[];
- if(overdue.length){
+ {
   const rows=overdue.map(b=>{
    const days=Math.max(1,Math.round((new Date(tKey+'T12:00:00')-new Date(b.returnDate+'T12:00:00'))/86400000));
    return `<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Due ${esc(prettyDate(b.returnDate))} (${days}d overdue)${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="jumpToReminders('overdue')">Remind</button></div>`;
   }).join('');
-  items.push(groupCard('overdue','urgent',`${overdue.length} Overdue Return${overdue.length>1?'s':''}`,preview(overdue),'View','danger',rows));
+  items.push(groupCard('overdue','urgent',`${overdue.length} Overdue Return${overdue.length===1?'':'s'}`,preview(overdue)||'No overdue returns','View','danger',rows));
  }
- if(dueToday.length){
+ {
   const rows=dueToday.map(b=>`<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Return due today${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="jumpToReminders('today')">Open</button></div>`).join('');
-  items.push(groupCard('dueToday','warn',`${dueToday.length} Return${dueToday.length>1?'s':''} Due Today`,preview(dueToday),'View','',rows));
+  items.push(groupCard('dueToday','warn',`${dueToday.length} Return${dueToday.length===1?'':'s'} Due Today`,preview(dueToday)||'No returns due today','View','',rows));
  }
- if(pickupsToday.length){
+ {
   const rows=pickupsToday.map(b=>`<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}</strong><small>Pickup today${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="editBooking('${esc(b.id)}')">Open</button></div>`).join('');
-  items.push(groupCard('pickupsToday','ok',`${pickupsToday.length} Pickup${pickupsToday.length>1?'s':''} Starting Today`,preview(pickupsToday),'View','light',rows));
+  items.push(groupCard('pickupsToday','ok',`${pickupsToday.length} Pickup${pickupsToday.length===1?'':'s'} Starting Today`,preview(pickupsToday)||'No pickups starting today','View','light',rows));
  }
- if(pendingList.length){
+ {
   const rows=pendingList.map(b=>{
    const bal=round2(Math.max(0,round2(b.price)-round2(b.advance)));
    return `<div class="today-item-subrow"><div><strong>${esc(b.customer)} &middot; ${esc(b.design)}${itemCountBadge(b)}</strong><small>${money(bal)} due${b.mobile?` &middot; ${esc(b.mobile)}`:''}</small></div><button type="button" class="btn light small" onclick="openCollectModal('${esc(b.id)}')">Collect</button></div>`;
   }).join('');
-  items.push(groupCard('pending','warn',`${money(pendingTotal)} Pending (${pendingList.length} Customer${pendingList.length>1?'s':''})`,preview(pendingList,b=>b.items.length>1?`${b.items.length} Items: ${b.items.map(itemName).join(', ')}`:b.design),'Collect','light',rows));
+  items.push(groupCard('pending','due',`${money(pendingTotal)} Pending (${pendingList.length} Customer${pendingList.length===1?'':'s'})`,preview(pendingList,b=>b.items.length>1?`${b.items.length} Items: ${b.items.map(itemName).join(', ')}`:b.design)||'No pending payments','Collect','light',rows));
  }
  let remHTML='';
  let remRows='';
@@ -4465,8 +4469,8 @@ function renderTodayNotifications(){
    remHTML=groupCard('reminders','gold',due?`${due} Custom Reminder${due>1?'s':''}`:'Custom Reminders',sub,'View','light',remRows);
   }
  }
- if(remHTML)items.unshift(remHTML);
- body.innerHTML=(items.length?`<div class="today-list">${items.join('')}</div>`:'')||'<div class="today-clear">All clear for today! No overdue returns, pickups, pending payments, or reminders.</div>';
+ if(remHTML)items.push(remHTML);
+ body.innerHTML=`<div class="today-list">${items.join('')}</div>`;
 }
 document.getElementById('todayBellBtn').addEventListener('click',()=>{showPage('dashboard');document.getElementById('todayBoard').scrollIntoView({behavior:'smooth',block:'nearest'})});
 function renderDashboard(){
